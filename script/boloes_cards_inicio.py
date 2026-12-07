@@ -9,7 +9,16 @@ import re
 import time
 from typing import Any, Callable, Dict, List, Optional
 
-from boloes_modalidades import TODAS_MODALIDADES, resolver_modalidade_menu
+from boloes_modalidades import (
+    MODALIDADES_MENU,
+    TODAS_MODALIDADES,
+    _inferir_base_do_titulo,
+    _norm_busca,
+    modalidade_dinamica_do_site,
+    registrar_modalidades_dos_cards,
+    resolver_modalidade_menu,
+    slugify_titulo_site,
+)
 
 URL_INICIO_BOLAO = (
     'https://www.loteriasonline.caixa.gov.br/silce-web/#/inicio-bolao'
@@ -303,32 +312,73 @@ def ir_para_inicio_bolao(driver, log_fn: LogFn = print, espera: float = 3.5) -> 
         return False
 
 
+def _titulo_do_card(texto: str) -> str:
+    """Nome da modalidade como aparece no card (antes de 'concurso' / prêmio)."""
+    t = re.sub(r'compre\s+seu\s+bol[aã]o', ' ', texto or '', flags=re.I)
+    t = re.split(r'concurso\s*\d', t, maxsplit=1, flags=re.I)[0]
+    t = re.split(r'R\$\s*\d', t, maxsplit=1, flags=re.I)[0]
+    t = re.split(r'pr[eé]mio|estimativa|sorteio', t, maxsplit=1, flags=re.I)[0]
+    t = re.sub(r'\s+', ' ', t).strip(' -–—|\t')
+    # Se veio tudo numa linha, pega o começo útil
+    if len(t) > 80:
+        partes = re.split(r'\s{2,}|\n', t)
+        t = next((p.strip() for p in partes if len(p.strip()) >= 4), t[:80])
+    return t.strip()
+
+
 def _melhor_modalidade_do_texto(texto: str):
-    """Prefere especial / label mais longo (ex.: Lotofácil da Independência > Lotofácil)."""
+    """
+    Resolve o card do SITE para uma modalidade.
+    Catálogo conhecido OU modalidade dinâmica (surpresa), sem ignorar o que a Caixa mostrar.
+    Ex.: "Quina Friday" não vira Quina — vira quina-friday com parser quina.
+    """
     texto = (texto or '').strip()
     if not texto:
         return None
-    # Remove o botão do texto para não confundir
     texto_limpo = re.sub(r'compre\s+seu\s+bol[aã]o', ' ', texto, flags=re.I)
-    linhas = [ln.strip() for ln in re.split(r'[\n\r]+', texto_limpo) if ln.strip()]
-    candidatos = []
-    for pedaco in ([texto_limpo] + linhas[:6]):
-        mod = resolver_modalidade_menu(pedaco)
-        if mod:
-            score = len(mod.label) + (50 if mod.especial else 0)
-            candidatos.append((score, mod))
-    if not candidatos:
-        low = texto_limpo.lower()
-        for mod in TODAS_MODALIDADES:
-            for alvo in (mod.label,) + tuple(mod.keywords) + (mod.slug.replace('-', ' '),):
-                if alvo and str(alvo).lower() in low:
-                    score = len(str(alvo)) + (50 if mod.especial else 0)
-                    candidatos.append((score, mod))
-                    break
-    if not candidatos:
+    titulo = _titulo_do_card(texto_limpo) or texto_limpo[:80].strip()
+    if not titulo:
         return None
-    candidatos.sort(key=lambda x: x[0], reverse=True)
-    return candidatos[0][1]
+
+    titulo_norm = _norm_busca(titulo)
+
+    # 1) Match exato / especial do catálogo no título do card
+    candidatos = []
+    for pedaco in (titulo, texto_limpo):
+        mod = resolver_modalidade_menu(pedaco)
+        if not mod:
+            continue
+        lab = _norm_busca(mod.label)
+        if lab == titulo_norm or (mod.especial and lab and lab in titulo_norm):
+            score = len(mod.label) + (80 if mod.especial else 0)
+            candidatos.append((score, mod))
+    if candidatos:
+        candidatos.sort(key=lambda x: x[0], reverse=True)
+        melhor = candidatos[0][1]
+        # Título do site é a própria modalidade do catálogo
+        if _norm_busca(melhor.label) == titulo_norm or (
+            melhor.especial and _norm_busca(melhor.label) in titulo_norm
+        ):
+            return melhor
+
+    # 2) Base 1–9 contida no título
+    base = _inferir_base_do_titulo(titulo)
+    if base and _norm_busca(base.label) == titulo_norm:
+        return base
+
+    # 3) Surpresa / variante do site (ex.: Quina Friday, Mega da Virada se catálogo falhar)
+    if base:
+        return modalidade_dinamica_do_site(titulo, base=base)
+
+    # 4) Sem base conhecida: ainda lista o card (parser best-effort)
+    # Tenta achar qualquer keyword do catálogo no texto inteiro
+    for mod in list(TODAS_MODALIDADES) + list(MODALIDADES_MENU):
+        for alvo in (mod.label,) + tuple(mod.keywords):
+            na = _norm_busca(str(alvo or ''))
+            if na and len(na) >= 5 and na in _norm_busca(texto_limpo):
+                return modalidade_dinamica_do_site(titulo, base=mod if not mod.especial else None)
+
+    return modalidade_dinamica_do_site(titulo, base=None)
 
 
 def _brutos_com_retry(driver, log_fn: LogFn, tentativas: int = 8, intervalo: float = 1.5) -> List[dict]:
@@ -456,7 +506,7 @@ def listar_cards_modalidades(driver, log_fn: LogFn = print) -> List[Dict[str, An
     fechar_tutorial_bolao_digital(driver, log_fn=log_fn)
     brutos = _brutos_com_retry(driver, log_fn)
 
-    por_slug: Dict[str, Dict[str, Any]] = {}
+    por_chave: Dict[str, Dict[str, Any]] = {}
     for item in brutos:
         if not isinstance(item, dict):
             continue
@@ -468,36 +518,71 @@ def listar_cards_modalidades(driver, log_fn: LogFn = print) -> List[Dict[str, An
             m = re.search(r'concurso\s*(\d{2,6})', texto, re.I)
             if m:
                 conc = m.group(1)
+        if not conc:
+            log_fn(f'  [CARDS] Sem concurso no card — ignorado: {texto[:80]!r}')
+            continue
         mod = _melhor_modalidade_do_texto(texto)
         if not mod:
-            log_fn(f'  [CARDS] Ignorado (modalidade desconhecida): {texto[:100]!r}')
-            continue
-        prev = por_slug.get(mod.slug)
+            titulo = _titulo_do_card(texto) or f'card-{conc}'
+            mod = modalidade_dinamica_do_site(titulo, base=None)
+            log_fn(f'  [CARDS] Surpresa sem base clara — lista mesmo assim: {mod.label}')
+        # Chave = slug do SITE (não mistura Quina Friday com Quina)
+        chave = f'{mod.slug}|{conc}'
+        prev = por_chave.get(chave)
         if prev and prev.get('especial') and not mod.especial:
             continue
-        # Preferir card com concurso preenchido
         if prev and prev.get('concurso') and not conc:
             continue
         premio = parse_premio_do_texto_card(texto)
-        por_slug[mod.slug] = {
+        # Preferir label do catálogo/dinâmico (capitalização correta); site às vezes vem minúsculo
+        label_site = mod.label or _titulo_do_card(texto) or mod.slug
+        por_chave[chave] = {
             'slug': mod.slug,
-            'label': mod.label,
+            'label': label_site,
             'parser_slug': mod.parser_slug,
             'concurso': conc,
             'texto': texto[:500],
             'especial': bool(mod.especial),
             'premio_valor': premio,
             'mod': mod,
+            'origem': 'site',
         }
 
+    # Dedup por slug (mesmo nome, concursos iguais já na chave)
+    por_slug: Dict[str, Dict[str, Any]] = {}
+    for card in por_chave.values():
+        slug = card['slug']
+        prev = por_slug.get(slug)
+        if not prev:
+            por_slug[slug] = card
+            continue
+        # Preferir especial / maior prêmio / concurso preenchido
+        if card.get('especial') and not prev.get('especial'):
+            por_slug[slug] = card
+        elif (card.get('premio_valor') or 0) > (prev.get('premio_valor') or 0):
+            por_slug[slug] = card
+
     cards = ordenar_cards_por_prioridade(list(por_slug.values()))
-    log_fn(f'  [CARDS] {len(cards)} modalidade(s) detectada(s) em inicio-bolao.')
+    # Persiste especiais/surpresas no catálogo (evita BLOQUEIO em rodadas futuras)
+    registrar_modalidades_dos_cards(cards, log_fn=log_fn)
+    log_fn(f'  [CARDS] {len(cards)} modalidade(s) no site (inicio-bolao) — realidade do momento.')
     log_fn('  [CARDS] Ordem: 1º Dia de Sorte → depois maior premiação.')
+    slugs_fixos = {m.slug for m in MODALIDADES_MENU}
     for i, c in enumerate(cards, start=1):
         pri = '★1' if c['slug'] == 'dia-de-sorte' else f'  {i}'
+        tag = ''
+        if c.get('especial') and c.get('slug') not in slugs_fixos:
+            if c.get('slug') not in {m.slug for m in TODAS_MODALIDADES}:
+                tag = '  [surpresa]'
+            elif c.get('slug') in {m.slug for m in TODAS_MODALIDADES if m.numero >= 200}:
+                tag = '  [catálogo]'
+            else:
+                tag = '  [especial]'
+        elif c.get('especial'):
+            tag = '  [especial]'
         log_fn(
             f'    {pri} {c["label"]:<28} conc {c["concurso"] or "?":<6} '
-            f'| prêmio {_fmt_premio(float(c.get("premio_valor") or 0))}'
+            f'| prêmio {_fmt_premio(float(c.get("premio_valor") or 0))}{tag}'
         )
     return cards
 
@@ -564,15 +649,12 @@ def abrir_lista_do_card(
     log_fn(f'  [CARDS] Abriu lista: {label} | concurso {concurso or "?"}')
     time.sleep(2.0)
     fechar_tutorial_bolao_digital(driver, log_fn=log_fn)
-<<<<<<< HEAD
     # Garante CSS anti-popup desligado ao abrir lista (não esconde Detalhes).
     try:
         from boloes_api_caixa import _modo_silencioso
         _modo_silencioso(driver, False)
     except Exception:
         pass
-=======
->>>>>>> 9b31c3cfb91ce8f2a5d6b33bcd31f23daf18a257
     try:
         from boloes_api_caixa import aguardar_detalhes_visiveis
         n = aguardar_detalhes_visiveis(

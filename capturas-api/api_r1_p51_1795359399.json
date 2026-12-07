@@ -1,0 +1,5783 @@
+[
+  {
+    "data": {
+      "dataHoraServidor": "2026-11-22T11:55:15.024",
+      "payload": {
+        "contemResiduo": false,
+        "cotas": [
+          {
+            "codigoBolao": "MjAyNjsxMTs2MjIyMjMyMjU7MTA3OTU7",
+            "concurso": 7173,
+            "contemResiduo": false,
+            "dataSorteio": "29/11/2026",
+            "diaSorteio": "Domingo",
+            "horaSorteio": "11:00:00",
+            "idModalidade": 3,
+            "idMunicipio": 960,
+            "index": 2,
+            "loterica": 21142,
+            "lotericaFavorita": false,
+            "modalidade": "QUINA",
+            "municipio": {
+              "id": {
+                "codigoUF": 35,
+                "digitoVerificador": 1,
+                "numero": 960
+              },
+              "nome": "CAMPO LIMPO PAULISTA",
+              "uf": {
+                "id": 35,
+                "nome": "SAO PAULO           ",
+                "sigla": "SP"
+              }
+            },
+            "nomeFantasia": "MEGA SORTE LOTERIAS",
+            "nomeRazaoSocial": "MEGA SORTE LOTERIAS CAMPO LIMPO LTDA",
+            "numeroUF": 35,
+            "operacaoExecutadaComSucesso": false,
+            "qtdApostas": 6,
+            "qtdCotaDigital": 20,
+            "qtdCotaDisponivel": 20,
+            "qtdCotaTotal": 25,
+            "qtdDuplosLoteca": 0,
+            "qtdNumeros": 8,
+            "qtdSimplesLoteca": 0,
+            "qtdTrevos": 0,
+            "qtdTriplosLoteca": 0,
+            "tipoConcurso": 2,
+            "uf": {
+              "id": 35,
+              "nome": "SAO PAULO           ",
+              "sigla": "SP"
+            },
+            "valorTarifaServico": 11.76,
+            "vrCotaComTarifa": 45.36,
+            "vrCotaSemTarifa": 33.6,
+            "vrPremioEstimado": 50000000,
+            "vrTarifaServicoUltimaCota": 11.76,
+            "vrUltimaCotaComTarifa": 45.36,
+            "vrUltimaCotaSemTarifa": 33.6
+          },
+          {
+            "codigoBolao": "MjAyNjsxMTs2MzAyOTA5MTA7MTA3OTU7",
+            "concurso": 7173,
+            "contemResiduo": true,
+            "dataSorteio": "29/11/2026",
+            "diaSorteio": "Domingo",
+            "horaSorteio": "11:00:00",
+            "idModalidade": 3,
+            "idMunicipio": 275,
+            "index": 2,
+            "loterica": 14420,
+            "lotericaFavorita": false,
+            "modalidade": "QUINA",
+            "municipio": {
+              "id": {
+                "codigoUF": 35,
+                "digitoVerificador": 4,
+                "numero": 275
+              },
+              "nome": "ARACARIGUAMA",
+              "uf": {
+                "id": 35,
+                "nome": "SAO PAULO           ",
+                "sigla": "SP"
+              }
+            },
+            "nomeFantasia": "LOTERICA  ARAÇARIGUAMA",
+            "nomeRazaoSocial": "LOTERICA  ARAÇARI  LTDA",
+            "numeroUF": 35,
+            "operacaoExecutadaComSucesso": false,
+            "qtdApostas": 10,
+            "qtdCotaDigital": 4,
+            "qtdCotaDisponivel": 3,
+            "qtdCotaTotal": 4,
+            "qtdDuplosLoteca": 0,
+            "qtdNumeros": 5,
+            "qtdSimplesLoteca": 0,
+            "qtdTrevos": 0,
+            "qtdTriplosLoteca": 0,
+            "tipoConcurso": 2,
+            "uf": {
+              "id": 35,
+              "nome": "SAO PAULO           ",
+              "sigla": "SP"
+            },
+            "valorTarifaServico": 2.18,
+            "vrCotaComTarifa": 8.43,
+            "vrCotaSemTarifa": 6.25,
+            "vrPremioEstimado": 50000000,
+            "vrTarifaServicoUltimaCota": 2.21,
+            "vrUltimaCotaComTarifa": 8.46,
+            "vrUltimaCotaSemTarifa": 6.25
+          },
+          {
+            "codigoBolao": "MjAyNjsxMTs2MzAxMzg5MDQ7MTA3OTU7",
+            "concurso": 7173,
+            "contemResiduo": true,
+            "dataSorteio": "29/11/2026",
+            "diaSorteio": "Domingo",
+            "horaSorteio": "11:00:00",
+            "idModalidade": 3,
+            "idMunicipio": 5030,
+            "index": 2,
+            "loterica": 22006,
+            "lotericaFavorita": false,
+            "modalidade": "QUINA",
+            "municipio": {
+              "id": {
+                "codigoUF": 35,
+                "digitoVerificador": 8,
+                "numero": 5030
+              },
+              "nome": "SAO PAULO",
+              "uf": {
+                "id": 35,
+                "nome": "SAO PAULO           ",
+                "sigla": "SP"
+              }
+            },
+            "nomeFantasia": "LOTERICA G3 ACLIMACAO",
+            "nomeRazaoSocial": "LOTERICA G3 ACLIMACAO LTDA",
+            "numeroUF": 35,
+            "operacaoExecutadaComSucesso": false,
+            "qtdApostas": 5,
+            "qtdCotaDigital": 30,
+            "qtdCotaDisponivel": 20,
+            "qtdCotaTotal": 30,
+            "qtdDuplosLoteca": 0,
+            "qtdNumeros": 8,
+            "qtdSimplesLoteca": 0,
+            "qtdTrevos": 0,
+            "qtdTriplosLoteca": 0,
+            "tipoConcurso": 2,
+            "uf": {
+              "id": 35,
+              "nome": "SAO PAULO           ",
+              "sigla": "SP"
+            },
+            "valorTarifaServico": 8.16,
+            "vrCotaComTarifa": 31.49,
+            "vrCotaSemTarifa": 23.33,
+            "vrPremioEstimado": 50000000,
+            "vrTarifaServicoUltimaCota": 8.35,
+            "vrUltimaCotaComTarifa": 31.78,
+            "vrUltimaCotaSemTarifa": 23.43
+          },
+          {
+            "codigoBolao": "MjAyNjsxMTs2MzAwOTc1MjU7MTA3OTU7",
+            "concurso": 7173,
+            "contemResiduo": true,
+            "dataSorteio": "29/11/2026",
+            "diaSorteio": "Domingo",
+            "horaSorteio": "11:00:00",
+            "idModalidade": 3,
+            "idMunicipio": 5030,
+            "index": 2,
+            "loterica": 2030,
+            "lotericaFavorita": false,
+            "modalidade": "QUINA",
+            "municipio": {
+              "id": {
+                "codigoUF": 35,
+                "digitoVerificador": 8,
+                "numero": 5030
+              },
+              "nome": "SAO PAULO",
+              "uf": {
+                "id": 35,
+                "nome": "SAO PAULO           ",
+                "sigla": "SP"
+              }
+            },
+            "nomeFantasia": "ATLANTICA LOTERICA LTDA",
+            "nomeRazaoSocial": "ATLANTICA LOTERICA LTDA",
+            "numeroUF": 35,
+            "operacaoExecutadaComSucesso": false,
+            "qtdApostas": 7,
+            "qtdCotaDigital": 25,
+            "qtdCotaDisponivel": 24,
+            "qtdCotaTotal": 25,
+            "qtdDuplosLoteca": 0,
+            "qtdNumeros": 7,
+            "qtdSimplesLoteca": 0,
+            "qtdTrevos": 0,
+            "qtdTriplosLoteca": 0,
+            "tipoConcurso": 2,
+            "uf": {
+              "id": 35,
+              "nome": "SAO PAULO           ",
+              "sigla": "SP"
+            },
+            "valorTarifaServico": 5.14,
+            "vrCotaComTarifa": 19.84,
+            "vrCotaSemTarifa": 14.7,
+            "vrPremioEstimado": 50000000,
+            "vrTarifaServicoUltimaCota": 5.26,
+            "vrUltimaCotaComTarifa": 19.96,
+            "vrUltimaCotaSemTarifa": 14.7
+          },
+          {
+            "codigoBolao": "MjAyNjsxMTs2Mjk4NDc3MDM7MTA3OTU7",
+            "concurso": 7173,
+            "contemResiduo": false,
+            "dataSorteio": "29/11/2026",
+            "diaSorteio": "Domingo",
+            "horaSorteio": "11:00:00",
+            "idModalidade": 3,
+            "idMunicipio": 3440,
+            "index": 2,
+            "loterica": 21552,
+            "lotericaFavorita": false,
+            "modalidade": "QUINA",
+            "municipio": {
+              "id": {
+                "codigoUF": 35,
+                "digitoVerificador": 1,
+                "numero": 3440
+              },
+              "nome": "OSASCO",
+              "uf": {
+                "id": 35,
+                "nome": "SAO PAULO           ",
+                "sigla": "SP"
+              }
+            },
+            "nomeFantasia": "SENNA DA SORTE",
+            "nomeRazaoSocial": "RODEL LOTERIAS LTDA",
+            "numeroUF": 35,
+            "operacaoExecutadaComSucesso": false,
+            "qtdApostas": 10,
+            "qtdCotaDigital": 10,
+            "qtdCotaDisponivel": 4,
+            "qtdCotaTotal": 10,
+            "qtdDuplosLoteca": 0,
+            "qtdNumeros": 6,
+            "qtdSimplesLoteca": 0,
+            "qtdTrevos": 0,
+            "qtdTriplosLoteca": 0,
+            "tipoConcurso": 2,
+            "uf": {
+              "id": 35,
+              "nome": "SAO PAULO           ",
+              "sigla": "SP"
+            },
+            "valorTarifaServico": 5.25,
+            "vrCotaComTarifa": 20.25,
+            "vrCotaSemTarifa": 15,
+            "vrPremioEstimado": 50000000,
+            "vrTarifaServicoUltimaCota": 5.25,
+            "vrUltimaCotaComTarifa": 20.25,
+            "vrUltimaCotaSemTarifa": 15
+          },
+          {
+            "codigoBolao": "MjAyNjsxMTs2Mjk4MDg4MDY7MTA3OTU7",
+            "concurso": 7173,
+            "contemResiduo": true,
+            "dataSorteio": "29/11/2026",
+            "diaSorteio": "Domingo",
+            "horaSorteio": "11:00:00",
+            "idModalidade": 3,
+            "idMunicipio": 4990,
+            "index": 2,
+            "loterica": 21752,
+            "lotericaFavorita": false,
+            "modalidade": "QUINA",
+            "municipio": {
+              "id": {
+                "codigoUF": 35,
+                "digitoVerificador": 4,
+                "numero": 4990
+              },
+              "nome": "SAO JOSE DOS CAMPOS",
+              "uf": {
+                "id": 35,
+                "nome": "SAO PAULO           ",
+                "sigla": "SP"
+              }
+            },
+            "nomeFantasia": "LOTERICA SORTE DO BOSQUE",
+            "nomeRazaoSocial": "LOTERICA SORTE DO BOSQUE LTDA",
+            "numeroUF": 35,
+            "operacaoExecutadaComSucesso": false,
+            "qtdApostas": 5,
+            "qtdCotaDigital": 30,
+            "qtdCotaDisponivel": 24,
+            "qtdCotaTotal": 30,
+            "qtdDuplosLoteca": 0,
+            "qtdNumeros": 8,
+            "qtdSimplesLoteca": 0,
+            "qtdTrevos": 0,
+            "qtdTriplosLoteca": 0,
+            "tipoConcurso": 2,
+            "uf": {
+              "id": 35,
+              "nome": "SAO PAULO           ",
+              "sigla": "SP"
+            },
+            "valorTarifaServico": 8.16,
+            "vrCotaComTarifa": 31.49,
+            "vrCotaSemTarifa": 23.33,
+            "vrPremioEstimado": 50000000,
+            "vrTarifaServicoUltimaCota": 8.35,
+            "vrUltimaCotaComTarifa": 31.78,
+            "vrUltimaCotaSemTarifa": 23.43
+          },
+          {
+            "codigoBolao": "MjAyNjsxMTs2Mjg0OTgwNjg7MTA3OTU7",
+            "concurso": 7173,
+            "contemResiduo": false,
+            "dataSorteio": "29/11/2026",
+            "diaSorteio": "Domingo",
+            "horaSorteio": "11:00:00",
+            "idModalidade": 3,
+            "idMunicipio": 1015,
+            "index": 2,
+            "loterica": 19737,
+            "lotericaFavorita": false,
+            "modalidade": "QUINA",
+            "municipio": {
+              "id": {
+                "codigoUF": 35,
+                "digitoVerificador": 3,
+                "numero": 1015
+              },
+              "nome": "CANITAR",
+              "uf": {
+                "id": 35,
+                "nome": "SAO PAULO           ",
+                "sigla": "SP"
+              }
+            },
+            "nomeFantasia": "CANITAR LOTERIAS",
+            "nomeRazaoSocial": "CANITAR LOTERIAS LTDA",
+            "numeroUF": 35,
+            "operacaoExecutadaComSucesso": false,
+            "qtdApostas": 2,
+            "qtdCotaDigital": 38,
+            "qtdCotaDisponivel": 35,
+            "qtdCotaTotal": 50,
+            "qtdDuplosLoteca": 0,
+            "qtdNumeros": 9,
+            "qtdSimplesLoteca": 0,
+            "qtdTrevos": 0,
+            "qtdTriplosLoteca": 0,
+            "tipoConcurso": 2,
+            "uf": {
+              "id": 35,
+              "nome": "SAO PAULO           ",
+              "sigla": "SP"
+            },
+            "valorTarifaServico": 4.41,
+            "vrCotaComTarifa": 17.01,
+            "vrCotaSemTarifa": 12.6,
+            "vrPremioEstimado": 50000000,
+            "vrTarifaServicoUltimaCota": 4.41,
+            "vrUltimaCotaComTarifa": 17.01,
+            "vrUltimaCotaSemTarifa": 12.6
+          },
+          {
+            "codigoBolao": "MjAyNjsxMTs2MzA1NTM3MDM7MTA3OTU7",
+            "concurso": 7173,
+            "contemResiduo": true,
+            "dataSorteio": "29/11/2026",
+            "diaSorteio": "Domingo",
+            "horaSorteio": "11:00:00",
+            "idModalidade": 3,
+            "idMunicipio": 5220,
+            "index": 2,
+            "loterica": 3558,
+            "lotericaFavorita": false,
+            "modalidade": "QUINA",
+            "municipio": {
+              "id": {
+                "codigoUF": 35,
+                "digitoVerificador": 5,
+                "numero": 5220
+              },
+              "nome": "SOROCABA",
+              "uf": {
+                "id": 35,
+                "nome": "SAO PAULO           ",
+                "sigla": "SP"
+              }
+            },
+            "nomeFantasia": "J.H.S. LOTERIAS LTDA",
+            "nomeRazaoSocial": "J.H.S. LOTERIAS LTDA",
+            "numeroUF": 35,
+            "operacaoExecutadaComSucesso": false,
+            "qtdApostas": 2,
+            "qtdCotaDigital": 13,
+            "qtdCotaDisponivel": 11,
+            "qtdCotaTotal": 13,
+            "qtdDuplosLoteca": 0,
+            "qtdNumeros": 10,
+            "qtdSimplesLoteca": 0,
+            "qtdTrevos": 0,
+            "qtdTriplosLoteca": 0,
+            "tipoConcurso": 2,
+            "uf": {
+              "id": 35,
+              "nome": "SAO PAULO           ",
+              "sigla": "SP"
+            },
+            "valorTarifaServico": 33.92,
+            "vrCotaComTarifa": 130.84,
+            "vrCotaSemTarifa": 96.92,
+            "vrPremioEstimado": 50000000,
+            "vrTarifaServicoUltimaCota": 33.96,
+            "vrUltimaCotaComTarifa": 130.92,
+            "vrUltimaCotaSemTarifa": 96.96
+          },
+          {
+            "codigoBolao": "MjAyNjsxMTs2Mjc2MDg2MjM7MTA3OTU7",
+            "concurso": 7173,
+            "contemResiduo": true,
+            "dataSorteio": "29/11/2026",
+            "diaSorteio": "Domingo",
+            "horaSorteio": "11:00:00",
+            "idModalidade": 3,
+            "idMunicipio": 5030,
+            "index": 2,
+            "loterica": 21781,
+            "lotericaFavorita": false,
+            "modalidade": "QUINA",
+            "municipio": {
+              "id": {
+                "codigoUF": 35,
+                "digitoVerificador": 8,
+                "numero": 5030
+              },
+              "nome": "SAO PAULO",
+              "uf": {
+                "id": 35,
+                "nome": "SAO PAULO           ",
+                "sigla": "SP"
+              }
+            },
+            "nomeFantasia": "RAINHA DO BAIRRO LOTERIAS",
+            "nomeRazaoSocial": "RAINHA DO BAIRRO LOTERIAS LTDA",
+            "numeroUF": 35,
+            "operacaoExecutadaComSucesso": false,
+            "qtdApostas": 2,
+            "qtdCotaDigital": 15,
+            "qtdCotaDisponivel": 1,
+            "qtdCotaTotal": 15,
+            "qtdDuplosLoteca": 0,
+            "qtdNumeros": 8,
+            "qtdSimplesLoteca": 0,
+            "qtdTrevos": 0,
+            "qtdTriplosLoteca": 0,
+            "tipoConcurso": 2,
+            "uf": {
+              "id": 35,
+              "nome": "SAO PAULO           ",
+              "sigla": "SP"
+            },
+            "valorTarifaServico": 6.53,
+            "vrCotaComTarifa": 25.19,
+            "vrCotaSemTarifa": 18.66,
+            "vrPremioEstimado": 50000000,
+            "vrTarifaServicoUltimaCota": 6.58,
+            "vrUltimaCotaComTarifa": 25.34,
+            "vrUltimaCotaSemTarifa": 18.76
+          },
+          {
+            "codigoBolao": "MjAyNjsxMTs2MzA1MzE5MDM7MTA3OTU7",
+            "concurso": 7173,
+            "contemResiduo": true,
+            "dataSorteio": "29/11/2026",
+            "diaSorteio": "Domingo",
+            "horaSorteio": "11:00:00",
+            "idModalidade": 3,
+            "idMunicipio": 5030,
+            "index": 2,
+            "loterica": 23755,
+            "lotericaFavorita": false,
+            "modalidade": "QUINA",
+            "municipio": {
+              "id": {
+                "codigoUF": 35,
+                "digitoVerificador": 8,
+                "numero": 5030
+              },
+              "nome": "SAO PAULO",
+              "uf": {
+                "id": 35,
+                "nome": "SAO PAULO           ",
+                "sigla": "SP"
+              }
+            },
+            "nomeFantasia": "LOTERICA NOVA SORTE CURUCA",
+            "nomeRazaoSocial": "LOTERICA NOVA SORTE CURUCA LTDA",
+            "numeroUF": 35,
+            "operacaoExecutadaComSucesso": false,
+            "qtdApostas": 3,
+            "qtdCotaDigital": 32,
+            "qtdCotaDisponivel": 31,
+            "qtdCotaTotal": 32,
+            "qtdDuplosLoteca": 0,
+            "qtdNumeros": 9,
+            "qtdSimplesLoteca": 0,
+            "qtdTrevos": 0,
+            "qtdTriplosLoteca": 0,
+            "tipoConcurso": 2,
+            "uf": {
+              "id": 35,
+              "nome": "SAO PAULO           ",
+              "sigla": "SP"
+            },
+            "valorTarifaServico": 10.33,
+            "vrCotaComTarifa": 39.86,
+            "vrCotaSemTarifa": 29.53,
+            "vrPremioEstimado": 50000000,
+            "vrTarifaServicoUltimaCota": 10.52,
+            "vrUltimaCotaComTarifa": 40.09,
+            "vrUltimaCotaSemTarifa": 29.57
+          },
+          {
+            "codigoBolao": "MjAyNjsxMTs2Mjg5NTMxMTM7MTA3OTU7",
+            "concurso": 7173,
+            "contemResiduo": false,
+            "dataSorteio": "29/11/2026",
+            "diaSorteio": "Domingo",
+            "horaSorteio": "11:00:00",
+            "idModalidade": 3,
+            "idMunicipio": 5030,
+            "index": 2,
+            "loterica": 3796,
+            "lotericaFavorita": false,
+            "modalidade": "QUINA",
+            "municipio": {
+              "id": {
+                "codigoUF": 35,
+                "digitoVerificador": 8,
+                "numero": 5030
+              },
+              "nome": "SAO PAULO",
+              "uf": {
+                "id": 35,
+                "nome": "SAO PAULO           ",
+                "sigla": "SP"
+              }
+            },
+            "nomeFantasia": "CASABLANCA LOTERIAS",
+            "nomeRazaoSocial": "CASABLANCA LOTERIAS LTDA ME",
+            "numeroUF": 35,
+            "operacaoExecutadaComSucesso": false,
+            "qtdApostas": 10,
+            "qtdCotaDigital": 15,
+            "qtdCotaDisponivel": 4,
+            "qtdCotaTotal": 15,
+            "qtdDuplosLoteca": 0,
+            "qtdNumeros": 6,
+            "qtdSimplesLoteca": 0,
+            "qtdTrevos": 0,
+            "qtdTriplosLoteca": 0,
+            "tipoConcurso": 2,
+            "uf": {
+              "id": 35,
+              "nome": "SAO PAULO           ",
+              "sigla": "SP"
+            },
+            "valorTarifaServico": 3.5,
+            "vrCotaComTarifa": 13.5,
+            "vrCotaSemTarifa": 10,
+            "vrPremioEstimado": 50000000,
+            "vrTarifaServicoUltimaCota": 3.5,
+            "vrUltimaCotaComTarifa": 13.5,
+            "vrUltimaCotaSemTarifa": 10
+          },
+          {
+            "codigoBolao": "MjAyNjsxMTs2Mjc1NTgzMDU7MTA3OTU7",
+            "concurso": 7173,
+            "contemResiduo": false,
+            "dataSorteio": "29/11/2026",
+            "diaSorteio": "Domingo",
+            "horaSorteio": "11:00:00",
+            "idModalidade": 3,
+            "idMunicipio": 4425,
+            "index": 2,
+            "loterica": 7844,
+            "lotericaFavorita": false,
+            "modalidade": "QUINA",
+            "municipio": {
+              "id": {
+                "codigoUF": 35,
+                "digitoVerificador": 1,
+                "numero": 4425
+              },
+              "nome": "ROSANA",
+              "uf": {
+                "id": 35,
+                "nome": "SAO PAULO           ",
+                "sigla": "SP"
+              }
+            },
+            "nomeFantasia": "LOTERICA PE QUENTE",
+            "nomeRazaoSocial": "KAWASSAKI & ZAGO LTDA ME",
+            "numeroUF": 35,
+            "operacaoExecutadaComSucesso": false,
+            "qtdApostas": 10,
+            "qtdCotaDigital": 9,
+            "qtdCotaDisponivel": 7,
+            "qtdCotaTotal": 10,
+            "qtdDuplosLoteca": 0,
+            "qtdNumeros": 6,
+            "qtdSimplesLoteca": 0,
+            "qtdTrevos": 0,
+            "qtdTriplosLoteca": 0,
+            "tipoConcurso": 2,
+            "uf": {
+              "id": 35,
+              "nome": "SAO PAULO           ",
+              "sigla": "SP"
+            },
+            "valorTarifaServico": 5.25,
+            "vrCotaComTarifa": 20.25,
+            "vrCotaSemTarifa": 15,
+            "vrPremioEstimado": 50000000,
+            "vrTarifaServicoUltimaCota": 5.25,
+            "vrUltimaCotaComTarifa": 20.25,
+            "vrUltimaCotaSemTarifa": 15
+          },
+          {
+            "codigoBolao": "MjAyNjsxMTs1NTk2NTUxOTQ7MTA3OTU7",
+            "concurso": 7173,
+            "contemResiduo": true,
+            "dataSorteio": "29/11/2026",
+            "diaSorteio": "Domingo",
+            "horaSorteio": "11:00:00",
+            "idModalidade": 3,
+            "idMunicipio": 2590,
+            "index": 2,
+            "loterica": 1079,
+            "lotericaFavorita": false,
+            "modalidade": "QUINA",
+            "municipio": {
+              "id": {
+                "codigoUF": 35,
+                "digitoVerificador": 4,
+                "numero": 2590
+              },
+              "nome": "JUNDIAI",
+              "uf": {
+                "id": 35,
+                "nome": "SAO PAULO           ",
+                "sigla": "SP"
+              }
+            },
+            "nomeFantasia": "MOEDA DA SORTE",
+            "nomeRazaoSocial": "MOEDA DA SORTE LOTERIAS LTDA",
+            "numeroUF": 35,
+            "operacaoExecutadaComSucesso": false,
+            "qtdApostas": 5,
+            "qtdCotaDigital": 27,
+            "qtdCotaDisponivel": 27,
+            "qtdCotaTotal": 27,
+            "qtdDuplosLoteca": 0,
+            "qtdNumeros": 9,
+            "qtdSimplesLoteca": 0,
+            "qtdTrevos": 0,
+            "qtdTriplosLoteca": 0,
+            "tipoConcurso": 2,
+            "uf": {
+              "id": 35,
+              "nome": "SAO PAULO           ",
+              "sigla": "SP"
+            },
+            "valorTarifaServico": 20.41,
+            "vrCotaComTarifa": 78.74,
+            "vrCotaSemTarifa": 58.33,
+            "vrPremioEstimado": 50000000,
+            "vrTarifaServicoUltimaCota": 20.59,
+            "vrUltimaCotaComTarifa": 79.01,
+            "vrUltimaCotaSemTarifa": 58.42
+          },
+          {
+            "codigoBolao": "MjAyNjsxMTs2MzAzOTQyMTM7MTA3OTU7",
+            "concurso": 7173,
+            "contemResiduo": false,
+            "dataSorteio": "29/11/2026",
+            "diaSorteio": "Domingo",
+            "horaSorteio": "11:00:00",
+            "idModalidade": 3,
+            "idMunicipio": 3440,
+            "index": 2,
+            "loterica": 19289,
+            "lotericaFavorita": false,
+            "modalidade": "QUINA",
+            "municipio": {
+              "id": {
+                "codigoUF": 35,
+                "digitoVerificador": 1,
+                "numero": 3440
+              },
+              "nome": "OSASCO",
+              "uf": {
+                "id": 35,
+                "nome": "SAO PAULO           ",
+                "sigla": "SP"
+              }
+            },
+            "nomeFantasia": "FOLL-UZ LOTERICA LTDA - ME",
+            "nomeRazaoSocial": "FOLL-UZ LOTERICA LTDA - ME",
+            "numeroUF": 35,
+            "operacaoExecutadaComSucesso": false,
+            "qtdApostas": 3,
+            "qtdCotaDigital": 50,
+            "qtdCotaDisponivel": 11,
+            "qtdCotaTotal": 50,
+            "qtdDuplosLoteca": 0,
+            "qtdNumeros": 8,
+            "qtdSimplesLoteca": 0,
+            "qtdTrevos": 0,
+            "qtdTriplosLoteca": 0,
+            "tipoConcurso": 2,
+            "uf": {
+              "id": 35,
+              "nome": "SAO PAULO           ",
+              "sigla": "SP"
+            },
+            "valorTarifaServico": 2.94,
+            "vrCotaComTarifa": 11.34,
+            "vrCotaSemTarifa": 8.4,
+            "vrPremioEstimado": 50000000,
+            "vrTarifaServicoUltimaCota": 2.94,
+            "vrUltimaCotaComTarifa": 11.34,
+            "vrUltimaCotaSemTarifa": 8.4
+          },
+          {
+            "codigoBolao": "MjAyNjsxMTs2MzA1MjI2MDE7MTA3OTU7",
+            "concurso": 7173,
+            "contemResiduo": false,
+            "dataSorteio": "29/11/2026",
+            "diaSorteio": "Domingo",
+            "horaSorteio": "11:00:00",
+            "idModalidade": 3,
+            "idMunicipio": 1060,
+            "index": 2,
+            "loterica": 24531,
+            "lotericaFavorita": false,
+            "modalidade": "QUINA",
+            "municipio": {
+              "id": {
+                "codigoUF": 35,
+                "digitoVerificador": 9,
+                "numero": 1060
+              },
+              "nome": "CARAPICUIBA",
+              "uf": {
+                "id": 35,
+                "nome": "SAO PAULO           ",
+                "sigla": "SP"
+              }
+            },
+            "nomeFantasia": "LOTERICA SORTE PARATI",
+            "nomeRazaoSocial": "CASA LOTERICA SORTE PARATI LTDA - ME",
+            "numeroUF": 35,
+            "operacaoExecutadaComSucesso": false,
+            "qtdApostas": 2,
+            "qtdCotaDigital": 30,
+            "qtdCotaDisponivel": 28,
+            "qtdCotaTotal": 30,
+            "qtdDuplosLoteca": 0,
+            "qtdNumeros": 9,
+            "qtdSimplesLoteca": 0,
+            "qtdTrevos": 0,
+            "qtdTriplosLoteca": 0,
+            "tipoConcurso": 2,
+            "uf": {
+              "id": 35,
+              "nome": "SAO PAULO           ",
+              "sigla": "SP"
+            },
+            "valorTarifaServico": 7.35,
+            "vrCotaComTarifa": 28.35,
+            "vrCotaSemTarifa": 21,
+            "vrPremioEstimado": 50000000,
+            "vrTarifaServicoUltimaCota": 7.35,
+            "vrUltimaCotaComTarifa": 28.35,
+            "vrUltimaCotaSemTarifa": 21
+          },
+          {
+            "codigoBolao": "MjAyNjsxMTs2MzAwNzcwMDc7MTA3OTU7",
+            "concurso": 7173,
+            "contemResiduo": true,
+            "dataSorteio": "29/11/2026",
+            "diaSorteio": "Domingo",
+            "horaSorteio": "11:00:00",
+            "idModalidade": 3,
+            "idMunicipio": 4780,
+            "index": 2,
+            "loterica": 14603,
+            "lotericaFavorita": false,
+            "modalidade": "QUINA",
+            "municipio": {
+              "id": {
+                "codigoUF": 35,
+                "digitoVerificador": 9,
+                "numero": 4780
+              },
+              "nome": "SANTO ANDRE",
+              "uf": {
+                "id": 35,
+                "nome": "SAO PAULO           ",
+                "sigla": "SP"
+              }
+            },
+            "nomeFantasia": "PLAZA INDUSTRIAL LOTERIAS LTDA",
+            "nomeRazaoSocial": "PLAZA INDUSTRIAL LOTERIAS LTDA",
+            "numeroUF": 35,
+            "operacaoExecutadaComSucesso": false,
+            "qtdApostas": 4,
+            "qtdCotaDigital": 10,
+            "qtdCotaDisponivel": 5,
+            "qtdCotaTotal": 12,
+            "qtdDuplosLoteca": 0,
+            "qtdNumeros": 8,
+            "qtdSimplesLoteca": 0,
+            "qtdTrevos": 0,
+            "qtdTriplosLoteca": 0,
+            "tipoConcurso": 2,
+            "uf": {
+              "id": 35,
+              "nome": "SAO PAULO           ",
+              "sigla": "SP"
+            },
+            "valorTarifaServico": 16.33,
+            "vrCotaComTarifa": 62.99,
+            "vrCotaSemTarifa": 46.66,
+            "vrPremioEstimado": 50000000,
+            "vrTarifaServicoUltimaCota": 16.37,
+            "vrUltimaCotaComTarifa": 63.11,
+            "vrUltimaCotaSemTarifa": 46.74
+          },
+          {
+            "codigoBolao": "MjAyNjsxMTs2MzAwNjQ4MjA7MTA3OTU7",
+            "concurso": 7173,
+            "contemResiduo": false,
+            "dataSorteio": "29/11/2026",
+            "diaSorteio": "Domingo",
+            "horaSorteio": "11:00:00",
+            "idModalidade": 3,
+            "idMunicipio": 5030,
+            "index": 2,
+            "loterica": 4717,
+            "lotericaFavorita": false,
+            "modalidade": "QUINA",
+            "municipio": {
+              "id": {
+                "codigoUF": 35,
+                "digitoVerificador": 8,
+                "numero": 5030
+              },
+              "nome": "SAO PAULO",
+              "uf": {
+                "id": 35,
+                "nome": "SAO PAULO           ",
+                "sigla": "SP"
+              }
+            },
+            "nomeFantasia": "LOTECA MARIA DA SORTE",
+            "nomeRazaoSocial": "LOTECA DA MARIA DA SORTE LTDA ME",
+            "numeroUF": 35,
+            "operacaoExecutadaComSucesso": false,
+            "qtdApostas": 2,
+            "qtdCotaDigital": 4,
+            "qtdCotaDisponivel": 2,
+            "qtdCotaTotal": 10,
+            "qtdDuplosLoteca": 0,
+            "qtdNumeros": 10,
+            "qtdSimplesLoteca": 0,
+            "qtdTrevos": 0,
+            "qtdTriplosLoteca": 0,
+            "tipoConcurso": 2,
+            "uf": {
+              "id": 35,
+              "nome": "SAO PAULO           ",
+              "sigla": "SP"
+            },
+            "valorTarifaServico": 44.1,
+            "vrCotaComTarifa": 170.1,
+            "vrCotaSemTarifa": 126,
+            "vrPremioEstimado": 50000000,
+            "vrTarifaServicoUltimaCota": 44.1,
+            "vrUltimaCotaComTarifa": 170.1,
+            "vrUltimaCotaSemTarifa": 126
+          },
+          {
+            "codigoBolao": "MjAyNjsxMTs2MjgzNzc1MTg7MTA3OTU7",
+            "concurso": 7173,
+            "contemResiduo": true,
+            "dataSorteio": "29/11/2026",
+            "diaSorteio": "Domingo",
+            "horaSorteio": "11:00:00",
+            "idModalidade": 3,
+            "idMunicipio": 5030,
+            "index": 2,
+            "loterica": 21530,
+            "lotericaFavorita": false,
+            "modalidade": "QUINA",
+            "municipio": {
+              "id": {
+                "codigoUF": 35,
+                "digitoVerificador": 8,
+                "numero": 5030
+              },
+              "nome": "SAO PAULO",
+              "uf": {
+                "id": 35,
+                "nome": "SAO PAULO           ",
+                "sigla": "SP"
+              }
+            },
+            "nomeFantasia": "LOTERICA JARDIM ESTHER",
+            "nomeRazaoSocial": "CECTOR 02 CASA LOTCA LTDA ME",
+            "numeroUF": 35,
+            "operacaoExecutadaComSucesso": false,
+            "qtdApostas": 7,
+            "qtdCotaDigital": 10,
+            "qtdCotaDisponivel": 6,
+            "qtdCotaTotal": 10,
+            "qtdDuplosLoteca": 0,
+            "qtdNumeros": 6,
+            "qtdSimplesLoteca": 0,
+            "qtdTrevos": 0,
+            "qtdTriplosLoteca": 0,
+            "tipoConcurso": 2,
+            "uf": {
+              "id": 35,
+              "nome": "SAO PAULO           ",
+              "sigla": "SP"
+            },
+            "valorTarifaServico": 3.67,
+            "vrCotaComTarifa": 14.17,
+            "vrCotaSemTarifa": 10.5,
+            "vrPremioEstimado": 50000000,
+            "vrTarifaServicoUltimaCota": 3.72,
+            "vrUltimaCotaComTarifa": 14.22,
+            "vrUltimaCotaSemTarifa": 10.5
+          },
+          {
+            "codigoBolao": "MjAyNjsxMTs2MzA2NDE3MTc7MTA3OTU7",
+            "concurso": 7173,
+            "contemResiduo": true,
+            "dataSorteio": "29/11/2026",
+            "diaSorteio": "Domingo",
+            "horaSorteio": "11:00:00",
+            "idModalidade": 3,
+            "idMunicipio": 1380,
+            "index": 2,
+            "loterica": 1290,
+            "lotericaFavorita": false,
+            "modalidade": "QUINA",
+            "municipio": {
+              "id": {
+                "codigoUF": 35,
+                "digitoVerificador": 1,
+                "numero": 1380
+              },
+              "nome": "DIADEMA",
+              "uf": {
+                "id": 35,
+                "nome": "SAO PAULO           ",
+                "sigla": "SP"
+              }
+            },
+            "nomeFantasia": "LOTERICA POLONIA LTDA",
+            "nomeRazaoSocial": "LOTERICA POLONIA LTDA",
+            "numeroUF": 35,
+            "operacaoExecutadaComSucesso": false,
+            "qtdApostas": 5,
+            "qtdCotaDigital": 30,
+            "qtdCotaDisponivel": 26,
+            "qtdCotaTotal": 50,
+            "qtdDuplosLoteca": 0,
+            "qtdNumeros": 8,
+            "qtdSimplesLoteca": 0,
+            "qtdTrevos": 0,
+            "qtdTriplosLoteca": 0,
+            "tipoConcurso": 2,
+            "uf": {
+              "id": 35,
+              "nome": "SAO PAULO           ",
+              "sigla": "SP"
+            },
+            "valorTarifaServico": 4.89,
+            "vrCotaComTarifa": 18.89,
+            "vrCotaSemTarifa": 14,
+            "vrPremioEstimado": 50000000,
+            "vrTarifaServicoUltimaCota": 5.38,
+            "vrUltimaCotaComTarifa": 19.38,
+            "vrUltimaCotaSemTarifa": 14
+          },
+          {
+            "codigoBolao": "MjAyNjsxMTs2MjgxMTU2MTI7MTA3OTU7",
+            "concurso": 7173,
+            "contemResiduo": false,
+            "dataSorteio": "29/11/2026",
+            "diaSorteio": "Domingo",
+            "horaSorteio": "11:00:00",
+            "idModalidade": 3,
+            "idMunicipio": 5030,
+            "index": 2,
+            "loterica": 2005,
+            "lotericaFavorita": false,
+            "modalidade": "QUINA",
+            "municipio": {
+              "id": {
+                "codigoUF": 35,
+                "digitoVerificador": 8,
+                "numero": 5030
+              },
+              "nome": "SAO PAULO",
+              "uf": {
+                "id": 35,
+                "nome": "SAO PAULO           ",
+                "sigla": "SP"
+              }
+            },
+            "nomeFantasia": "TRI LOTERICA",
+            "nomeRazaoSocial": "TRI LOTERICA LTDA - ME",
+            "numeroUF": 35,
+            "operacaoExecutadaComSucesso": false,
+            "qtdApostas": 10,
+            "qtdCotaDigital": 50,
+            "qtdCotaDisponivel": 47,
+            "qtdCotaTotal": 50,
+            "qtdDuplosLoteca": 0,
+            "qtdNumeros": 9,
+            "qtdSimplesLoteca": 0,
+            "qtdTrevos": 0,
+            "qtdTriplosLoteca": 0,
+            "tipoConcurso": 2,
+            "uf": {
+              "id": 35,
+              "nome": "SAO PAULO           ",
+              "sigla": "SP"
+            },
+            "valorTarifaServico": 22.05,
+            "vrCotaComTarifa": 85.05,
+            "vrCotaSemTarifa": 63,
+            "vrPremioEstimado": 50000000,
+            "vrTarifaServicoUltimaCota": 22.05,
+            "vrUltimaCotaComTarifa": 85.05,
+            "vrUltimaCotaSemTarifa": 63
+          },
+          {
+            "codigoBolao": "MjAyNjsxMTs2Mjk0ODkxMDQ7MTA3OTU7",
+            "concurso": 7173,
+            "contemResiduo": false,
+            "dataSorteio": "29/11/2026",
+            "diaSorteio": "Domingo",
+            "horaSorteio": "11:00:00",
+            "idModalidade": 3,
+            "idMunicipio": 5030,
+            "index": 2,
+            "loterica": 12981,
+            "lotericaFavorita": false,
+            "modalidade": "QUINA",
+            "municipio": {
+              "id": {
+                "codigoUF": 35,
+                "digitoVerificador": 8,
+                "numero": 5030
+              },
+              "nome": "SAO PAULO",
+              "uf": {
+                "id": 35,
+                "nome": "SAO PAULO           ",
+                "sigla": "SP"
+              }
+            },
+            "nomeFantasia": "SUPER SORTE LOTERIAS",
+            "nomeRazaoSocial": "EMPREENDIMENTOS LOTERICOS SANTA CRUZ LTD",
+            "numeroUF": 35,
+            "operacaoExecutadaComSucesso": false,
+            "qtdApostas": 2,
+            "qtdCotaDigital": 21,
+            "qtdCotaDisponivel": 21,
+            "qtdCotaTotal": 21,
+            "qtdDuplosLoteca": 0,
+            "qtdNumeros": 10,
+            "qtdSimplesLoteca": 0,
+            "qtdTrevos": 0,
+            "qtdTriplosLoteca": 0,
+            "tipoConcurso": 2,
+            "uf": {
+              "id": 35,
+              "nome": "SAO PAULO           ",
+              "sigla": "SP"
+            },
+            "valorTarifaServico": 21,
+            "vrCotaComTarifa": 81,
+            "vrCotaSemTarifa": 60,
+            "vrPremioEstimado": 50000000,
+            "vrTarifaServicoUltimaCota": 21,
+            "vrUltimaCotaComTarifa": 81,
+            "vrUltimaCotaSemTarifa": 60
+          },
+          {
+            "codigoBolao": "MjAyNjsxMTs2MjM0NzExNzk7MTA3OTU7",
+            "concurso": 7173,
+            "contemResiduo": true,
+            "dataSorteio": "29/11/2026",
+            "diaSorteio": "Domingo",
+            "horaSorteio": "11:00:00",
+            "idModalidade": 3,
+            "idMunicipio": 5220,
+            "index": 2,
+            "loterica": 9904,
+            "lotericaFavorita": false,
+            "modalidade": "QUINA",
+            "municipio": {
+              "id": {
+                "codigoUF": 35,
+                "digitoVerificador": 5,
+                "numero": 5220
+              },
+              "nome": "SOROCABA",
+              "uf": {
+                "id": 35,
+                "nome": "SAO PAULO           ",
+                "sigla": "SP"
+              }
+            },
+            "nomeFantasia": "SITE LUCK LOTERIAS",
+            "nomeRazaoSocial": "SITE LUCK LOTERIAS LTDA ME",
+            "numeroUF": 35,
+            "operacaoExecutadaComSucesso": false,
+            "qtdApostas": 10,
+            "qtdCotaDigital": 9,
+            "qtdCotaDisponivel": 7,
+            "qtdCotaTotal": 10,
+            "qtdDuplosLoteca": 0,
+            "qtdNumeros": 7,
+            "qtdSimplesLoteca": 0,
+            "qtdTrevos": 0,
+            "qtdTriplosLoteca": 0,
+            "tipoConcurso": 2,
+            "uf": {
+              "id": 35,
+              "nome": "SAO PAULO           ",
+              "sigla": "SP"
+            },
+            "valorTarifaServico": 18.37,
+            "vrCotaComTarifa": 70.87,
+            "vrCotaSemTarifa": 52.5,
+            "vrPremioEstimado": 50000000,
+            "vrTarifaServicoUltimaCota": 18.42,
+            "vrUltimaCotaComTarifa": 70.92,
+            "vrUltimaCotaSemTarifa": 52.5
+          },
+          {
+            "codigoBolao": "MjAyNjsxMTs2MzAzOTQ4Mjg7MTA3OTU7",
+            "concurso": 7173,
+            "contemResiduo": true,
+            "dataSorteio": "29/11/2026",
+            "diaSorteio": "Domingo",
+            "horaSorteio": "11:00:00",
+            "idModalidade": 3,
+            "idMunicipio": 2590,
+            "index": 2,
+            "loterica": 14837,
+            "lotericaFavorita": false,
+            "modalidade": "QUINA",
+            "municipio": {
+              "id": {
+                "codigoUF": 35,
+                "digitoVerificador": 4,
+                "numero": 2590
+              },
+              "nome": "JUNDIAI",
+              "uf": {
+                "id": 35,
+                "nome": "SAO PAULO           ",
+                "sigla": "SP"
+              }
+            },
+            "nomeFantasia": "TOCA DA SORTE",
+            "nomeRazaoSocial": "LOTERICA TOCA DA SORTE DE JUNDIAI LTDA",
+            "numeroUF": 35,
+            "operacaoExecutadaComSucesso": false,
+            "qtdApostas": 7,
+            "qtdCotaDigital": 39,
+            "qtdCotaDisponivel": 7,
+            "qtdCotaTotal": 49,
+            "qtdDuplosLoteca": 0,
+            "qtdNumeros": 7,
+            "qtdSimplesLoteca": 0,
+            "qtdTrevos": 0,
+            "qtdTriplosLoteca": 0,
+            "tipoConcurso": 2,
+            "uf": {
+              "id": 35,
+              "nome": "SAO PAULO           ",
+              "sigla": "SP"
+            },
+            "valorTarifaServico": 2.62,
+            "vrCotaComTarifa": 10.12,
+            "vrCotaSemTarifa": 7.5,
+            "vrPremioEstimado": 50000000,
+            "vrTarifaServicoUltimaCota": 2.86,
+            "vrUltimaCotaComTarifa": 10.36,
+            "vrUltimaCotaSemTarifa": 7.5
+          },
+          {
+            "codigoBolao": "MjAyNjsxMTs2Mjk3MDU0MDU7MTA3OTU7",
+            "concurso": 7173,
+            "contemResiduo": false,
+            "dataSorteio": "29/11/2026",
+            "diaSorteio": "Domingo",
+            "horaSorteio": "11:00:00",
+            "idModalidade": 3,
+            "idMunicipio": 5030,
+            "index": 2,
+            "loterica": 20992,
+            "lotericaFavorita": false,
+            "modalidade": "QUINA",
+            "municipio": {
+              "id": {
+                "codigoUF": 35,
+                "digitoVerificador": 8,
+                "numero": 5030
+              },
+              "nome": "SAO PAULO",
+              "uf": {
+                "id": 35,
+                "nome": "SAO PAULO           ",
+                "sigla": "SP"
+              }
+            },
+            "nomeFantasia": "LOTERICA PALPITE PERFEITO",
+            "nomeRazaoSocial": "LOTERICA DA SORTE NEW VISION LTDA",
+            "numeroUF": 35,
+            "operacaoExecutadaComSucesso": false,
+            "qtdApostas": 4,
+            "qtdCotaDigital": 20,
+            "qtdCotaDisponivel": 19,
+            "qtdCotaTotal": 20,
+            "qtdDuplosLoteca": 0,
+            "qtdNumeros": 8,
+            "qtdSimplesLoteca": 0,
+            "qtdTrevos": 0,
+            "qtdTriplosLoteca": 0,
+            "tipoConcurso": 2,
+            "uf": {
+              "id": 35,
+              "nome": "SAO PAULO           ",
+              "sigla": "SP"
+            },
+            "valorTarifaServico": 9.8,
+            "vrCotaComTarifa": 37.8,
+            "vrCotaSemTarifa": 28,
+            "vrPremioEstimado": 50000000,
+            "vrTarifaServicoUltimaCota": 9.8,
+            "vrUltimaCotaComTarifa": 37.8,
+            "vrUltimaCotaSemTarifa": 28
+          },
+          {
+            "codigoBolao": "MjAyNjsxMTs2Mjk0Nzk2NTk7MTA3OTU7",
+            "concurso": 7173,
+            "contemResiduo": false,
+            "dataSorteio": "29/11/2026",
+            "diaSorteio": "Domingo",
+            "horaSorteio": "11:00:00",
+            "idModalidade": 3,
+            "idMunicipio": 410,
+            "index": 2,
+            "loterica": 21107,
+            "lotericaFavorita": false,
+            "modalidade": "QUINA",
+            "municipio": {
+              "id": {
+                "codigoUF": 35,
+                "digitoVerificador": 7,
+                "numero": 410
+              },
+              "nome": "ATIBAIA",
+              "uf": {
+                "id": 35,
+                "nome": "SAO PAULO           ",
+                "sigla": "SP"
+              }
+            },
+            "nomeFantasia": "LUCK  HOUSE LOTERIAS LTDA",
+            "nomeRazaoSocial": "LUCK  HOUSE LOTERIAS LTDA",
+            "numeroUF": 35,
+            "operacaoExecutadaComSucesso": false,
+            "qtdApostas": 10,
+            "qtdCotaDigital": 11,
+            "qtdCotaDisponivel": 7,
+            "qtdCotaTotal": 35,
+            "qtdDuplosLoteca": 0,
+            "qtdNumeros": 7,
+            "qtdSimplesLoteca": 0,
+            "qtdTrevos": 0,
+            "qtdTriplosLoteca": 0,
+            "tipoConcurso": 2,
+            "uf": {
+              "id": 35,
+              "nome": "SAO PAULO           ",
+              "sigla": "SP"
+            },
+            "valorTarifaServico": 5.25,
+            "vrCotaComTarifa": 20.25,
+            "vrCotaSemTarifa": 15,
+            "vrPremioEstimado": 50000000,
+            "vrTarifaServicoUltimaCota": 5.25,
+            "vrUltimaCotaComTarifa": 20.25,
+            "vrUltimaCotaSemTarifa": 15
+          },
+          {
+            "codigoBolao": "MjAyNjsxMTs2MzA2NjA3MDc7MTA3OTU7",
+            "concurso": 7173,
+            "contemResiduo": true,
+            "dataSorteio": "29/11/2026",
+            "diaSorteio": "Domingo",
+            "horaSorteio": "11:00:00",
+            "idModalidade": 3,
+            "idMunicipio": 4990,
+            "index": 2,
+            "loterica": 1994,
+            "lotericaFavorita": false,
+            "modalidade": "QUINA",
+            "municipio": {
+              "id": {
+                "codigoUF": 35,
+                "digitoVerificador": 4,
+                "numero": 4990
+              },
+              "nome": "SAO JOSE DOS CAMPOS",
+              "uf": {
+                "id": 35,
+                "nome": "SAO PAULO           ",
+                "sigla": "SP"
+              }
+            },
+            "nomeFantasia": "LOTERICA 70",
+            "nomeRazaoSocial": "JALVI LOTERIAS LTDA-ME",
+            "numeroUF": 35,
+            "operacaoExecutadaComSucesso": false,
+            "qtdApostas": 2,
+            "qtdCotaDigital": 40,
+            "qtdCotaDisponivel": 39,
+            "qtdCotaTotal": 40,
+            "qtdDuplosLoteca": 0,
+            "qtdNumeros": 13,
+            "qtdSimplesLoteca": 0,
+            "qtdTrevos": 0,
+            "qtdTriplosLoteca": 0,
+            "tipoConcurso": 2,
+            "uf": {
+              "id": 35,
+              "nome": "SAO PAULO           ",
+              "sigla": "SP"
+            },
+            "valorTarifaServico": 56.3,
+            "vrCotaComTarifa": 217.17,
+            "vrCotaSemTarifa": 160.87,
+            "vrPremioEstimado": 50000000,
+            "vrTarifaServicoUltimaCota": 56.55,
+            "vrUltimaCotaComTarifa": 217.62,
+            "vrUltimaCotaSemTarifa": 161.07
+          },
+          {
+            "codigoBolao": "MjAyNjsxMTs2Mjk4NDYyMDk7MTA3OTU7",
+            "concurso": 7173,
+            "contemResiduo": false,
+            "dataSorteio": "29/11/2026",
+            "diaSorteio": "Domingo",
+            "horaSorteio": "11:00:00",
+            "idModalidade": 3,
+            "idMunicipio": 1620,
+            "index": 2,
+            "loterica": 12441,
+            "lotericaFavorita": false,
+            "modalidade": "QUINA",
+            "municipio": {
+              "id": {
+                "codigoUF": 35,
+                "digitoVerificador": 0,
+                "numero": 1620
+              },
+              "nome": "FRANCA",
+              "uf": {
+                "id": 35,
+                "nome": "SAO PAULO           ",
+                "sigla": "SP"
+              }
+            },
+            "nomeFantasia": "LOTERICA CACULA DE FRANCA LTDA ME",
+            "nomeRazaoSocial": "LOTERICA CACULA DE FRANCA LTDA ME",
+            "numeroUF": 35,
+            "operacaoExecutadaComSucesso": false,
+            "qtdApostas": 8,
+            "qtdCotaDigital": 50,
+            "qtdCotaDisponivel": 38,
+            "qtdCotaTotal": 50,
+            "qtdDuplosLoteca": 0,
+            "qtdNumeros": 10,
+            "qtdSimplesLoteca": 0,
+            "qtdTrevos": 0,
+            "qtdTriplosLoteca": 0,
+            "tipoConcurso": 2,
+            "uf": {
+              "id": 35,
+              "nome": "SAO PAULO           ",
+              "sigla": "SP"
+            },
+            "valorTarifaServico": 35.28,
+            "vrCotaComTarifa": 136.08,
+            "vrCotaSemTarifa": 100.8,
+            "vrPremioEstimado": 50000000,
+            "vrTarifaServicoUltimaCota": 35.28,
+            "vrUltimaCotaComTarifa": 136.08,
+            "vrUltimaCotaSemTarifa": 100.8
+          },
+          {
+            "codigoBolao": "MjAyNjsxMTs2MzA1ODIxMDM7MTA3OTU7",
+            "concurso": 7173,
+            "contemResiduo": false,
+            "dataSorteio": "29/11/2026",
+            "diaSorteio": "Domingo",
+            "horaSorteio": "11:00:00",
+            "idModalidade": 3,
+            "idMunicipio": 5030,
+            "index": 2,
+            "loterica": 8321,
+            "lotericaFavorita": false,
+            "modalidade": "QUINA",
+            "municipio": {
+              "id": {
+                "codigoUF": 35,
+                "digitoVerificador": 8,
+                "numero": 5030
+              },
+              "nome": "SAO PAULO",
+              "uf": {
+                "id": 35,
+                "nome": "SAO PAULO           ",
+                "sigla": "SP"
+              }
+            },
+            "nomeFantasia": "SECULO XXI",
+            "nomeRazaoSocial": "LOTCA SECULO XXI LTDA",
+            "numeroUF": 35,
+            "operacaoExecutadaComSucesso": false,
+            "qtdApostas": 2,
+            "qtdCotaDigital": 50,
+            "qtdCotaDisponivel": 46,
+            "qtdCotaTotal": 50,
+            "qtdDuplosLoteca": 0,
+            "qtdNumeros": 9,
+            "qtdSimplesLoteca": 0,
+            "qtdTrevos": 0,
+            "qtdTriplosLoteca": 0,
+            "tipoConcurso": 2,
+            "uf": {
+              "id": 35,
+              "nome": "SAO PAULO           ",
+              "sigla": "SP"
+            },
+            "valorTarifaServico": 4.41,
+            "vrCotaComTarifa": 17.01,
+            "vrCotaSemTarifa": 12.6,
+            "vrPremioEstimado": 50000000,
+            "vrTarifaServicoUltimaCota": 4.41,
+            "vrUltimaCotaComTarifa": 17.01,
+            "vrUltimaCotaSemTarifa": 12.6
+          },
+          {
+            "codigoBolao": "MjAyNjsxMTs2MzAxMTcwMTc7MTA3OTU7",
+            "concurso": 7173,
+            "contemResiduo": true,
+            "dataSorteio": "29/11/2026",
+            "diaSorteio": "Domingo",
+            "horaSorteio": "11:00:00",
+            "idModalidade": 3,
+            "idMunicipio": 5030,
+            "index": 2,
+            "loterica": 2115,
+            "lotericaFavorita": false,
+            "modalidade": "QUINA",
+            "municipio": {
+              "id": {
+                "codigoUF": 35,
+                "digitoVerificador": 8,
+                "numero": 5030
+              },
+              "nome": "SAO PAULO",
+              "uf": {
+                "id": 35,
+                "nome": "SAO PAULO           ",
+                "sigla": "SP"
+              }
+            },
+            "nomeFantasia": "CASA LOTERICA REGISA",
+            "nomeRazaoSocial": "CASA LOTERICA REGISA LTDA",
+            "numeroUF": 35,
+            "operacaoExecutadaComSucesso": false,
+            "qtdApostas": 5,
+            "qtdCotaDigital": 40,
+            "qtdCotaDisponivel": 39,
+            "qtdCotaTotal": 40,
+            "qtdDuplosLoteca": 0,
+            "qtdNumeros": 10,
+            "qtdSimplesLoteca": 0,
+            "qtdTrevos": 0,
+            "qtdTriplosLoteca": 0,
+            "tipoConcurso": 2,
+            "uf": {
+              "id": 35,
+              "nome": "SAO PAULO           ",
+              "sigla": "SP"
+            },
+            "valorTarifaServico": 27.56,
+            "vrCotaComTarifa": 106.31,
+            "vrCotaSemTarifa": 78.75,
+            "vrPremioEstimado": 50000000,
+            "vrTarifaServicoUltimaCota": 27.66,
+            "vrUltimaCotaComTarifa": 106.41,
+            "vrUltimaCotaSemTarifa": 78.75
+          },
+          {
+            "codigoBolao": "MjAyNjsxMTs2MzA5ODA0MTA7MTA3OTU7",
+            "concurso": 7173,
+            "contemResiduo": false,
+            "dataSorteio": "29/11/2026",
+            "diaSorteio": "Domingo",
+            "horaSorteio": "11:00:00",
+            "idModalidade": 3,
+            "idMunicipio": 5030,
+            "index": 2,
+            "loterica": 13578,
+            "lotericaFavorita": false,
+            "modalidade": "QUINA",
+            "municipio": {
+              "id": {
+                "codigoUF": 35,
+                "digitoVerificador": 8,
+                "numero": 5030
+              },
+              "nome": "SAO PAULO",
+              "uf": {
+                "id": 35,
+                "nome": "SAO PAULO           ",
+                "sigla": "SP"
+              }
+            },
+            "nomeFantasia": "LOTERICA RICARDO JAFET",
+            "nomeRazaoSocial": "LOTERICA RICARDO JAFET LTDA - ME",
+            "numeroUF": 35,
+            "operacaoExecutadaComSucesso": false,
+            "qtdApostas": 2,
+            "qtdCotaDigital": 3,
+            "qtdCotaDisponivel": 3,
+            "qtdCotaTotal": 10,
+            "qtdDuplosLoteca": 0,
+            "qtdNumeros": 10,
+            "qtdSimplesLoteca": 0,
+            "qtdTrevos": 0,
+            "qtdTriplosLoteca": 0,
+            "tipoConcurso": 2,
+            "uf": {
+              "id": 35,
+              "nome": "SAO PAULO           ",
+              "sigla": "SP"
+            },
+            "valorTarifaServico": 44.1,
+            "vrCotaComTarifa": 170.1,
+            "vrCotaSemTarifa": 126,
+            "vrPremioEstimado": 50000000,
+            "vrTarifaServicoUltimaCota": 44.1,
+            "vrUltimaCotaComTarifa": 170.1,
+            "vrUltimaCotaSemTarifa": 126
+          }
+        ],
+        "paginaAtual": 51,
+        "totalRegistros": 9785,
+        "ultimaPagina": 327,
+        "valorMenorCota": 3
+      },
+      "versao": "2.99.10.43"
+    },
+    "ts": 1795359311151,
+    "url": "/silce-servico-rest/rest/v1/Ym9sb2VzL3JlY3VwZXJhci1ib2xvZXMtZGlzcG9uaXZlaXM=/?q=%5B%1E;%1F%C2%BA5%0C:%3C%C2%BD%11%C2%98f%C3%88%C3%B1%C2%A3%0Caxe%11%C3%AB%C3%95%C2%A7%C2%87%0E%0F!%C3%A8m%C3%A0%C2%83%C2%BD,%C2%88%C3%98D%C2%97%11hnd%C3%BE%18%C3%8D%038%C2%B2%C2%96%C2%9D%1C%C2%B1%19M1%C2%9Dh%14%2B%C2%A2%C2%9C%0An;%023%1F%C3%8B%0A%01-%C2%9AO%C2%93%12+%5C%C3%AD%C2%96a%C2%845%C3%B4%7B%0B%C3%98%C2%80%C2%BD%3C%C2%97%C2%A8%C2%9EI%C2%A2%C2%98%1C%C3%A7kMS%C3%A1%C3%85C%C2%94%C3%8C%C3%AC%C2%BF%12D%C3%93q%C2%96!%23!%23!%C2%85%C3%BA%C3%88YSY%0Bl%C3%A4ta%C2%A4%C2%9Ahl%1B!%23!%23!forge.random.get"
+  },
+  {
+    "data": {
+      "dataHoraServidor": "2026-11-22T11:55:27.382",
+      "payload": {
+        "apostas": [
+          {
+            "dezenas": [
+              5,
+              26,
+              27,
+              50,
+              54,
+              67,
+              68,
+              70
+            ],
+            "indicadorSurpresinha": true
+          },
+          {
+            "dezenas": [
+              1,
+              13,
+              15,
+              22,
+              52,
+              66,
+              67,
+              80
+            ],
+            "indicadorSurpresinha": true
+          },
+          {
+            "dezenas": [
+              14,
+              17,
+              24,
+              32,
+              36,
+              53,
+              54,
+              74
+            ],
+            "indicadorSurpresinha": true
+          },
+          {
+            "dezenas": [
+              7,
+              9,
+              30,
+              31,
+              32,
+              48,
+              72,
+              79
+            ],
+            "indicadorSurpresinha": true
+          },
+          {
+            "dezenas": [
+              11,
+              15,
+              32,
+              35,
+              40,
+              47,
+              62,
+              70
+            ],
+            "indicadorSurpresinha": true
+          },
+          {
+            "dezenas": [
+              4,
+              6,
+              14,
+              28,
+              29,
+              35,
+              41,
+              79
+            ],
+            "indicadorSurpresinha": true
+          }
+        ],
+        "concurso": 7173,
+        "contemResiduo": false,
+        "dataSorteio": "29/11/2026",
+        "diaSorteio": "Domingo",
+        "horaSorteio": "11:00:00",
+        "loterica": 21142,
+        "lotericaFormatada": {
+          "bairro": "CONJ HAB SAO JOSE                       ",
+          "codigo": "21.021142-3",
+          "dv": 3,
+          "dvMunicipio": 1,
+          "id": 21142,
+          "idMunicipio": 960,
+          "idUF": 35,
+          "logradouro": "EST DA BRAGANTINA                                 ",
+          "nome": "MEGA SORTE LOTERIAS CAMPO LIMPO LTDA                                                                               ",
+          "nomeFantasia": "MEGA SORTE LOTERIAS",
+          "nomeMunicipio": "CAMPO LIMPO PAULISTA               ",
+          "nomeUF": "SAO PAULO           ",
+          "numeroFormatado": "21.021142-3",
+          "polo": 21,
+          "situacao": {
+            "codigo": 1,
+            "descricao": "ATIVO                              ",
+            "valor": 1
+          }
+        },
+        "modalidade": "QUINA",
+        "municipioCota": {
+          "id": {
+            "codigoUF": 35,
+            "digitoVerificador": 1,
+            "numero": 960
+          },
+          "nome": "CAMPO LIMPO PAULISTA",
+          "uf": {
+            "id": 35,
+            "nome": "SAO PAULO           ",
+            "sigla": "SP"
+          }
+        },
+        "nomeFantasia": "MEGA SORTE LOTERIAS",
+        "qtdApostas": 6,
+        "qtdCotaDisponivel": 20,
+        "qtdCotaTotal": 25,
+        "qtdNumeros": 8,
+        "tipoConcurso": 2,
+        "uf": {
+          "id": 35,
+          "nome": "SAO PAULO           ",
+          "sigla": "SP"
+        },
+        "vrCotaComTarifa": 45.36,
+        "vrCotaSemTarifa": 33.6,
+        "vrPremioEstimado": 50000000,
+        "vrTarifaServicoCota": 11.76,
+        "vrTarifaServicoUltimaCota": 11.76,
+        "vrUltimaCotaComTarifa": 45.36,
+        "vrUltimaCotaSemTarifa": 33.6
+      },
+      "versao": "2.99.10.43"
+    },
+    "ts": 1795359322824,
+    "url": "/silce-servico-rest/rest/v1/Ym9sb2VzL2RldGFsaGFyLWJvbGFv/?q=%60%0F%26%04Ra%1B%C3%B8$%C3%9C%C3%BCg%03%C2%B2$%1A7%C2%8F00%C3%96c%C2%95D%C2%88%25Qx%C2%A8%C3%86%C3%90%2B%C2%BE%C3%88%C3%A1J%C2%9D%C2%BC%C3%B7%17%C3%BF%7F%C3%B3%7D%3C%C2%85k:!%23!%23!%C2%85%C3%BA%C3%88YSY%0Bl%C3%A4ta%C2%A4%C2%9Ahl%1B!%23!%23!forge.random.get"
+  },
+  {
+    "data": {
+      "dataHoraServidor": "2026-11-22T11:55:31.212",
+      "payload": {
+        "apostas": [
+          {
+            "dezenas": [
+              5,
+              24,
+              50,
+              61,
+              64
+            ],
+            "indicadorSurpresinha": true
+          },
+          {
+            "dezenas": [
+              1,
+              35,
+              54,
+              79,
+              80
+            ],
+            "indicadorSurpresinha": true
+          },
+          {
+            "dezenas": [
+              15,
+              17,
+              25,
+              46,
+              60
+            ],
+            "indicadorSurpresinha": true
+          },
+          {
+            "dezenas": [
+              41,
+              48,
+              75,
+              77,
+              80
+            ],
+            "indicadorSurpresinha": true
+          },
+          {
+            "dezenas": [
+              4,
+              21,
+              66,
+              70,
+              75
+            ],
+            "indicadorSurpresinha": true
+          },
+          {
+            "dezenas": [
+              1,
+              14,
+              15,
+              47,
+              51
+            ],
+            "indicadorSurpresinha": true
+          },
+          {
+            "dezenas": [
+              54,
+              55,
+              60,
+              65,
+              67
+            ],
+            "indicadorSurpresinha": true
+          },
+          {
+            "dezenas": [
+              25,
+              28,
+              35,
+              55,
+              60
+            ],
+            "indicadorSurpresinha": true
+          },
+          {
+            "dezenas": [
+              22,
+              41,
+              52,
+              65,
+              71
+            ],
+            "indicadorSurpresinha": true
+          },
+          {
+            "dezenas": [
+              18,
+              58,
+              70,
+              75,
+              78
+            ],
+            "indicadorSurpresinha": true
+          }
+        ],
+        "concurso": 7173,
+        "contemResiduo": true,
+        "dataSorteio": "29/11/2026",
+        "diaSorteio": "Domingo",
+        "horaSorteio": "11:00:00",
+        "loterica": 14420,
+        "lotericaFormatada": {
+          "bairro": "CENTRO                                  ",
+          "codigo": "21.014420-3",
+          "dv": 3,
+          "dvMunicipio": 4,
+          "id": 14420,
+          "idMunicipio": 275,
+          "idUF": 35,
+          "logradouro": "R CEL JOAQUIM AUGUSTO                             ",
+          "nome": "LOTERICA  ARAÇARI  LTDA                                                                                            ",
+          "nomeFantasia": "LOTERICA  ARAÇARIGUAMA",
+          "nomeMunicipio": "ARACARIGUAMA                       ",
+          "nomeUF": "SAO PAULO           ",
+          "numeroFormatado": "21.014420-3",
+          "polo": 21,
+          "situacao": {
+            "codigo": 1,
+            "descricao": "ATIVO                              ",
+            "valor": 1
+          }
+        },
+        "modalidade": "QUINA",
+        "municipioCota": {
+          "id": {
+            "codigoUF": 35,
+            "digitoVerificador": 4,
+            "numero": 275
+          },
+          "nome": "ARACARIGUAMA",
+          "uf": {
+            "id": 35,
+            "nome": "SAO PAULO           ",
+            "sigla": "SP"
+          }
+        },
+        "nomeFantasia": "LOTERICA  ARAÇARIGUAMA",
+        "qtdApostas": 10,
+        "qtdCotaDisponivel": 3,
+        "qtdCotaTotal": 4,
+        "qtdNumeros": 5,
+        "tipoConcurso": 2,
+        "uf": {
+          "id": 35,
+          "nome": "SAO PAULO           ",
+          "sigla": "SP"
+        },
+        "vrCotaComTarifa": 8.43,
+        "vrCotaSemTarifa": 6.25,
+        "vrPremioEstimado": 50000000,
+        "vrTarifaServicoCota": 2.18,
+        "vrTarifaServicoUltimaCota": 2.21,
+        "vrUltimaCotaComTarifa": 8.46,
+        "vrUltimaCotaSemTarifa": 6.25
+      },
+      "versao": "2.99.10.43"
+    },
+    "ts": 1795359326666,
+    "url": "/silce-servico-rest/rest/v1/Ym9sb2VzL2RldGFsaGFyLWJvbGFv/?q=%60%0F%26%04Ra%1B%C3%B8$%C3%9C%C3%BCg%03%C2%B2$%1A:2%C2%BDfT%C2%8A%C3%9D%C2%8C%C3%9B7%C2%BE%C2%AD%0A%C2%86%13%C3%AA%C2%9D%C3%A2%C3%AE%C3%95Tp%C2%AA:2N%07M%C2%A0%C2%A9N%C3%83!%23!%23!%C2%85%C3%BA%C3%88YSY%0Bl%C3%A4ta%C2%A4%C2%9Ahl%1B!%23!%23!forge.random.get"
+  },
+  {
+    "data": {
+      "dataHoraServidor": "2026-11-22T11:55:34.268",
+      "payload": {
+        "apostas": [
+          {
+            "dezenas": [
+              12,
+              24,
+              43,
+              50,
+              65,
+              66,
+              72,
+              77
+            ],
+            "indicadorSurpresinha": true
+          },
+          {
+            "dezenas": [
+              2,
+              4,
+              13,
+              37,
+              61,
+              69,
+              73,
+              79
+            ],
+            "indicadorSurpresinha": true
+          },
+          {
+            "dezenas": [
+              13,
+              18,
+              49,
+              54,
+              55,
+              62,
+              72,
+              77
+            ],
+            "indicadorSurpresinha": true
+          },
+          {
+            "dezenas": [
+              7,
+              8,
+              9,
+              32,
+              39,
+              41,
+              57,
+              72
+            ],
+            "indicadorSurpresinha": true
+          },
+          {
+            "dezenas": [
+              9,
+              13,
+              14,
+              42,
+              51,
+              53,
+              64,
+              77
+            ],
+            "indicadorSurpresinha": true
+          }
+        ],
+        "concurso": 7173,
+        "contemResiduo": true,
+        "dataSorteio": "29/11/2026",
+        "diaSorteio": "Domingo",
+        "horaSorteio": "11:00:00",
+        "loterica": 22006,
+        "lotericaFormatada": {
+          "bairro": "ACLIMACAO                               ",
+          "codigo": "21.022006-6",
+          "dv": 6,
+          "dvMunicipio": 8,
+          "id": 22006,
+          "idMunicipio": 5030,
+          "idUF": 35,
+          "logradouro": "AV ACLIMACAO                                      ",
+          "nome": "LOTERICA G3 ACLIMACAO LTDA                                                                                         ",
+          "nomeFantasia": "LOTERICA G3 ACLIMACAO",
+          "nomeMunicipio": "SAO PAULO                          ",
+          "nomeUF": "SAO PAULO           ",
+          "numeroFormatado": "21.022006-6",
+          "polo": 21,
+          "situacao": {
+            "codigo": 1,
+            "descricao": "ATIVO                              ",
+            "valor": 1
+          }
+        },
+        "modalidade": "QUINA",
+        "municipioCota": {
+          "id": {
+            "codigoUF": 35,
+            "digitoVerificador": 8,
+            "numero": 5030
+          },
+          "nome": "SAO PAULO",
+          "uf": {
+            "id": 35,
+            "nome": "SAO PAULO           ",
+            "sigla": "SP"
+          }
+        },
+        "nomeFantasia": "LOTERICA G3 ACLIMACAO",
+        "qtdApostas": 5,
+        "qtdCotaDisponivel": 20,
+        "qtdCotaTotal": 30,
+        "qtdNumeros": 8,
+        "tipoConcurso": 2,
+        "uf": {
+          "id": 35,
+          "nome": "SAO PAULO           ",
+          "sigla": "SP"
+        },
+        "vrCotaComTarifa": 31.49,
+        "vrCotaSemTarifa": 23.33,
+        "vrPremioEstimado": 50000000,
+        "vrTarifaServicoCota": 8.16,
+        "vrTarifaServicoUltimaCota": 8.35,
+        "vrUltimaCotaComTarifa": 31.78,
+        "vrUltimaCotaSemTarifa": 23.43
+      },
+      "versao": "2.99.10.43"
+    },
+    "ts": 1795359329702,
+    "url": "/silce-servico-rest/rest/v1/Ym9sb2VzL2RldGFsaGFyLWJvbGFv/?q=%60%0F%26%04Ra%1B%C3%B8$%C3%9C%C3%BCg%03%C2%B2$%1A%12%C2%A0%60V%7FSHc%08%C3%A9%C3%B9A%C2%A5%C3%82%18%18%C3%81%C2%BD%7C%C2%85%0A%C3%BD%C3%97F!%0Fv%C3%B4%1E%1EK;!%23!%23!%C2%85%C3%BA%C3%88YSY%0Bl%C3%A4ta%C2%A4%C2%9Ahl%1B!%23!%23!forge.random.get"
+  },
+  {
+    "data": {
+      "dataHoraServidor": "2026-11-22T11:55:36.872",
+      "payload": {
+        "apostas": [
+          {
+            "dezenas": [
+              12,
+              17,
+              26,
+              45,
+              62,
+              65,
+              73
+            ],
+            "indicadorSurpresinha": false
+          },
+          {
+            "dezenas": [
+              22,
+              25,
+              28,
+              40,
+              52,
+              58,
+              77
+            ],
+            "indicadorSurpresinha": false
+          },
+          {
+            "dezenas": [
+              17,
+              21,
+              25,
+              26,
+              38,
+              42,
+              70
+            ],
+            "indicadorSurpresinha": true
+          },
+          {
+            "dezenas": [
+              6,
+              9,
+              15,
+              33,
+              53,
+              61,
+              80
+            ],
+            "indicadorSurpresinha": true
+          },
+          {
+            "dezenas": [
+              19,
+              22,
+              31,
+              41,
+              51,
+              61,
+              70
+            ],
+            "indicadorSurpresinha": true
+          },
+          {
+            "dezenas": [
+              1,
+              8,
+              10,
+              40,
+              49,
+              68,
+              75
+            ],
+            "indicadorSurpresinha": true
+          },
+          {
+            "dezenas": [
+              3,
+              5,
+              30,
+              57,
+              63,
+              69,
+              80
+            ],
+            "indicadorSurpresinha": true
+          }
+        ],
+        "concurso": 7173,
+        "contemResiduo": true,
+        "dataSorteio": "29/11/2026",
+        "diaSorteio": "Domingo",
+        "horaSorteio": "11:00:00",
+        "loterica": 2030,
+        "lotericaFormatada": {
+          "bairro": "VELEIROS                                ",
+          "codigo": "21.002030-0",
+          "dv": 0,
+          "dvMunicipio": 8,
+          "id": 2030,
+          "idMunicipio": 5030,
+          "idUF": 35,
+          "logradouro": "AV LEBLON                                         ",
+          "nome": "ATLANTICA LOTERICA LTDA                                                                                            ",
+          "nomeFantasia": "ATLANTICA LOTERICA LTDA",
+          "nomeMunicipio": "SAO PAULO                          ",
+          "nomeUF": "SAO PAULO           ",
+          "numeroFormatado": "21.002030-0",
+          "polo": 21,
+          "situacao": {
+            "codigo": 1,
+            "descricao": "ATIVO                              ",
+            "valor": 1
+          }
+        },
+        "modalidade": "QUINA",
+        "municipioCota": {
+          "id": {
+            "codigoUF": 35,
+            "digitoVerificador": 8,
+            "numero": 5030
+          },
+          "nome": "SAO PAULO",
+          "uf": {
+            "id": 35,
+            "nome": "SAO PAULO           ",
+            "sigla": "SP"
+          }
+        },
+        "nomeFantasia": "ATLANTICA LOTERICA LTDA",
+        "qtdApostas": 7,
+        "qtdCotaDisponivel": 24,
+        "qtdCotaTotal": 25,
+        "qtdNumeros": 7,
+        "tipoConcurso": 2,
+        "uf": {
+          "id": 35,
+          "nome": "SAO PAULO           ",
+          "sigla": "SP"
+        },
+        "vrCotaComTarifa": 19.84,
+        "vrCotaSemTarifa": 14.7,
+        "vrPremioEstimado": 50000000,
+        "vrTarifaServicoCota": 5.14,
+        "vrTarifaServicoUltimaCota": 5.26,
+        "vrUltimaCotaComTarifa": 19.96,
+        "vrUltimaCotaSemTarifa": 14.7
+      },
+      "versao": "2.99.10.43"
+    },
+    "ts": 1795359332315,
+    "url": "/silce-servico-rest/rest/v1/Ym9sb2VzL2RldGFsaGFyLWJvbGFv/?q=%60%0F%26%04Ra%1B%C3%B8$%C3%9C%C3%BCg%03%C2%B2$%1A%2FL%C2%8C%C2%B3U%C2%A6%C2%A6%C3%9B%07%C2%9C%12f%08%C2%ACq%0C%C3%9Aq3%C2%A53rMt%C2%92%19%08%C2%817+%0E-!%23!%23!%C2%85%C3%BA%C3%88YSY%0Bl%C3%A4ta%C2%A4%C2%9Ahl%1B!%23!%23!forge.random.get"
+  },
+  {
+    "data": {
+      "dataHoraServidor": "2026-11-22T11:55:39.212",
+      "payload": {
+        "apostas": [
+          {
+            "dezenas": [
+              21,
+              28,
+              41,
+              52,
+              72,
+              78
+            ],
+            "indicadorSurpresinha": true
+          },
+          {
+            "dezenas": [
+              7,
+              16,
+              26,
+              40,
+              66,
+              79
+            ],
+            "indicadorSurpresinha": true
+          },
+          {
+            "dezenas": [
+              7,
+              27,
+              37,
+              63,
+              71,
+              79
+            ],
+            "indicadorSurpresinha": true
+          },
+          {
+            "dezenas": [
+              11,
+              20,
+              26,
+              27,
+              39,
+              67
+            ],
+            "indicadorSurpresinha": true
+          },
+          {
+            "dezenas": [
+              10,
+              21,
+              35,
+              38,
+              65,
+              73
+            ],
+            "indicadorSurpresinha": true
+          },
+          {
+            "dezenas": [
+              5,
+              13,
+              22,
+              42,
+              69,
+              78
+            ],
+            "indicadorSurpresinha": true
+          },
+          {
+            "dezenas": [
+              19,
+              22,
+              50,
+              56,
+              58,
+              61
+            ],
+            "indicadorSurpresinha": true
+          },
+          {
+            "dezenas": [
+              7,
+              36,
+              62,
+              63,
+              69,
+              75
+            ],
+            "indicadorSurpresinha": true
+          },
+          {
+            "dezenas": [
+              4,
+              17,
+              40,
+              44,
+              60,
+              71
+            ],
+            "indicadorSurpresinha": true
+          },
+          {
+            "dezenas": [
+              13,
+              17,
+              24,
+              43,
+              56,
+              77
+            ],
+            "indicadorSurpresinha": true
+          }
+        ],
+        "concurso": 7173,
+        "contemResiduo": false,
+        "dataSorteio": "29/11/2026",
+        "diaSorteio": "Domingo",
+        "horaSorteio": "11:00:00",
+        "loterica": 21552,
+        "lotericaFormatada": {
+          "bairro": "SANTA MARIA                             ",
+          "codigo": "21.021552-6",
+          "dv": 6,
+          "dvMunicipio": 1,
+          "id": 21552,
+          "idMunicipio": 3440,
+          "idUF": 35,
+          "logradouro": "AVENIDA AYRTON SENNA                              ",
+          "nome": "RODEL LOTERIAS LTDA                                                                                                ",
+          "nomeFantasia": "SENNA DA SORTE",
+          "nomeMunicipio": "OSASCO                             ",
+          "nomeUF": "SAO PAULO           ",
+          "numeroFormatado": "21.021552-6",
+          "polo": 21,
+          "situacao": {
+            "codigo": 1,
+            "descricao": "ATIVO                              ",
+            "valor": 1
+          }
+        },
+        "modalidade": "QUINA",
+        "municipioCota": {
+          "id": {
+            "codigoUF": 35,
+            "digitoVerificador": 1,
+            "numero": 3440
+          },
+          "nome": "OSASCO",
+          "uf": {
+            "id": 35,
+            "nome": "SAO PAULO           ",
+            "sigla": "SP"
+          }
+        },
+        "nomeFantasia": "SENNA DA SORTE",
+        "qtdApostas": 10,
+        "qtdCotaDisponivel": 4,
+        "qtdCotaTotal": 10,
+        "qtdNumeros": 6,
+        "tipoConcurso": 2,
+        "uf": {
+          "id": 35,
+          "nome": "SAO PAULO           ",
+          "sigla": "SP"
+        },
+        "vrCotaComTarifa": 20.25,
+        "vrCotaSemTarifa": 15,
+        "vrPremioEstimado": 50000000,
+        "vrTarifaServicoCota": 5.25,
+        "vrTarifaServicoUltimaCota": 5.25,
+        "vrUltimaCotaComTarifa": 20.25,
+        "vrUltimaCotaSemTarifa": 15
+      },
+      "versao": "2.99.10.43"
+    },
+    "ts": 1795359334633,
+    "url": "/silce-servico-rest/rest/v1/Ym9sb2VzL2RldGFsaGFyLWJvbGFv/?q=%60%0F%26%04Ra%1B%C3%B8$%C3%9C%C3%BCg%03%C2%B2$%1A,8H%C2%9D%C3%8C%C2%8D%0F%C3%9D%04%C3%9E%C3%B3%16%C2%98V%C2%96.t%C3%A5;(%C3%AF%C2%B7%C3%A4%C3%81Vd%C2%AF%C2%87i%C2%91%C2%AE.!%23!%23!%C2%85%C3%BA%C3%88YSY%0Bl%C3%A4ta%C2%A4%C2%9Ahl%1B!%23!%23!forge.random.get"
+  },
+  {
+    "data": {
+      "dataHoraServidor": "2026-11-22T11:55:41.638",
+      "payload": {
+        "apostas": [
+          {
+            "dezenas": [
+              2,
+              25,
+              35,
+              37,
+              53,
+              65,
+              71,
+              78
+            ],
+            "indicadorSurpresinha": false
+          },
+          {
+            "dezenas": [
+              23,
+              26,
+              32,
+              38,
+              39,
+              53,
+              54,
+              78
+            ],
+            "indicadorSurpresinha": false
+          },
+          {
+            "dezenas": [
+              2,
+              6,
+              19,
+              48,
+              52,
+              59,
+              74,
+              76
+            ],
+            "indicadorSurpresinha": true
+          },
+          {
+            "dezenas": [
+              24,
+              27,
+              45,
+              48,
+              53,
+              62,
+              76,
+              78
+            ],
+            "indicadorSurpresinha": false
+          },
+          {
+            "dezenas": [
+              14,
+              19,
+              32,
+              35,
+              37,
+              65,
+              69,
+              77
+            ],
+            "indicadorSurpresinha": false
+          }
+        ],
+        "concurso": 7173,
+        "contemResiduo": true,
+        "dataSorteio": "29/11/2026",
+        "diaSorteio": "Domingo",
+        "horaSorteio": "11:00:00",
+        "loterica": 21752,
+        "lotericaFormatada": {
+          "bairro": "CIDADE MORUMBI                          ",
+          "codigo": "21.021752-9",
+          "dv": 9,
+          "dvMunicipio": 4,
+          "id": 21752,
+          "idMunicipio": 4990,
+          "idUF": 35,
+          "logradouro": "R JOSE DE CAMPOS                                  ",
+          "nome": "LOTERICA SORTE DO BOSQUE LTDA                                                                                      ",
+          "nomeFantasia": "LOTERICA SORTE DO BOSQUE",
+          "nomeMunicipio": "SAO JOSE DOS CAMPOS                ",
+          "nomeUF": "SAO PAULO           ",
+          "numeroFormatado": "21.021752-9",
+          "polo": 21,
+          "situacao": {
+            "codigo": 1,
+            "descricao": "ATIVO                              ",
+            "valor": 1
+          }
+        },
+        "modalidade": "QUINA",
+        "municipioCota": {
+          "id": {
+            "codigoUF": 35,
+            "digitoVerificador": 4,
+            "numero": 4990
+          },
+          "nome": "SAO JOSE DOS CAMPOS",
+          "uf": {
+            "id": 35,
+            "nome": "SAO PAULO           ",
+            "sigla": "SP"
+          }
+        },
+        "nomeFantasia": "LOTERICA SORTE DO BOSQUE",
+        "qtdApostas": 5,
+        "qtdCotaDisponivel": 24,
+        "qtdCotaTotal": 30,
+        "qtdNumeros": 8,
+        "tipoConcurso": 2,
+        "uf": {
+          "id": 35,
+          "nome": "SAO PAULO           ",
+          "sigla": "SP"
+        },
+        "vrCotaComTarifa": 31.49,
+        "vrCotaSemTarifa": 23.33,
+        "vrPremioEstimado": 50000000,
+        "vrTarifaServicoCota": 8.16,
+        "vrTarifaServicoUltimaCota": 8.35,
+        "vrUltimaCotaComTarifa": 31.78,
+        "vrUltimaCotaSemTarifa": 23.43
+      },
+      "versao": "2.99.10.43"
+    },
+    "ts": 1795359337066,
+    "url": "/silce-servico-rest/rest/v1/Ym9sb2VzL2RldGFsaGFyLWJvbGFv/?q=%60%0F%26%04Ra%1B%C3%B8$%C3%9C%C3%BCg%03%C2%B2$%1Au0%1C%C3%96%C3%83%C2%93%C3%A5T%C3%B2%C3%84%C3%A2%C2%B75%C3%8E0%C3%A9%C3%90;Zn%C3%81%C2%99%C2%B3%1FXT%2F(wJ%C2%AD%C3%B2!%23!%23!%C2%85%C3%BA%C3%88YSY%0Bl%C3%A4ta%C2%A4%C2%9Ahl%1B!%23!%23!forge.random.get"
+  },
+  {
+    "data": {
+      "dataHoraServidor": "2026-11-22T11:55:44.227",
+      "payload": {
+        "apostas": [
+          {
+            "dezenas": [
+              4,
+              6,
+              8,
+              24,
+              30,
+              31,
+              42,
+              47,
+              67
+            ],
+            "indicadorSurpresinha": true
+          },
+          {
+            "dezenas": [
+              4,
+              9,
+              12,
+              21,
+              27,
+              68,
+              69,
+              73,
+              80
+            ],
+            "indicadorSurpresinha": true
+          }
+        ],
+        "concurso": 7173,
+        "contemResiduo": false,
+        "dataSorteio": "29/11/2026",
+        "diaSorteio": "Domingo",
+        "horaSorteio": "11:00:00",
+        "loterica": 19737,
+        "lotericaFormatada": {
+          "bairro": "CENTRO                                  ",
+          "codigo": "21.019737-4",
+          "dv": 4,
+          "dvMunicipio": 3,
+          "id": 19737,
+          "idMunicipio": 1015,
+          "idUF": 35,
+          "logradouro": "RUA VIRGILIO FURLANETO                            ",
+          "nome": "CANITAR LOTERIAS LTDA                                                                                              ",
+          "nomeFantasia": "CANITAR LOTERIAS",
+          "nomeMunicipio": "CANITAR                            ",
+          "nomeUF": "SAO PAULO           ",
+          "numeroFormatado": "21.019737-4",
+          "polo": 21,
+          "situacao": {
+            "codigo": 1,
+            "descricao": "ATIVO                              ",
+            "valor": 1
+          }
+        },
+        "modalidade": "QUINA",
+        "municipioCota": {
+          "id": {
+            "codigoUF": 35,
+            "digitoVerificador": 3,
+            "numero": 1015
+          },
+          "nome": "CANITAR",
+          "uf": {
+            "id": 35,
+            "nome": "SAO PAULO           ",
+            "sigla": "SP"
+          }
+        },
+        "nomeFantasia": "CANITAR LOTERIAS",
+        "qtdApostas": 2,
+        "qtdCotaDisponivel": 35,
+        "qtdCotaTotal": 50,
+        "qtdNumeros": 9,
+        "tipoConcurso": 2,
+        "uf": {
+          "id": 35,
+          "nome": "SAO PAULO           ",
+          "sigla": "SP"
+        },
+        "vrCotaComTarifa": 17.01,
+        "vrCotaSemTarifa": 12.6,
+        "vrPremioEstimado": 50000000,
+        "vrTarifaServicoCota": 4.41,
+        "vrTarifaServicoUltimaCota": 4.41,
+        "vrUltimaCotaComTarifa": 17.01,
+        "vrUltimaCotaSemTarifa": 12.6
+      },
+      "versao": "2.99.10.43"
+    },
+    "ts": 1795359339640,
+    "url": "/silce-servico-rest/rest/v1/Ym9sb2VzL2RldGFsaGFyLWJvbGFv/?q=%60%0F%26%04Ra%1B%C3%B8$%C3%9C%C3%BCg%03%C2%B2$%1A%C2%83%C3%A1J%7C%C3%8D%C3%B6%C3%98R%C3%97%C2%A0%C3%82%C2%B6%C3%A9%C3%90%C2%94O%3E:%C2%A4H%25%C2%BAQ%0B%C3%87$%C2%97q%11%C3%9A%C2%AC%C3%9D!%23!%23!%C2%85%C3%BA%C3%88YSY%0Bl%C3%A4ta%C2%A4%C2%9Ahl%1B!%23!%23!forge.random.get"
+  },
+  {
+    "data": {
+      "dataHoraServidor": "2026-11-22T11:55:46.661",
+      "payload": {
+        "apostas": [
+          {
+            "dezenas": [
+              4,
+              10,
+              22,
+              24,
+              49,
+              51,
+              68,
+              74,
+              77,
+              79
+            ],
+            "indicadorSurpresinha": true
+          },
+          {
+            "dezenas": [
+              13,
+              19,
+              22,
+              27,
+              39,
+              59,
+              61,
+              63,
+              70,
+              74
+            ],
+            "indicadorSurpresinha": true
+          }
+        ],
+        "concurso": 7173,
+        "contemResiduo": true,
+        "dataSorteio": "29/11/2026",
+        "diaSorteio": "Domingo",
+        "horaSorteio": "11:00:00",
+        "loterica": 3558,
+        "lotericaFormatada": {
+          "bairro": "CENTRO                                  ",
+          "codigo": "21.003558-7",
+          "dv": 7,
+          "dvMunicipio": 5,
+          "id": 3558,
+          "idMunicipio": 5220,
+          "idUF": 35,
+          "logradouro": "PCA DR ARTHUR FAJARDO                             ",
+          "nome": "J.H.S. LOTERIAS LTDA                                                                                               ",
+          "nomeFantasia": "J.H.S. LOTERIAS LTDA",
+          "nomeMunicipio": "SOROCABA                           ",
+          "nomeUF": "SAO PAULO           ",
+          "numeroFormatado": "21.003558-7",
+          "polo": 21,
+          "situacao": {
+            "codigo": 1,
+            "descricao": "ATIVO                              ",
+            "valor": 1
+          }
+        },
+        "modalidade": "QUINA",
+        "municipioCota": {
+          "id": {
+            "codigoUF": 35,
+            "digitoVerificador": 5,
+            "numero": 5220
+          },
+          "nome": "SOROCABA",
+          "uf": {
+            "id": 35,
+            "nome": "SAO PAULO           ",
+            "sigla": "SP"
+          }
+        },
+        "nomeFantasia": "J.H.S. LOTERIAS LTDA",
+        "qtdApostas": 2,
+        "qtdCotaDisponivel": 11,
+        "qtdCotaTotal": 13,
+        "qtdNumeros": 10,
+        "tipoConcurso": 2,
+        "uf": {
+          "id": 35,
+          "nome": "SAO PAULO           ",
+          "sigla": "SP"
+        },
+        "vrCotaComTarifa": 130.84,
+        "vrCotaSemTarifa": 96.92,
+        "vrPremioEstimado": 50000000,
+        "vrTarifaServicoCota": 33.92,
+        "vrTarifaServicoUltimaCota": 33.96,
+        "vrUltimaCotaComTarifa": 130.92,
+        "vrUltimaCotaSemTarifa": 96.96
+      },
+      "versao": "2.99.10.43"
+    },
+    "ts": 1795359342084,
+    "url": "/silce-servico-rest/rest/v1/Ym9sb2VzL2RldGFsaGFyLWJvbGFv/?q=%60%0F%26%04Ra%1B%C3%B8$%C3%9C%C3%BCg%03%C2%B2$%1A%C2%BB%C3%B3%C3%A9%C2%B6%C2%BF1%C2%891%16%7B%12%C3%8D%7D,%3E%C2%80%C2%A9%C3%B2%C2%A7R%C2%B4%0C0n%C2%B5%C2%A5%1E%C3%8ATya_!%23!%23!%C2%85%C3%BA%C3%88YSY%0Bl%C3%A4ta%C2%A4%C2%9Ahl%1B!%23!%23!forge.random.get"
+  },
+  {
+    "data": {
+      "dataHoraServidor": "2026-11-22T11:55:49.151",
+      "payload": {
+        "apostas": [
+          {
+            "dezenas": [
+              3,
+              24,
+              30,
+              32,
+              33,
+              43,
+              63,
+              72
+            ],
+            "indicadorSurpresinha": true
+          },
+          {
+            "dezenas": [
+              1,
+              6,
+              23,
+              37,
+              41,
+              52,
+              62,
+              75
+            ],
+            "indicadorSurpresinha": true
+          }
+        ],
+        "concurso": 7173,
+        "contemResiduo": true,
+        "dataSorteio": "29/11/2026",
+        "diaSorteio": "Domingo",
+        "horaSorteio": "11:00:00",
+        "loterica": 21781,
+        "lotericaFormatada": {
+          "bairro": "JD SAO LUIS                             ",
+          "codigo": "21.021781-2",
+          "dv": 2,
+          "dvMunicipio": 8,
+          "id": 21781,
+          "idMunicipio": 5030,
+          "idUF": 35,
+          "logradouro": "RUA GERALDO FRAGA DE OLIVEIRA                     ",
+          "nome": "RAINHA DO BAIRRO LOTERIAS LTDA                                                                                     ",
+          "nomeFantasia": "RAINHA DO BAIRRO LOTERIAS",
+          "nomeMunicipio": "SAO PAULO                          ",
+          "nomeUF": "SAO PAULO           ",
+          "numeroFormatado": "21.021781-2",
+          "polo": 21,
+          "situacao": {
+            "codigo": 1,
+            "descricao": "ATIVO                              ",
+            "valor": 1
+          }
+        },
+        "modalidade": "QUINA",
+        "municipioCota": {
+          "id": {
+            "codigoUF": 35,
+            "digitoVerificador": 8,
+            "numero": 5030
+          },
+          "nome": "SAO PAULO",
+          "uf": {
+            "id": 35,
+            "nome": "SAO PAULO           ",
+            "sigla": "SP"
+          }
+        },
+        "nomeFantasia": "RAINHA DO BAIRRO LOTERIAS",
+        "qtdApostas": 2,
+        "qtdCotaDisponivel": 1,
+        "qtdCotaTotal": 15,
+        "qtdNumeros": 8,
+        "tipoConcurso": 2,
+        "uf": {
+          "id": 35,
+          "nome": "SAO PAULO           ",
+          "sigla": "SP"
+        },
+        "vrCotaComTarifa": 25.19,
+        "vrCotaSemTarifa": 18.66,
+        "vrPremioEstimado": 50000000,
+        "vrTarifaServicoCota": 6.53,
+        "vrTarifaServicoUltimaCota": 6.58,
+        "vrUltimaCotaComTarifa": 25.34,
+        "vrUltimaCotaSemTarifa": 18.76
+      },
+      "versao": "2.99.10.43"
+    },
+    "ts": 1795359344571,
+    "url": "/silce-servico-rest/rest/v1/Ym9sb2VzL2RldGFsaGFyLWJvbGFv/?q=%60%0F%26%04Ra%1B%C3%B8$%C3%9C%C3%BCg%03%C2%B2$%1A%10%3F%C2%90%C3%98%C3%AA%C2%A7%C2%B5!%C3%812%C3%80%23%14Xl2%C3%BF%C2%94%C3%82%C3%AC%C2%8B%C3%8B1%C3%BF(%C2%92%C2%835%C3%89%C2%B6Qz!%23!%23!%C2%85%C3%BA%C3%88YSY%0Bl%C3%A4ta%C2%A4%C2%9Ahl%1B!%23!%23!forge.random.get"
+  },
+  {
+    "data": {
+      "dataHoraServidor": "2026-11-22T11:55:51.559",
+      "payload": {
+        "apostas": [
+          {
+            "dezenas": [
+              5,
+              7,
+              13,
+              26,
+              36,
+              38,
+              49,
+              60,
+              68
+            ],
+            "indicadorSurpresinha": true
+          },
+          {
+            "dezenas": [
+              12,
+              31,
+              32,
+              34,
+              36,
+              54,
+              71,
+              75,
+              77
+            ],
+            "indicadorSurpresinha": true
+          },
+          {
+            "dezenas": [
+              18,
+              30,
+              46,
+              50,
+              53,
+              58,
+              67,
+              74,
+              79
+            ],
+            "indicadorSurpresinha": true
+          }
+        ],
+        "concurso": 7173,
+        "contemResiduo": true,
+        "dataSorteio": "29/11/2026",
+        "diaSorteio": "Domingo",
+        "horaSorteio": "11:00:00",
+        "loterica": 23755,
+        "lotericaFormatada": {
+          "bairro": "VILA NOVA CURUCA                        ",
+          "codigo": "21.023755-4",
+          "dv": 4,
+          "dvMunicipio": 8,
+          "id": 23755,
+          "idMunicipio": 5030,
+          "idUF": 35,
+          "logradouro": "AV FLAMINGO                                       ",
+          "nome": "LOTERICA NOVA SORTE CURUCA LTDA                                                                                    ",
+          "nomeFantasia": "LOTERICA NOVA SORTE CURUCA",
+          "nomeMunicipio": "SAO PAULO                          ",
+          "nomeUF": "SAO PAULO           ",
+          "numeroFormatado": "21.023755-4",
+          "polo": 21,
+          "situacao": {
+            "codigo": 1,
+            "descricao": "ATIVO                              ",
+            "valor": 1
+          }
+        },
+        "modalidade": "QUINA",
+        "municipioCota": {
+          "id": {
+            "codigoUF": 35,
+            "digitoVerificador": 8,
+            "numero": 5030
+          },
+          "nome": "SAO PAULO",
+          "uf": {
+            "id": 35,
+            "nome": "SAO PAULO           ",
+            "sigla": "SP"
+          }
+        },
+        "nomeFantasia": "LOTERICA NOVA SORTE CURUCA",
+        "qtdApostas": 3,
+        "qtdCotaDisponivel": 31,
+        "qtdCotaTotal": 32,
+        "qtdNumeros": 9,
+        "tipoConcurso": 2,
+        "uf": {
+          "id": 35,
+          "nome": "SAO PAULO           ",
+          "sigla": "SP"
+        },
+        "vrCotaComTarifa": 39.86,
+        "vrCotaSemTarifa": 29.53,
+        "vrPremioEstimado": 50000000,
+        "vrTarifaServicoCota": 10.33,
+        "vrTarifaServicoUltimaCota": 10.52,
+        "vrUltimaCotaComTarifa": 40.09,
+        "vrUltimaCotaSemTarifa": 29.57
+      },
+      "versao": "2.99.10.43"
+    },
+    "ts": 1795359346974,
+    "url": "/silce-servico-rest/rest/v1/Ym9sb2VzL2RldGFsaGFyLWJvbGFv/?q=%60%0F%26%04Ra%1B%C3%B8$%C3%9C%C3%BCg%03%C2%B2$%1A.%C3%95%C3%85%C3%8CH%C3%B1%3C%C3%99%C2%AB%C3%B6%0E%C2%96%C3%B9%C2%8C%C2%9A%C3%BCC%C2%86%C2%A7%C2%BBZY%0B%C3%A2k)%C3%AE%7DI%C3%9F%C3%87%C3%B7!%23!%23!%C2%85%C3%BA%C3%88YSY%0Bl%C3%A4ta%C2%A4%C2%9Ahl%1B!%23!%23!forge.random.get"
+  },
+  {
+    "data": {
+      "dataHoraServidor": "2026-11-22T11:55:53.932",
+      "payload": {
+        "apostas": [
+          {
+            "dezenas": [
+              5,
+              23,
+              27,
+              49,
+              51,
+              64
+            ],
+            "indicadorSurpresinha": false
+          },
+          {
+            "dezenas": [
+              8,
+              13,
+              46,
+              52,
+              60,
+              65
+            ],
+            "indicadorSurpresinha": false
+          },
+          {
+            "dezenas": [
+              12,
+              21,
+              29,
+              43,
+              44,
+              65
+            ],
+            "indicadorSurpresinha": true
+          },
+          {
+            "dezenas": [
+              1,
+              15,
+              18,
+              37,
+              55,
+              78
+            ],
+            "indicadorSurpresinha": true
+          },
+          {
+            "dezenas": [
+              3,
+              14,
+              50,
+              51,
+              53,
+              54
+            ],
+            "indicadorSurpresinha": true
+          },
+          {
+            "dezenas": [
+              9,
+              25,
+              27,
+              31,
+              50,
+              70
+            ],
+            "indicadorSurpresinha": true
+          },
+          {
+            "dezenas": [
+              9,
+              16,
+              22,
+              58,
+              72,
+              76
+            ],
+            "indicadorSurpresinha": true
+          },
+          {
+            "dezenas": [
+              4,
+              9,
+              37,
+              42,
+              51,
+              54
+            ],
+            "indicadorSurpresinha": true
+          },
+          {
+            "dezenas": [
+              13,
+              14,
+              21,
+              54,
+              60,
+              65
+            ],
+            "indicadorSurpresinha": true
+          },
+          {
+            "dezenas": [
+              18,
+              29,
+              34,
+              46,
+              69,
+              79
+            ],
+            "indicadorSurpresinha": true
+          }
+        ],
+        "concurso": 7173,
+        "contemResiduo": false,
+        "dataSorteio": "29/11/2026",
+        "diaSorteio": "Domingo",
+        "horaSorteio": "11:00:00",
+        "loterica": 3796,
+        "lotericaFormatada": {
+          "bairro": "Socorro                                 ",
+          "codigo": "21.003796-2",
+          "dv": 2,
+          "dvMunicipio": 8,
+          "id": 3796,
+          "idMunicipio": 5030,
+          "idUF": 35,
+          "logradouro": "AV ATLANTICA                                      ",
+          "nome": "CASABLANCA LOTERIAS LTDA ME                                                                                        ",
+          "nomeFantasia": "CASABLANCA LOTERIAS",
+          "nomeMunicipio": "SAO PAULO                          ",
+          "nomeUF": "SAO PAULO           ",
+          "numeroFormatado": "21.003796-2",
+          "polo": 21,
+          "situacao": {
+            "codigo": 1,
+            "descricao": "ATIVO                              ",
+            "valor": 1
+          }
+        },
+        "modalidade": "QUINA",
+        "municipioCota": {
+          "id": {
+            "codigoUF": 35,
+            "digitoVerificador": 8,
+            "numero": 5030
+          },
+          "nome": "SAO PAULO",
+          "uf": {
+            "id": 35,
+            "nome": "SAO PAULO           ",
+            "sigla": "SP"
+          }
+        },
+        "nomeFantasia": "CASABLANCA LOTERIAS",
+        "qtdApostas": 10,
+        "qtdCotaDisponivel": 4,
+        "qtdCotaTotal": 15,
+        "qtdNumeros": 6,
+        "tipoConcurso": 2,
+        "uf": {
+          "id": 35,
+          "nome": "SAO PAULO           ",
+          "sigla": "SP"
+        },
+        "vrCotaComTarifa": 13.5,
+        "vrCotaSemTarifa": 10,
+        "vrPremioEstimado": 50000000,
+        "vrTarifaServicoCota": 3.5,
+        "vrTarifaServicoUltimaCota": 3.5,
+        "vrUltimaCotaComTarifa": 13.5,
+        "vrUltimaCotaSemTarifa": 10
+      },
+      "versao": "2.99.10.43"
+    },
+    "ts": 1795359349368,
+    "url": "/silce-servico-rest/rest/v1/Ym9sb2VzL2RldGFsaGFyLWJvbGFv/?q=%60%0F%26%04Ra%1B%C3%B8$%C3%9C%C3%BCg%03%C2%B2$%1A%C2%803%13%C2%8Fa%10%00%C2%AB%C3%8CR.%C2%AF%C3%8D%0Aq%C2%BCS%C3%9A%15y%03VO%1A%C2%84T%C3%93a%C3%BF%C3%84.%C2%AF!%23!%23!%C2%85%C3%BA%C3%88YSY%0Bl%C3%A4ta%C2%A4%C2%9Ahl%1B!%23!%23!forge.random.get"
+  },
+  {
+    "data": {
+      "dataHoraServidor": "2026-11-22T11:55:56.396",
+      "payload": {
+        "apostas": [
+          {
+            "dezenas": [
+              16,
+              20,
+              25,
+              43,
+              61,
+              68
+            ],
+            "indicadorSurpresinha": true
+          },
+          {
+            "dezenas": [
+              3,
+              4,
+              37,
+              64,
+              73,
+              74
+            ],
+            "indicadorSurpresinha": true
+          },
+          {
+            "dezenas": [
+              8,
+              34,
+              45,
+              47,
+              60,
+              66
+            ],
+            "indicadorSurpresinha": true
+          },
+          {
+            "dezenas": [
+              14,
+              25,
+              32,
+              34,
+              59,
+              61
+            ],
+            "indicadorSurpresinha": true
+          },
+          {
+            "dezenas": [
+              10,
+              17,
+              53,
+              57,
+              66,
+              68
+            ],
+            "indicadorSurpresinha": true
+          },
+          {
+            "dezenas": [
+              1,
+              23,
+              31,
+              34,
+              38,
+              79
+            ],
+            "indicadorSurpresinha": true
+          },
+          {
+            "dezenas": [
+              15,
+              47,
+              53,
+              69,
+              78,
+              80
+            ],
+            "indicadorSurpresinha": true
+          },
+          {
+            "dezenas": [
+              11,
+              21,
+              34,
+              59,
+              71,
+              73
+            ],
+            "indicadorSurpresinha": true
+          },
+          {
+            "dezenas": [
+              20,
+              21,
+              29,
+              40,
+              49,
+              74
+            ],
+            "indicadorSurpresinha": true
+          },
+          {
+            "dezenas": [
+              21,
+              28,
+              36,
+              46,
+              57,
+              58
+            ],
+            "indicadorSurpresinha": true
+          }
+        ],
+        "concurso": 7173,
+        "contemResiduo": false,
+        "dataSorteio": "29/11/2026",
+        "diaSorteio": "Domingo",
+        "horaSorteio": "11:00:00",
+        "loterica": 7844,
+        "lotericaFormatada": {
+          "bairro": "Centro - Distrito Primavera/SP          ",
+          "codigo": "21.007844-8",
+          "dv": 8,
+          "dvMunicipio": 1,
+          "id": 7844,
+          "idMunicipio": 4425,
+          "idUF": 35,
+          "logradouro": "Calçada Pajussara - Quadra 69                     ",
+          "nome": "KAWASSAKI & ZAGO LTDA ME                                                                                           ",
+          "nomeFantasia": "LOTERICA PE QUENTE",
+          "nomeMunicipio": "ROSANA                             ",
+          "nomeUF": "SAO PAULO           ",
+          "numeroFormatado": "21.007844-8",
+          "polo": 21,
+          "situacao": {
+            "codigo": 1,
+            "descricao": "ATIVO                              ",
+            "valor": 1
+          }
+        },
+        "modalidade": "QUINA",
+        "municipioCota": {
+          "id": {
+            "codigoUF": 35,
+            "digitoVerificador": 1,
+            "numero": 4425
+          },
+          "nome": "ROSANA",
+          "uf": {
+            "id": 35,
+            "nome": "SAO PAULO           ",
+            "sigla": "SP"
+          }
+        },
+        "nomeFantasia": "LOTERICA PE QUENTE",
+        "qtdApostas": 10,
+        "qtdCotaDisponivel": 7,
+        "qtdCotaTotal": 10,
+        "qtdNumeros": 6,
+        "tipoConcurso": 2,
+        "uf": {
+          "id": 35,
+          "nome": "SAO PAULO           ",
+          "sigla": "SP"
+        },
+        "vrCotaComTarifa": 20.25,
+        "vrCotaSemTarifa": 15,
+        "vrPremioEstimado": 50000000,
+        "vrTarifaServicoCota": 5.25,
+        "vrTarifaServicoUltimaCota": 5.25,
+        "vrUltimaCotaComTarifa": 20.25,
+        "vrUltimaCotaSemTarifa": 15
+      },
+      "versao": "2.99.10.43"
+    },
+    "ts": 1795359351833,
+    "url": "/silce-servico-rest/rest/v1/Ym9sb2VzL2RldGFsaGFyLWJvbGFv/?q=%60%0F%26%04Ra%1B%C3%B8$%C3%9C%C3%BCg%03%C2%B2$%1A%C3%BAJ+u%C2%99%C3%B6L%15%C3%9C%C2%84%C2%B2%C2%B0%C3%97O%0D%C2%AE%C2%AE~z%C3%AB%C3%B33%7C%5D%C3%BD@%1E%C2%B4%C2%BB%C2%A8%0F%C2%8B!%23!%23!%C2%85%C3%BA%C3%88YSY%0Bl%C3%A4ta%C2%A4%C2%9Ahl%1B!%23!%23!forge.random.get"
+  },
+  {
+    "data": {
+      "dataHoraServidor": "2026-11-22T11:55:58.783",
+      "payload": {
+        "apostas": [
+          {
+            "dezenas": [
+              12,
+              22,
+              31,
+              34,
+              35,
+              38,
+              66,
+              76,
+              80
+            ],
+            "indicadorSurpresinha": true
+          },
+          {
+            "dezenas": [
+              8,
+              12,
+              27,
+              37,
+              52,
+              59,
+              60,
+              65,
+              68
+            ],
+            "indicadorSurpresinha": true
+          },
+          {
+            "dezenas": [
+              2,
+              36,
+              38,
+              49,
+              57,
+              63,
+              64,
+              66,
+              77
+            ],
+            "indicadorSurpresinha": true
+          },
+          {
+            "dezenas": [
+              1,
+              4,
+              9,
+              22,
+              29,
+              39,
+              40,
+              55,
+              79
+            ],
+            "indicadorSurpresinha": true
+          },
+          {
+            "dezenas": [
+              3,
+              6,
+              8,
+              17,
+              26,
+              31,
+              37,
+              56,
+              70
+            ],
+            "indicadorSurpresinha": true
+          }
+        ],
+        "concurso": 7173,
+        "contemResiduo": true,
+        "dataSorteio": "29/11/2026",
+        "diaSorteio": "Domingo",
+        "horaSorteio": "11:00:00",
+        "loterica": 1079,
+        "lotericaFormatada": {
+          "bairro": "JARDIM LIBERDADE                        ",
+          "codigo": "21.001079-7",
+          "dv": 7,
+          "dvMunicipio": 4,
+          "id": 1079,
+          "idMunicipio": 2590,
+          "idUF": 35,
+          "logradouro": "R ANTONIO FREDERICO OZANAN                        ",
+          "nome": "MOEDA DA SORTE LOTERIAS LTDA                                                                                       ",
+          "nomeFantasia": "MOEDA DA SORTE",
+          "nomeMunicipio": "JUNDIAI                            ",
+          "nomeUF": "SAO PAULO           ",
+          "numeroFormatado": "21.001079-7",
+          "polo": 21,
+          "situacao": {
+            "codigo": 1,
+            "descricao": "ATIVO                              ",
+            "valor": 1
+          }
+        },
+        "modalidade": "QUINA",
+        "municipioCota": {
+          "id": {
+            "codigoUF": 35,
+            "digitoVerificador": 4,
+            "numero": 2590
+          },
+          "nome": "JUNDIAI",
+          "uf": {
+            "id": 35,
+            "nome": "SAO PAULO           ",
+            "sigla": "SP"
+          }
+        },
+        "nomeFantasia": "MOEDA DA SORTE",
+        "qtdApostas": 5,
+        "qtdCotaDisponivel": 27,
+        "qtdCotaTotal": 27,
+        "qtdNumeros": 9,
+        "tipoConcurso": 2,
+        "uf": {
+          "id": 35,
+          "nome": "SAO PAULO           ",
+          "sigla": "SP"
+        },
+        "vrCotaComTarifa": 78.74,
+        "vrCotaSemTarifa": 58.33,
+        "vrPremioEstimado": 50000000,
+        "vrTarifaServicoCota": 20.41,
+        "vrTarifaServicoUltimaCota": 20.59,
+        "vrUltimaCotaComTarifa": 79.01,
+        "vrUltimaCotaSemTarifa": 58.42
+      },
+      "versao": "2.99.10.43"
+    },
+    "ts": 1795359354195,
+    "url": "/silce-servico-rest/rest/v1/Ym9sb2VzL2RldGFsaGFyLWJvbGFv/?q=%60%0F%26%04Ra%1B%C3%B8$%C3%9C%C3%BCg%03%C2%B2$%1A-%C2%8ER%C3%99@%1A%C3%B8%C2%A2%1A%C2%92%C2%A0%7D_%C3%89%06%C2%80%C2%BB%C2%99%C2%A6%3F%C3%81%C2%90%199Fu%C3%B7%090%C3%9A%3C%C3%82!%23!%23!%C2%85%C3%BA%C3%88YSY%0Bl%C3%A4ta%C2%A4%C2%9Ahl%1B!%23!%23!forge.random.get"
+  },
+  {
+    "data": {
+      "dataHoraServidor": "2026-11-22T11:56:01.191",
+      "payload": {
+        "apostas": [
+          {
+            "dezenas": [
+              10,
+              12,
+              17,
+              18,
+              20,
+              35,
+              58,
+              74
+            ],
+            "indicadorSurpresinha": true
+          },
+          {
+            "dezenas": [
+              26,
+              31,
+              41,
+              42,
+              50,
+              54,
+              68,
+              80
+            ],
+            "indicadorSurpresinha": true
+          },
+          {
+            "dezenas": [
+              4,
+              7,
+              11,
+              16,
+              19,
+              29,
+              31,
+              53
+            ],
+            "indicadorSurpresinha": true
+          }
+        ],
+        "concurso": 7173,
+        "contemResiduo": false,
+        "dataSorteio": "29/11/2026",
+        "diaSorteio": "Domingo",
+        "horaSorteio": "11:00:00",
+        "loterica": 19289,
+        "lotericaFormatada": {
+          "bairro": "QUITAUNA                                ",
+          "codigo": "21.019289-5",
+          "dv": 5,
+          "dvMunicipio": 1,
+          "id": 19289,
+          "idMunicipio": 3440,
+          "idUF": 35,
+          "logradouro": "R LUIZ HENRIQUE DE OLIVEIRA                       ",
+          "nome": "FOLL-UZ LOTERICA LTDA - ME                                                                                         ",
+          "nomeFantasia": "FOLL-UZ LOTERICA LTDA - ME",
+          "nomeMunicipio": "OSASCO                             ",
+          "nomeUF": "SAO PAULO           ",
+          "numeroFormatado": "21.019289-5",
+          "polo": 21,
+          "situacao": {
+            "codigo": 1,
+            "descricao": "ATIVO                              ",
+            "valor": 1
+          }
+        },
+        "modalidade": "QUINA",
+        "municipioCota": {
+          "id": {
+            "codigoUF": 35,
+            "digitoVerificador": 1,
+            "numero": 3440
+          },
+          "nome": "OSASCO",
+          "uf": {
+            "id": 35,
+            "nome": "SAO PAULO           ",
+            "sigla": "SP"
+          }
+        },
+        "nomeFantasia": "FOLL-UZ LOTERICA LTDA - ME",
+        "qtdApostas": 3,
+        "qtdCotaDisponivel": 11,
+        "qtdCotaTotal": 50,
+        "qtdNumeros": 8,
+        "tipoConcurso": 2,
+        "uf": {
+          "id": 35,
+          "nome": "SAO PAULO           ",
+          "sigla": "SP"
+        },
+        "vrCotaComTarifa": 11.34,
+        "vrCotaSemTarifa": 8.4,
+        "vrPremioEstimado": 50000000,
+        "vrTarifaServicoCota": 2.94,
+        "vrTarifaServicoUltimaCota": 2.94,
+        "vrUltimaCotaComTarifa": 11.34,
+        "vrUltimaCotaSemTarifa": 8.4
+      },
+      "versao": "2.99.10.43"
+    },
+    "ts": 1795359356611,
+    "url": "/silce-servico-rest/rest/v1/Ym9sb2VzL2RldGFsaGFyLWJvbGFv/?q=%60%0F%26%04Ra%1B%C3%B8$%C3%9C%C3%BCg%03%C2%B2$%1AW%C2%8D%C3%88%C3%95%C2%87B%C3%BA%05%C2%82%C2%92%C2%97:%C3%86%C2%B7%C3%BEP%C2%8E%C3%8B%C3%8C%C2%A9%C2%B2%0F%2F%C2%BF%C2%B5A%13E80%C2%9Dh!%23!%23!%C2%85%C3%BA%C3%88YSY%0Bl%C3%A4ta%C2%A4%C2%9Ahl%1B!%23!%23!forge.random.get"
+  },
+  {
+    "data": {
+      "dataHoraServidor": "2026-11-22T11:56:03.843",
+      "payload": {
+        "apostas": [
+          {
+            "dezenas": [
+              8,
+              13,
+              20,
+              31,
+              38,
+              60,
+              64,
+              72,
+              73
+            ],
+            "indicadorSurpresinha": true
+          },
+          {
+            "dezenas": [
+              3,
+              10,
+              20,
+              26,
+              38,
+              39,
+              54,
+              74,
+              80
+            ],
+            "indicadorSurpresinha": true
+          }
+        ],
+        "concurso": 7173,
+        "contemResiduo": false,
+        "dataSorteio": "29/11/2026",
+        "diaSorteio": "Domingo",
+        "horaSorteio": "11:00:00",
+        "loterica": 24531,
+        "lotericaFormatada": {
+          "bairro": "CJ HAB  PRES CASTELO BRANCO             ",
+          "codigo": "21.024531-0",
+          "dv": 0,
+          "dvMunicipio": 9,
+          "id": 24531,
+          "idMunicipio": 1060,
+          "idUF": 35,
+          "logradouro": "AV AMAZONAS                                       ",
+          "nome": "CASA LOTERICA SORTE PARATI LTDA - ME                                                                               ",
+          "nomeFantasia": "LOTERICA SORTE PARATI",
+          "nomeMunicipio": "CARAPICUIBA                        ",
+          "nomeUF": "SAO PAULO           ",
+          "numeroFormatado": "21.024531-0",
+          "polo": 21,
+          "situacao": {
+            "codigo": 1,
+            "descricao": "ATIVO                              ",
+            "valor": 1
+          }
+        },
+        "modalidade": "QUINA",
+        "municipioCota": {
+          "id": {
+            "codigoUF": 35,
+            "digitoVerificador": 9,
+            "numero": 1060
+          },
+          "nome": "CARAPICUIBA",
+          "uf": {
+            "id": 35,
+            "nome": "SAO PAULO           ",
+            "sigla": "SP"
+          }
+        },
+        "nomeFantasia": "LOTERICA SORTE PARATI",
+        "qtdApostas": 2,
+        "qtdCotaDisponivel": 28,
+        "qtdCotaTotal": 30,
+        "qtdNumeros": 9,
+        "tipoConcurso": 2,
+        "uf": {
+          "id": 35,
+          "nome": "SAO PAULO           ",
+          "sigla": "SP"
+        },
+        "vrCotaComTarifa": 28.35,
+        "vrCotaSemTarifa": 21,
+        "vrPremioEstimado": 50000000,
+        "vrTarifaServicoCota": 7.35,
+        "vrTarifaServicoUltimaCota": 7.35,
+        "vrUltimaCotaComTarifa": 28.35,
+        "vrUltimaCotaSemTarifa": 21
+      },
+      "versao": "2.99.10.43"
+    },
+    "ts": 1795359359262,
+    "url": "/silce-servico-rest/rest/v1/Ym9sb2VzL2RldGFsaGFyLWJvbGFv/?q=%60%0F%26%04Ra%1B%C3%B8$%C3%9C%C3%BCg%03%C2%B2$%1A7%C3%B0%C3%82%C3%BF%C2%A50%60%C3%9F%C3%84%C3%AEH:6%C2%A7%C2%A2:b9%C3%B8%C2%9D%C3%A1%C2%96%25%C2%B9%C2%B2)%C2%BE7%05%0C%C3%88%C2%9F!%23!%23!%C2%85%C3%BA%C3%88YSY%0Bl%C3%A4ta%C2%A4%C2%9Ahl%1B!%23!%23!forge.random.get"
+  },
+  {
+    "data": {
+      "dataHoraServidor": "2026-11-22T11:56:06.316",
+      "payload": {
+        "apostas": [
+          {
+            "dezenas": [
+              22,
+              25,
+              31,
+              39,
+              49,
+              63,
+              70,
+              72
+            ],
+            "indicadorSurpresinha": false
+          },
+          {
+            "dezenas": [
+              7,
+              11,
+              13,
+              19,
+              23,
+              53,
+              58,
+              60
+            ],
+            "indicadorSurpresinha": false
+          },
+          {
+            "dezenas": [
+              9,
+              19,
+              29,
+              30,
+              38,
+              45,
+              55,
+              65
+            ],
+            "indicadorSurpresinha": false
+          },
+          {
+            "dezenas": [
+              8,
+              11,
+              13,
+              29,
+              36,
+              53,
+              58,
+              75
+            ],
+            "indicadorSurpresinha": false
+          }
+        ],
+        "concurso": 7173,
+        "contemResiduo": true,
+        "dataSorteio": "29/11/2026",
+        "diaSorteio": "Domingo",
+        "horaSorteio": "11:00:00",
+        "loterica": 14603,
+        "lotericaFormatada": {
+          "bairro": "CAMPESTRE                               ",
+          "codigo": "21.014603-6",
+          "dv": 6,
+          "dvMunicipio": 9,
+          "id": 14603,
+          "idMunicipio": 4780,
+          "idUF": 35,
+          "logradouro": "AV INDUSTRIAL                                     ",
+          "nome": "PLAZA INDUSTRIAL LOTERIAS LTDA                                                                                     ",
+          "nomeFantasia": "PLAZA INDUSTRIAL LOTERIAS LTDA",
+          "nomeMunicipio": "SANTO ANDRE                        ",
+          "nomeUF": "SAO PAULO           ",
+          "numeroFormatado": "21.014603-6",
+          "polo": 21,
+          "situacao": {
+            "codigo": 1,
+            "descricao": "ATIVO                              ",
+            "valor": 1
+          }
+        },
+        "modalidade": "QUINA",
+        "municipioCota": {
+          "id": {
+            "codigoUF": 35,
+            "digitoVerificador": 9,
+            "numero": 4780
+          },
+          "nome": "SANTO ANDRE",
+          "uf": {
+            "id": 35,
+            "nome": "SAO PAULO           ",
+            "sigla": "SP"
+          }
+        },
+        "nomeFantasia": "PLAZA INDUSTRIAL LOTERIAS LTDA",
+        "qtdApostas": 4,
+        "qtdCotaDisponivel": 5,
+        "qtdCotaTotal": 12,
+        "qtdNumeros": 8,
+        "tipoConcurso": 2,
+        "uf": {
+          "id": 35,
+          "nome": "SAO PAULO           ",
+          "sigla": "SP"
+        },
+        "vrCotaComTarifa": 62.99,
+        "vrCotaSemTarifa": 46.66,
+        "vrPremioEstimado": 50000000,
+        "vrTarifaServicoCota": 16.33,
+        "vrTarifaServicoUltimaCota": 16.37,
+        "vrUltimaCotaComTarifa": 63.11,
+        "vrUltimaCotaSemTarifa": 46.74
+      },
+      "versao": "2.99.10.43"
+    },
+    "ts": 1795359361739,
+    "url": "/silce-servico-rest/rest/v1/Ym9sb2VzL2RldGFsaGFyLWJvbGFv/?q=%60%0F%26%04Ra%1B%C3%B8$%C3%9C%C3%BCg%03%C2%B2$%1A%C3%B9%04N-%C3%B8%0A%C2%81~n%C3%89:%05%17j%C3%A6.%C3%8B%C3%BD%C2%9Bh%C2%9Chy%7D%17~%C2%A1%C3%A0g%09Ls!%23!%23!%C2%85%C3%BA%C3%88YSY%0Bl%C3%A4ta%C2%A4%C2%9Ahl%1B!%23!%23!forge.random.get"
+  },
+  {
+    "data": {
+      "dataHoraServidor": "2026-11-22T11:56:08.775",
+      "payload": {
+        "apostas": [
+          {
+            "dezenas": [
+              1,
+              10,
+              16,
+              18,
+              40,
+              44,
+              52,
+              56,
+              75,
+              80
+            ],
+            "indicadorSurpresinha": false
+          },
+          {
+            "dezenas": [
+              7,
+              14,
+              29,
+              33,
+              50,
+              56,
+              58,
+              63,
+              72,
+              79
+            ],
+            "indicadorSurpresinha": false
+          }
+        ],
+        "concurso": 7173,
+        "contemResiduo": false,
+        "dataSorteio": "29/11/2026",
+        "diaSorteio": "Domingo",
+        "horaSorteio": "11:00:00",
+        "loterica": 4717,
+        "lotericaFormatada": {
+          "bairro": "VILA GUILHERME                          ",
+          "codigo": "21.004717-8",
+          "dv": 8,
+          "dvMunicipio": 8,
+          "id": 4717,
+          "idMunicipio": 5030,
+          "idUF": 35,
+          "logradouro": "AV MORVAN DIAS DE FIGUEIREDO                      ",
+          "nome": "LOTECA DA MARIA DA SORTE LTDA ME                                                                                   ",
+          "nomeFantasia": "LOTECA MARIA DA SORTE",
+          "nomeMunicipio": "SAO PAULO                          ",
+          "nomeUF": "SAO PAULO           ",
+          "numeroFormatado": "21.004717-8",
+          "polo": 21,
+          "situacao": {
+            "codigo": 1,
+            "descricao": "ATIVO                              ",
+            "valor": 1
+          }
+        },
+        "modalidade": "QUINA",
+        "municipioCota": {
+          "id": {
+            "codigoUF": 35,
+            "digitoVerificador": 8,
+            "numero": 5030
+          },
+          "nome": "SAO PAULO",
+          "uf": {
+            "id": 35,
+            "nome": "SAO PAULO           ",
+            "sigla": "SP"
+          }
+        },
+        "nomeFantasia": "LOTECA MARIA DA SORTE",
+        "qtdApostas": 2,
+        "qtdCotaDisponivel": 2,
+        "qtdCotaTotal": 10,
+        "qtdNumeros": 10,
+        "tipoConcurso": 2,
+        "uf": {
+          "id": 35,
+          "nome": "SAO PAULO           ",
+          "sigla": "SP"
+        },
+        "vrCotaComTarifa": 170.1,
+        "vrCotaSemTarifa": 126,
+        "vrPremioEstimado": 50000000,
+        "vrTarifaServicoCota": 44.1,
+        "vrTarifaServicoUltimaCota": 44.1,
+        "vrUltimaCotaComTarifa": 170.1,
+        "vrUltimaCotaSemTarifa": 126
+      },
+      "versao": "2.99.10.43"
+    },
+    "ts": 1795359364194,
+    "url": "/silce-servico-rest/rest/v1/Ym9sb2VzL2RldGFsaGFyLWJvbGFv/?q=%60%0F%26%04Ra%1B%C3%B8$%C3%9C%C3%BCg%03%C2%B2$%1A3%60tw%C2%BD%1B%C3%B9%C3%83%C2%8Av%C3%81%C3%AAp7%C3%BB%C2%B1-%C3%91%C2%B9%C3%A3%C2%B4Au%C2%AF%C3%93%C2%B5%C2%8D%C3%B1%C2%BF%C3%93%C3%B4%C3%9A!%23!%23!%C2%85%C3%BA%C3%88YSY%0Bl%C3%A4ta%C2%A4%C2%9Ahl%1B!%23!%23!forge.random.get"
+  },
+  {
+    "data": {
+      "dataHoraServidor": "2026-11-22T11:56:11.261",
+      "payload": {
+        "apostas": [
+          {
+            "dezenas": [
+              15,
+              33,
+              48,
+              55,
+              73,
+              78
+            ],
+            "indicadorSurpresinha": false
+          },
+          {
+            "dezenas": [
+              3,
+              10,
+              28,
+              44,
+              63,
+              79
+            ],
+            "indicadorSurpresinha": false
+          },
+          {
+            "dezenas": [
+              8,
+              24,
+              52,
+              56,
+              69,
+              74
+            ],
+            "indicadorSurpresinha": false
+          },
+          {
+            "dezenas": [
+              1,
+              35,
+              39,
+              58,
+              59,
+              79
+            ],
+            "indicadorSurpresinha": true
+          },
+          {
+            "dezenas": [
+              18,
+              19,
+              20,
+              22,
+              64,
+              80
+            ],
+            "indicadorSurpresinha": true
+          },
+          {
+            "dezenas": [
+              16,
+              34,
+              41,
+              48,
+              61,
+              63
+            ],
+            "indicadorSurpresinha": true
+          },
+          {
+            "dezenas": [
+              8,
+              9,
+              27,
+              35,
+              46,
+              69
+            ],
+            "indicadorSurpresinha": true
+          }
+        ],
+        "concurso": 7173,
+        "contemResiduo": true,
+        "dataSorteio": "29/11/2026",
+        "diaSorteio": "Domingo",
+        "horaSorteio": "11:00:00",
+        "loterica": 21530,
+        "lotericaFormatada": {
+          "bairro": "JARDIM ESTHER YOLANDA                   ",
+          "codigo": "21.021530-5",
+          "dv": 5,
+          "dvMunicipio": 8,
+          "id": 21530,
+          "idMunicipio": 5030,
+          "idUF": 35,
+          "logradouro": "RUA DOUTOR PAULO RIBEIRO COELHO                   ",
+          "nome": "CECTOR 02 CASA LOTCA LTDA ME                                                                                       ",
+          "nomeFantasia": "LOTERICA JARDIM ESTHER",
+          "nomeMunicipio": "SAO PAULO                          ",
+          "nomeUF": "SAO PAULO           ",
+          "numeroFormatado": "21.021530-5",
+          "polo": 21,
+          "situacao": {
+            "codigo": 1,
+            "descricao": "ATIVO                              ",
+            "valor": 1
+          }
+        },
+        "modalidade": "QUINA",
+        "municipioCota": {
+          "id": {
+            "codigoUF": 35,
+            "digitoVerificador": 8,
+            "numero": 5030
+          },
+          "nome": "SAO PAULO",
+          "uf": {
+            "id": 35,
+            "nome": "SAO PAULO           ",
+            "sigla": "SP"
+          }
+        },
+        "nomeFantasia": "LOTERICA JARDIM ESTHER",
+        "qtdApostas": 7,
+        "qtdCotaDisponivel": 6,
+        "qtdCotaTotal": 10,
+        "qtdNumeros": 6,
+        "tipoConcurso": 2,
+        "uf": {
+          "id": 35,
+          "nome": "SAO PAULO           ",
+          "sigla": "SP"
+        },
+        "vrCotaComTarifa": 14.17,
+        "vrCotaSemTarifa": 10.5,
+        "vrPremioEstimado": 50000000,
+        "vrTarifaServicoCota": 3.67,
+        "vrTarifaServicoUltimaCota": 3.72,
+        "vrUltimaCotaComTarifa": 14.22,
+        "vrUltimaCotaSemTarifa": 10.5
+      },
+      "versao": "2.99.10.43"
+    },
+    "ts": 1795359366690,
+    "url": "/silce-servico-rest/rest/v1/Ym9sb2VzL2RldGFsaGFyLWJvbGFv/?q=%60%0F%26%04Ra%1B%C3%B8$%C3%9C%C3%BCg%03%C2%B2$%1A%C3%97xn%7B%C3%85%C3%9F-%25%11S%C3%96%23%C2%AB)%60Kl%C2%AC%C3%81%1E%C2%8B%C2%8F%23%23%C2%BC%C3%A9.%C2%95$%C2%B0%03%C3%A1!%23!%23!%C2%85%C3%BA%C3%88YSY%0Bl%C3%A4ta%C2%A4%C2%9Ahl%1B!%23!%23!forge.random.get"
+  },
+  {
+    "data": {
+      "dataHoraServidor": "2026-11-22T11:56:13.947",
+      "payload": {
+        "apostas": [
+          {
+            "dezenas": [
+              2,
+              14,
+              23,
+              27,
+              44,
+              64,
+              68,
+              72
+            ],
+            "indicadorSurpresinha": true
+          },
+          {
+            "dezenas": [
+              10,
+              20,
+              21,
+              26,
+              43,
+              44,
+              55,
+              77
+            ],
+            "indicadorSurpresinha": true
+          },
+          {
+            "dezenas": [
+              8,
+              9,
+              13,
+              36,
+              39,
+              47,
+              55,
+              67
+            ],
+            "indicadorSurpresinha": true
+          },
+          {
+            "dezenas": [
+              5,
+              8,
+              13,
+              36,
+              39,
+              45,
+              63,
+              79
+            ],
+            "indicadorSurpresinha": true
+          },
+          {
+            "dezenas": [
+              9,
+              14,
+              20,
+              21,
+              36,
+              39,
+              61,
+              64
+            ],
+            "indicadorSurpresinha": true
+          }
+        ],
+        "concurso": 7173,
+        "contemResiduo": true,
+        "dataSorteio": "29/11/2026",
+        "diaSorteio": "Domingo",
+        "horaSorteio": "11:00:00",
+        "loterica": 1290,
+        "lotericaFormatada": {
+          "bairro": "VILA MARQUES                            ",
+          "codigo": "21.001290-0",
+          "dv": 0,
+          "dvMunicipio": 1,
+          "id": 1290,
+          "idMunicipio": 1380,
+          "idUF": 35,
+          "logradouro": "AVENIDA POLONIA                                   ",
+          "nome": "LOTERICA POLONIA LTDA                                                                                              ",
+          "nomeFantasia": "LOTERICA POLONIA LTDA",
+          "nomeMunicipio": "DIADEMA                            ",
+          "nomeUF": "SAO PAULO           ",
+          "numeroFormatado": "21.001290-0",
+          "polo": 21,
+          "situacao": {
+            "codigo": 1,
+            "descricao": "ATIVO                              ",
+            "valor": 1
+          }
+        },
+        "modalidade": "QUINA",
+        "municipioCota": {
+          "id": {
+            "codigoUF": 35,
+            "digitoVerificador": 1,
+            "numero": 1380
+          },
+          "nome": "DIADEMA",
+          "uf": {
+            "id": 35,
+            "nome": "SAO PAULO           ",
+            "sigla": "SP"
+          }
+        },
+        "nomeFantasia": "LOTERICA POLONIA LTDA",
+        "qtdApostas": 5,
+        "qtdCotaDisponivel": 26,
+        "qtdCotaTotal": 50,
+        "qtdNumeros": 8,
+        "tipoConcurso": 2,
+        "uf": {
+          "id": 35,
+          "nome": "SAO PAULO           ",
+          "sigla": "SP"
+        },
+        "vrCotaComTarifa": 18.89,
+        "vrCotaSemTarifa": 14,
+        "vrPremioEstimado": 50000000,
+        "vrTarifaServicoCota": 4.89,
+        "vrTarifaServicoUltimaCota": 5.38,
+        "vrUltimaCotaComTarifa": 19.38,
+        "vrUltimaCotaSemTarifa": 14
+      },
+      "versao": "2.99.10.43"
+    },
+    "ts": 1795359369376,
+    "url": "/silce-servico-rest/rest/v1/Ym9sb2VzL2RldGFsaGFyLWJvbGFv/?q=%60%0F%26%04Ra%1B%C3%B8$%C3%9C%C3%BCg%03%C2%B2$%1ANv%C2%89%C3%95%C2%B8%C3%8B%13%C3%931_%3F%C2%8D%17%C3%A9%C2%AEJ%C2%B8C%C2%81%C2%B2%C2%82%0C%C3%9C3UFLl%C3%A1ot%C3%BC!%23!%23!%C2%85%C3%BA%C3%88YSY%0Bl%C3%A4ta%C2%A4%C2%9Ahl%1B!%23!%23!forge.random.get"
+  },
+  {
+    "data": {
+      "dataHoraServidor": "2026-11-22T11:56:16.440",
+      "payload": {
+        "apostas": [
+          {
+            "dezenas": [
+              5,
+              11,
+              17,
+              23,
+              33,
+              38,
+              44,
+              51,
+              56
+            ],
+            "indicadorSurpresinha": true
+          },
+          {
+            "dezenas": [
+              19,
+              28,
+              31,
+              54,
+              59,
+              65,
+              72,
+              75,
+              78
+            ],
+            "indicadorSurpresinha": true
+          },
+          {
+            "dezenas": [
+              19,
+              22,
+              24,
+              28,
+              57,
+              60,
+              68,
+              70,
+              72
+            ],
+            "indicadorSurpresinha": true
+          },
+          {
+            "dezenas": [
+              15,
+              30,
+              38,
+              47,
+              52,
+              66,
+              72,
+              74,
+              77
+            ],
+            "indicadorSurpresinha": true
+          },
+          {
+            "dezenas": [
+              3,
+              24,
+              33,
+              56,
+              58,
+              59,
+              63,
+              64,
+              70
+            ],
+            "indicadorSurpresinha": true
+          },
+          {
+            "dezenas": [
+              9,
+              15,
+              35,
+              36,
+              42,
+              45,
+              70,
+              72,
+              76
+            ],
+            "indicadorSurpresinha": true
+          },
+          {
+            "dezenas": [
+              1,
+              2,
+              9,
+              40,
+              46,
+              52,
+              58,
+              64,
+              67
+            ],
+            "indicadorSurpresinha": true
+          },
+          {
+            "dezenas": [
+              2,
+              7,
+              16,
+              17,
+              19,
+              27,
+              61,
+              67,
+              74
+            ],
+            "indicadorSurpresinha": true
+          },
+          {
+            "dezenas": [
+              2,
+              7,
+              17,
+              29,
+              30,
+              33,
+              49,
+              70,
+              71
+            ],
+            "indicadorSurpresinha": true
+          },
+          {
+            "dezenas": [
+              4,
+              7,
+              17,
+              20,
+              28,
+              40,
+              44,
+              62,
+              73
+            ],
+            "indicadorSurpresinha": true
+          }
+        ],
+        "concurso": 7173,
+        "contemResiduo": false,
+        "dataSorteio": "29/11/2026",
+        "diaSorteio": "Domingo",
+        "horaSorteio": "11:00:00",
+        "loterica": 2005,
+        "lotericaFormatada": {
+          "bairro": "IPIRANGA                                ",
+          "codigo": "21.002005-9",
+          "dv": 9,
+          "dvMunicipio": 8,
+          "id": 2005,
+          "idMunicipio": 5030,
+          "idUF": 35,
+          "logradouro": "RUA SILVA BUENO                                   ",
+          "nome": "TRI LOTERICA LTDA - ME                                                                                             ",
+          "nomeFantasia": "TRI LOTERICA",
+          "nomeMunicipio": "SAO PAULO                          ",
+          "nomeUF": "SAO PAULO           ",
+          "numeroFormatado": "21.002005-9",
+          "polo": 21,
+          "situacao": {
+            "codigo": 1,
+            "descricao": "ATIVO                              ",
+            "valor": 1
+          }
+        },
+        "modalidade": "QUINA",
+        "municipioCota": {
+          "id": {
+            "codigoUF": 35,
+            "digitoVerificador": 8,
+            "numero": 5030
+          },
+          "nome": "SAO PAULO",
+          "uf": {
+            "id": 35,
+            "nome": "SAO PAULO           ",
+            "sigla": "SP"
+          }
+        },
+        "nomeFantasia": "TRI LOTERICA",
+        "qtdApostas": 10,
+        "qtdCotaDisponivel": 47,
+        "qtdCotaTotal": 50,
+        "qtdNumeros": 9,
+        "tipoConcurso": 2,
+        "uf": {
+          "id": 35,
+          "nome": "SAO PAULO           ",
+          "sigla": "SP"
+        },
+        "vrCotaComTarifa": 85.05,
+        "vrCotaSemTarifa": 63,
+        "vrPremioEstimado": 50000000,
+        "vrTarifaServicoCota": 22.05,
+        "vrTarifaServicoUltimaCota": 22.05,
+        "vrUltimaCotaComTarifa": 85.05,
+        "vrUltimaCotaSemTarifa": 63
+      },
+      "versao": "2.99.10.43"
+    },
+    "ts": 1795359371892,
+    "url": "/silce-servico-rest/rest/v1/Ym9sb2VzL2RldGFsaGFyLWJvbGFv/?q=%60%0F%26%04Ra%1B%C3%B8$%C3%9C%C3%BCg%03%C2%B2$%1Ad%C3%AE%C2%AD%11T%C2%96rV%C2%A5%17%12%C3%9A@qA(%2F%C2%82%C3%A7%17;%7C%02%C2%97%C2%94%C2%80%C2%A4%C3%BF%C2%9B%107%C2%96!%23!%23!%C2%85%C3%BA%C3%88YSY%0Bl%C3%A4ta%C2%A4%C2%9Ahl%1B!%23!%23!forge.random.get"
+  },
+  {
+    "data": {
+      "dataHoraServidor": "2026-11-22T11:56:18.918",
+      "payload": {
+        "apostas": [
+          {
+            "dezenas": [
+              3,
+              23,
+              27,
+              36,
+              37,
+              41,
+              58,
+              65,
+              74,
+              80
+            ],
+            "indicadorSurpresinha": true
+          },
+          {
+            "dezenas": [
+              2,
+              4,
+              14,
+              17,
+              22,
+              33,
+              36,
+              60,
+              62,
+              67
+            ],
+            "indicadorSurpresinha": true
+          }
+        ],
+        "concurso": 7173,
+        "contemResiduo": false,
+        "dataSorteio": "29/11/2026",
+        "diaSorteio": "Domingo",
+        "horaSorteio": "11:00:00",
+        "loterica": 12981,
+        "lotericaFormatada": {
+          "bairro": "VILA GUMERCINDO                         ",
+          "codigo": "21.012981-6",
+          "dv": 6,
+          "dvMunicipio": 8,
+          "id": 12981,
+          "idMunicipio": 5030,
+          "idUF": 35,
+          "logradouro": "RUA SANTA CRUZ                                    ",
+          "nome": "EMPREENDIMENTOS LOTERICOS SANTA CRUZ LTD                                                                           ",
+          "nomeFantasia": "SUPER SORTE LOTERIAS",
+          "nomeMunicipio": "SAO PAULO                          ",
+          "nomeUF": "SAO PAULO           ",
+          "numeroFormatado": "21.012981-6",
+          "polo": 21,
+          "situacao": {
+            "codigo": 1,
+            "descricao": "ATIVO                              ",
+            "valor": 1
+          }
+        },
+        "modalidade": "QUINA",
+        "municipioCota": {
+          "id": {
+            "codigoUF": 35,
+            "digitoVerificador": 8,
+            "numero": 5030
+          },
+          "nome": "SAO PAULO",
+          "uf": {
+            "id": 35,
+            "nome": "SAO PAULO           ",
+            "sigla": "SP"
+          }
+        },
+        "nomeFantasia": "SUPER SORTE LOTERIAS",
+        "qtdApostas": 2,
+        "qtdCotaDisponivel": 21,
+        "qtdCotaTotal": 21,
+        "qtdNumeros": 10,
+        "tipoConcurso": 2,
+        "uf": {
+          "id": 35,
+          "nome": "SAO PAULO           ",
+          "sigla": "SP"
+        },
+        "vrCotaComTarifa": 81,
+        "vrCotaSemTarifa": 60,
+        "vrPremioEstimado": 50000000,
+        "vrTarifaServicoCota": 21,
+        "vrTarifaServicoUltimaCota": 21,
+        "vrUltimaCotaComTarifa": 81,
+        "vrUltimaCotaSemTarifa": 60
+      },
+      "versao": "2.99.10.43"
+    },
+    "ts": 1795359374340,
+    "url": "/silce-servico-rest/rest/v1/Ym9sb2VzL2RldGFsaGFyLWJvbGFv/?q=%60%0F%26%04Ra%1B%C3%B8$%C3%9C%C3%BCg%03%C2%B2$%1A%5C%5BO*%C2%9D%1EI%C3%8B%10%C3%A3%7B1%14%C3%98f%C3%B9(%C2%93W%02%C2%BEbc%07%C2%BBb%3CBVGj%19!%23!%23!%C2%85%C3%BA%C3%88YSY%0Bl%C3%A4ta%C2%A4%C2%9Ahl%1B!%23!%23!forge.random.get"
+  },
+  {
+    "data": {
+      "dataHoraServidor": "2026-11-22T11:56:21.398",
+      "payload": {
+        "apostas": [
+          {
+            "dezenas": [
+              1,
+              17,
+              19,
+              22,
+              64,
+              69,
+              79
+            ],
+            "indicadorSurpresinha": true
+          },
+          {
+            "dezenas": [
+              4,
+              5,
+              15,
+              23,
+              39,
+              48,
+              59
+            ],
+            "indicadorSurpresinha": true
+          },
+          {
+            "dezenas": [
+              7,
+              15,
+              23,
+              29,
+              32,
+              60,
+              63
+            ],
+            "indicadorSurpresinha": true
+          },
+          {
+            "dezenas": [
+              9,
+              18,
+              26,
+              29,
+              36,
+              65,
+              73
+            ],
+            "indicadorSurpresinha": true
+          },
+          {
+            "dezenas": [
+              3,
+              7,
+              17,
+              31,
+              38,
+              70,
+              77
+            ],
+            "indicadorSurpresinha": true
+          },
+          {
+            "dezenas": [
+              3,
+              16,
+              22,
+              31,
+              55,
+              57,
+              72
+            ],
+            "indicadorSurpresinha": true
+          },
+          {
+            "dezenas": [
+              4,
+              25,
+              29,
+              35,
+              45,
+              51,
+              55
+            ],
+            "indicadorSurpresinha": true
+          },
+          {
+            "dezenas": [
+              20,
+              32,
+              45,
+              60,
+              67,
+              68,
+              76
+            ],
+            "indicadorSurpresinha": true
+          },
+          {
+            "dezenas": [
+              1,
+              3,
+              20,
+              46,
+              49,
+              52,
+              79
+            ],
+            "indicadorSurpresinha": true
+          },
+          {
+            "dezenas": [
+              34,
+              38,
+              56,
+              58,
+              59,
+              71,
+              77
+            ],
+            "indicadorSurpresinha": true
+          }
+        ],
+        "concurso": 7173,
+        "contemResiduo": true,
+        "dataSorteio": "29/11/2026",
+        "diaSorteio": "Domingo",
+        "horaSorteio": "11:00:00",
+        "loterica": 9904,
+        "lotericaFormatada": {
+          "bairro": "SANTA ROSALIA                           ",
+          "codigo": "21.009904-6",
+          "dv": 6,
+          "dvMunicipio": 5,
+          "id": 9904,
+          "idMunicipio": 5220,
+          "idUF": 35,
+          "logradouro": "R MARIA CINTO DE BIAGGI                           ",
+          "nome": "SITE LUCK LOTERIAS LTDA ME                                                                                         ",
+          "nomeFantasia": "SITE LUCK LOTERIAS",
+          "nomeMunicipio": "SOROCABA                           ",
+          "nomeUF": "SAO PAULO           ",
+          "numeroFormatado": "21.009904-6",
+          "polo": 21,
+          "situacao": {
+            "codigo": 1,
+            "descricao": "ATIVO                              ",
+            "valor": 1
+          }
+        },
+        "modalidade": "QUINA",
+        "municipioCota": {
+          "id": {
+            "codigoUF": 35,
+            "digitoVerificador": 5,
+            "numero": 5220
+          },
+          "nome": "SOROCABA",
+          "uf": {
+            "id": 35,
+            "nome": "SAO PAULO           ",
+            "sigla": "SP"
+          }
+        },
+        "nomeFantasia": "SITE LUCK LOTERIAS",
+        "qtdApostas": 10,
+        "qtdCotaDisponivel": 7,
+        "qtdCotaTotal": 10,
+        "qtdNumeros": 7,
+        "tipoConcurso": 2,
+        "uf": {
+          "id": 35,
+          "nome": "SAO PAULO           ",
+          "sigla": "SP"
+        },
+        "vrCotaComTarifa": 70.87,
+        "vrCotaSemTarifa": 52.5,
+        "vrPremioEstimado": 50000000,
+        "vrTarifaServicoCota": 18.37,
+        "vrTarifaServicoUltimaCota": 18.42,
+        "vrUltimaCotaComTarifa": 70.92,
+        "vrUltimaCotaSemTarifa": 52.5
+      },
+      "versao": "2.99.10.43"
+    },
+    "ts": 1795359376843,
+    "url": "/silce-servico-rest/rest/v1/Ym9sb2VzL2RldGFsaGFyLWJvbGFv/?q=%60%0F%26%04Ra%1B%C3%B8$%C3%9C%C3%BCg%03%C2%B2$%1AgY%19%10%C3%98%C3%9C:%C2%968k%C2%82%C2%8DYh%604%C2%83%18%C2%94Jp%C3%99%C2%96;@%C3%A8+R%0E%12z0!%23!%23!%C2%85%C3%BA%C3%88YSY%0Bl%C3%A4ta%C2%A4%C2%9Ahl%1B!%23!%23!forge.random.get"
+  },
+  {
+    "data": {
+      "dataHoraServidor": "2026-11-22T11:56:24.174",
+      "payload": {
+        "apostas": [
+          {
+            "dezenas": [
+              8,
+              26,
+              28,
+              39,
+              70,
+              76,
+              78
+            ],
+            "indicadorSurpresinha": true
+          },
+          {
+            "dezenas": [
+              8,
+              17,
+              35,
+              37,
+              47,
+              57,
+              67
+            ],
+            "indicadorSurpresinha": true
+          },
+          {
+            "dezenas": [
+              7,
+              18,
+              28,
+              50,
+              66,
+              70,
+              80
+            ],
+            "indicadorSurpresinha": true
+          },
+          {
+            "dezenas": [
+              28,
+              30,
+              38,
+              50,
+              56,
+              60,
+              75
+            ],
+            "indicadorSurpresinha": true
+          },
+          {
+            "dezenas": [
+              3,
+              18,
+              19,
+              47,
+              53,
+              73,
+              80
+            ],
+            "indicadorSurpresinha": true
+          },
+          {
+            "dezenas": [
+              4,
+              11,
+              26,
+              29,
+              30,
+              36,
+              71
+            ],
+            "indicadorSurpresinha": true
+          },
+          {
+            "dezenas": [
+              26,
+              29,
+              43,
+              45,
+              46,
+              60,
+              70
+            ],
+            "indicadorSurpresinha": true
+          }
+        ],
+        "concurso": 7173,
+        "contemResiduo": true,
+        "dataSorteio": "29/11/2026",
+        "diaSorteio": "Domingo",
+        "horaSorteio": "11:00:00",
+        "loterica": 14837,
+        "lotericaFormatada": {
+          "bairro": "JD HORTOLANDIA                          ",
+          "codigo": "21.014837-3",
+          "dv": 3,
+          "dvMunicipio": 4,
+          "id": 14837,
+          "idMunicipio": 2590,
+          "idUF": 35,
+          "logradouro": "R Dr Ramiro Araujo Filho                          ",
+          "nome": "LOTERICA TOCA DA SORTE DE JUNDIAI LTDA                                                                             ",
+          "nomeFantasia": "TOCA DA SORTE",
+          "nomeMunicipio": "JUNDIAI                            ",
+          "nomeUF": "SAO PAULO           ",
+          "numeroFormatado": "21.014837-3",
+          "polo": 21,
+          "situacao": {
+            "codigo": 1,
+            "descricao": "ATIVO                              ",
+            "valor": 1
+          }
+        },
+        "modalidade": "QUINA",
+        "municipioCota": {
+          "id": {
+            "codigoUF": 35,
+            "digitoVerificador": 4,
+            "numero": 2590
+          },
+          "nome": "JUNDIAI",
+          "uf": {
+            "id": 35,
+            "nome": "SAO PAULO           ",
+            "sigla": "SP"
+          }
+        },
+        "nomeFantasia": "TOCA DA SORTE",
+        "qtdApostas": 7,
+        "qtdCotaDisponivel": 7,
+        "qtdCotaTotal": 49,
+        "qtdNumeros": 7,
+        "tipoConcurso": 2,
+        "uf": {
+          "id": 35,
+          "nome": "SAO PAULO           ",
+          "sigla": "SP"
+        },
+        "vrCotaComTarifa": 10.12,
+        "vrCotaSemTarifa": 7.5,
+        "vrPremioEstimado": 50000000,
+        "vrTarifaServicoCota": 2.62,
+        "vrTarifaServicoUltimaCota": 2.86,
+        "vrUltimaCotaComTarifa": 10.36,
+        "vrUltimaCotaSemTarifa": 7.5
+      },
+      "versao": "2.99.10.43"
+    },
+    "ts": 1795359379607,
+    "url": "/silce-servico-rest/rest/v1/Ym9sb2VzL2RldGFsaGFyLWJvbGFv/?q=%60%0F%26%04Ra%1B%C3%B8$%C3%9C%C3%BCg%03%C2%B2$%1A(%5C%C3%B3%C2%A5+Z%C3%AA%C3%83%5D37w%22%1C%C3%877%C2%9D%C3%B2Jk%C2%9F%C3%8D%C3%97%C2%90%C3%81O%C2%97%C3%B7%C3%A9R%C3%88%C2%87!%23!%23!%C2%85%C3%BA%C3%88YSY%0Bl%C3%A4ta%C2%A4%C2%9Ahl%1B!%23!%23!forge.random.get"
+  },
+  {
+    "data": {
+      "dataHoraServidor": "2026-11-22T11:56:26.743",
+      "payload": {
+        "apostas": [
+          {
+            "dezenas": [
+              4,
+              11,
+              35,
+              36,
+              42,
+              54,
+              59,
+              71
+            ],
+            "indicadorSurpresinha": true
+          },
+          {
+            "dezenas": [
+              1,
+              8,
+              22,
+              26,
+              34,
+              35,
+              44,
+              67
+            ],
+            "indicadorSurpresinha": true
+          },
+          {
+            "dezenas": [
+              1,
+              5,
+              26,
+              29,
+              31,
+              34,
+              41,
+              53
+            ],
+            "indicadorSurpresinha": true
+          },
+          {
+            "dezenas": [
+              11,
+              25,
+              45,
+              47,
+              51,
+              69,
+              72,
+              80
+            ],
+            "indicadorSurpresinha": true
+          }
+        ],
+        "concurso": 7173,
+        "contemResiduo": false,
+        "dataSorteio": "29/11/2026",
+        "diaSorteio": "Domingo",
+        "horaSorteio": "11:00:00",
+        "loterica": 20992,
+        "lotericaFormatada": {
+          "bairro": "CHACARA CALIFORNIA                      ",
+          "codigo": "21.020992-5",
+          "dv": 5,
+          "dvMunicipio": 8,
+          "id": 20992,
+          "idMunicipio": 5030,
+          "idUF": 35,
+          "logradouro": "RUA IBICABA                                       ",
+          "nome": "LOTERICA DA SORTE NEW VISION LTDA                                                                                  ",
+          "nomeFantasia": "LOTERICA PALPITE PERFEITO",
+          "nomeMunicipio": "SAO PAULO                          ",
+          "nomeUF": "SAO PAULO           ",
+          "numeroFormatado": "21.020992-5",
+          "polo": 21,
+          "situacao": {
+            "codigo": 1,
+            "descricao": "ATIVO                              ",
+            "valor": 1
+          }
+        },
+        "modalidade": "QUINA",
+        "municipioCota": {
+          "id": {
+            "codigoUF": 35,
+            "digitoVerificador": 8,
+            "numero": 5030
+          },
+          "nome": "SAO PAULO",
+          "uf": {
+            "id": 35,
+            "nome": "SAO PAULO           ",
+            "sigla": "SP"
+          }
+        },
+        "nomeFantasia": "LOTERICA PALPITE PERFEITO",
+        "qtdApostas": 4,
+        "qtdCotaDisponivel": 19,
+        "qtdCotaTotal": 20,
+        "qtdNumeros": 8,
+        "tipoConcurso": 2,
+        "uf": {
+          "id": 35,
+          "nome": "SAO PAULO           ",
+          "sigla": "SP"
+        },
+        "vrCotaComTarifa": 37.8,
+        "vrCotaSemTarifa": 28,
+        "vrPremioEstimado": 50000000,
+        "vrTarifaServicoCota": 9.8,
+        "vrTarifaServicoUltimaCota": 9.8,
+        "vrUltimaCotaComTarifa": 37.8,
+        "vrUltimaCotaSemTarifa": 28
+      },
+      "versao": "2.99.10.43"
+    },
+    "ts": 1795359382173,
+    "url": "/silce-servico-rest/rest/v1/Ym9sb2VzL2RldGFsaGFyLWJvbGFv/?q=%60%0F%26%04Ra%1B%C3%B8$%C3%9C%C3%BCg%03%C2%B2$%1A%C2%9Fp%C2%9EF%17%C2%87%C3%896_%C2%B8%7C%C3%A6Tf%C2%A4%C3%A7e%C3%BF%7D%C2%AF%C3%A7K%C2%84%C2%BD%C3%B9%C2%B8(G%C3%93%0F)%C2%B7!%23!%23!%C2%85%C3%BA%C3%88YSY%0Bl%C3%A4ta%C2%A4%C2%9Ahl%1B!%23!%23!forge.random.get"
+  },
+  {
+    "data": {
+      "dataHoraServidor": "2026-11-22T11:56:29.251",
+      "payload": {
+        "apostas": [
+          {
+            "dezenas": [
+              6,
+              11,
+              31,
+              36,
+              48,
+              55,
+              66
+            ],
+            "indicadorSurpresinha": true
+          },
+          {
+            "dezenas": [
+              7,
+              20,
+              21,
+              46,
+              51,
+              63,
+              69
+            ],
+            "indicadorSurpresinha": true
+          },
+          {
+            "dezenas": [
+              28,
+              34,
+              37,
+              51,
+              54,
+              55,
+              62
+            ],
+            "indicadorSurpresinha": true
+          },
+          {
+            "dezenas": [
+              20,
+              27,
+              28,
+              30,
+              42,
+              44,
+              55
+            ],
+            "indicadorSurpresinha": true
+          },
+          {
+            "dezenas": [
+              12,
+              19,
+              26,
+              38,
+              43,
+              67,
+              74
+            ],
+            "indicadorSurpresinha": true
+          },
+          {
+            "dezenas": [
+              24,
+              36,
+              41,
+              43,
+              51,
+              59,
+              80
+            ],
+            "indicadorSurpresinha": true
+          },
+          {
+            "dezenas": [
+              12,
+              18,
+              42,
+              50,
+              53,
+              57,
+              80
+            ],
+            "indicadorSurpresinha": true
+          },
+          {
+            "dezenas": [
+              22,
+              26,
+              33,
+              46,
+              52,
+              64,
+              77
+            ],
+            "indicadorSurpresinha": true
+          },
+          {
+            "dezenas": [
+              10,
+              20,
+              33,
+              34,
+              39,
+              44,
+              58
+            ],
+            "indicadorSurpresinha": true
+          },
+          {
+            "dezenas": [
+              13,
+              14,
+              29,
+              46,
+              55,
+              68,
+              80
+            ],
+            "indicadorSurpresinha": true
+          }
+        ],
+        "concurso": 7173,
+        "contemResiduo": false,
+        "dataSorteio": "29/11/2026",
+        "diaSorteio": "Domingo",
+        "horaSorteio": "11:00:00",
+        "loterica": 21107,
+        "lotericaFormatada": {
+          "bairro": "CENTRO                                  ",
+          "codigo": "21.021107-5",
+          "dv": 5,
+          "dvMunicipio": 7,
+          "id": 21107,
+          "idMunicipio": 410,
+          "idUF": 35,
+          "logradouro": "AV PROF CARLOS ALBERTO DE C PINTO                 ",
+          "nome": "LUCK  HOUSE LOTERIAS LTDA                                                                                          ",
+          "nomeFantasia": "LUCK  HOUSE LOTERIAS LTDA",
+          "nomeMunicipio": "ATIBAIA                            ",
+          "nomeUF": "SAO PAULO           ",
+          "numeroFormatado": "21.021107-5",
+          "polo": 21,
+          "situacao": {
+            "codigo": 1,
+            "descricao": "ATIVO                              ",
+            "valor": 1
+          }
+        },
+        "modalidade": "QUINA",
+        "municipioCota": {
+          "id": {
+            "codigoUF": 35,
+            "digitoVerificador": 7,
+            "numero": 410
+          },
+          "nome": "ATIBAIA",
+          "uf": {
+            "id": 35,
+            "nome": "SAO PAULO           ",
+            "sigla": "SP"
+          }
+        },
+        "nomeFantasia": "LUCK  HOUSE LOTERIAS LTDA",
+        "qtdApostas": 10,
+        "qtdCotaDisponivel": 7,
+        "qtdCotaTotal": 35,
+        "qtdNumeros": 7,
+        "tipoConcurso": 2,
+        "uf": {
+          "id": 35,
+          "nome": "SAO PAULO           ",
+          "sigla": "SP"
+        },
+        "vrCotaComTarifa": 20.25,
+        "vrCotaSemTarifa": 15,
+        "vrPremioEstimado": 50000000,
+        "vrTarifaServicoCota": 5.25,
+        "vrTarifaServicoUltimaCota": 5.25,
+        "vrUltimaCotaComTarifa": 20.25,
+        "vrUltimaCotaSemTarifa": 15
+      },
+      "versao": "2.99.10.43"
+    },
+    "ts": 1795359384690,
+    "url": "/silce-servico-rest/rest/v1/Ym9sb2VzL2RldGFsaGFyLWJvbGFv/?q=%60%0F%26%04Ra%1B%C3%B8$%C3%9C%C3%BCg%03%C2%B2$%1A%C3%A8%C2%86%C3%A0w%C2%BB%C2%91%C3%95f%25;%C2%8Fs%5D%C2%90%C2%99%C3%B3%C3%B6%C2%8B%C2%89%5C$G%C2%88%2B's1%C2%AD%1Ax*%04!%23!%23!%C2%85%C3%BA%C3%88YSY%0Bl%C3%A4ta%C2%A4%C2%9Ahl%1B!%23!%23!forge.random.get"
+  },
+  {
+    "data": {
+      "dataHoraServidor": "2026-11-22T11:56:31.686",
+      "payload": {
+        "apostas": [
+          {
+            "dezenas": [
+              3,
+              10,
+              19,
+              22,
+              29,
+              35,
+              37,
+              42,
+              43,
+              56,
+              59,
+              71,
+              73
+            ],
+            "indicadorSurpresinha": false
+          },
+          {
+            "dezenas": [
+              8,
+              9,
+              25,
+              32,
+              41,
+              45,
+              46,
+              49,
+              51,
+              52,
+              65,
+              66,
+              76
+            ],
+            "indicadorSurpresinha": true
+          }
+        ],
+        "concurso": 7173,
+        "contemResiduo": true,
+        "dataSorteio": "29/11/2026",
+        "diaSorteio": "Domingo",
+        "horaSorteio": "11:00:00",
+        "loterica": 1994,
+        "lotericaFormatada": {
+          "bairro": "CENTRO                                  ",
+          "codigo": "21.001994-8",
+          "dv": 8,
+          "dvMunicipio": 4,
+          "id": 1994,
+          "idMunicipio": 4990,
+          "idUF": 35,
+          "logradouro": "AVENIDA SAO JOSE                                  ",
+          "nome": "JALVI LOTERIAS LTDA-ME                                                                                             ",
+          "nomeFantasia": "LOTERICA 70",
+          "nomeMunicipio": "SAO JOSE DOS CAMPOS                ",
+          "nomeUF": "SAO PAULO           ",
+          "numeroFormatado": "21.001994-8",
+          "polo": 21,
+          "situacao": {
+            "codigo": 1,
+            "descricao": "ATIVO                              ",
+            "valor": 1
+          }
+        },
+        "modalidade": "QUINA",
+        "municipioCota": {
+          "id": {
+            "codigoUF": 35,
+            "digitoVerificador": 4,
+            "numero": 4990
+          },
+          "nome": "SAO JOSE DOS CAMPOS",
+          "uf": {
+            "id": 35,
+            "nome": "SAO PAULO           ",
+            "sigla": "SP"
+          }
+        },
+        "nomeFantasia": "LOTERICA 70",
+        "qtdApostas": 2,
+        "qtdCotaDisponivel": 39,
+        "qtdCotaTotal": 40,
+        "qtdNumeros": 13,
+        "tipoConcurso": 2,
+        "uf": {
+          "id": 35,
+          "nome": "SAO PAULO           ",
+          "sigla": "SP"
+        },
+        "vrCotaComTarifa": 217.17,
+        "vrCotaSemTarifa": 160.87,
+        "vrPremioEstimado": 50000000,
+        "vrTarifaServicoCota": 56.3,
+        "vrTarifaServicoUltimaCota": 56.55,
+        "vrUltimaCotaComTarifa": 217.62,
+        "vrUltimaCotaSemTarifa": 161.07
+      },
+      "versao": "2.99.10.43"
+    },
+    "ts": 1795359387102,
+    "url": "/silce-servico-rest/rest/v1/Ym9sb2VzL2RldGFsaGFyLWJvbGFv/?q=%60%0F%26%04Ra%1B%C3%B8$%C3%9C%C3%BCg%03%C2%B2$%1AS%C2%BA%C3%B4%2FSJ%04%C2%A9%C2%89%C2%AA%C2%AE%C2%BB%C2%B9%C3%98%C2%BBb%1E@%C2%B7$%7D%C3%89hI%C3%A3%5B%26%C2%AD%C3%A7M%C2%BB%C3%BC!%23!%23!%C2%85%C3%BA%C3%88YSY%0Bl%C3%A4ta%C2%A4%C2%9Ahl%1B!%23!%23!forge.random.get"
+  },
+  {
+    "data": {
+      "dataHoraServidor": "2026-11-22T11:56:34.279",
+      "payload": {
+        "apostas": [
+          {
+            "dezenas": [
+              18,
+              26,
+              36,
+              40,
+              47,
+              63,
+              66,
+              70,
+              74,
+              79
+            ],
+            "indicadorSurpresinha": true
+          },
+          {
+            "dezenas": [
+              30,
+              32,
+              33,
+              40,
+              49,
+              50,
+              56,
+              58,
+              66,
+              79
+            ],
+            "indicadorSurpresinha": true
+          },
+          {
+            "dezenas": [
+              3,
+              5,
+              8,
+              25,
+              28,
+              33,
+              52,
+              54,
+              69,
+              75
+            ],
+            "indicadorSurpresinha": true
+          },
+          {
+            "dezenas": [
+              3,
+              12,
+              33,
+              34,
+              46,
+              50,
+              56,
+              60,
+              70,
+              75
+            ],
+            "indicadorSurpresinha": true
+          },
+          {
+            "dezenas": [
+              5,
+              9,
+              21,
+              22,
+              46,
+              60,
+              62,
+              67,
+              68,
+              77
+            ],
+            "indicadorSurpresinha": true
+          },
+          {
+            "dezenas": [
+              2,
+              4,
+              13,
+              24,
+              30,
+              38,
+              39,
+              41,
+              66,
+              67
+            ],
+            "indicadorSurpresinha": true
+          },
+          {
+            "dezenas": [
+              9,
+              16,
+              20,
+              31,
+              45,
+              57,
+              59,
+              61,
+              66,
+              79
+            ],
+            "indicadorSurpresinha": true
+          },
+          {
+            "dezenas": [
+              15,
+              23,
+              25,
+              31,
+              35,
+              45,
+              52,
+              55,
+              66,
+              67
+            ],
+            "indicadorSurpresinha": true
+          }
+        ],
+        "concurso": 7173,
+        "contemResiduo": false,
+        "dataSorteio": "29/11/2026",
+        "diaSorteio": "Domingo",
+        "horaSorteio": "11:00:00",
+        "loterica": 12441,
+        "lotericaFormatada": {
+          "bairro": "V INDUSTRIAL                            ",
+          "codigo": "21.012441-5",
+          "dv": 5,
+          "dvMunicipio": 0,
+          "id": 12441,
+          "idMunicipio": 1620,
+          "idUF": 35,
+          "logradouro": "CHAMPAGNAT                                        ",
+          "nome": "LOTERICA CACULA DE FRANCA LTDA ME                                                                                  ",
+          "nomeFantasia": "LOTERICA CACULA DE FRANCA LTDA ME",
+          "nomeMunicipio": "FRANCA                             ",
+          "nomeUF": "SAO PAULO           ",
+          "numeroFormatado": "21.012441-5",
+          "polo": 21,
+          "situacao": {
+            "codigo": 1,
+            "descricao": "ATIVO                              ",
+            "valor": 1
+          }
+        },
+        "modalidade": "QUINA",
+        "municipioCota": {
+          "id": {
+            "codigoUF": 35,
+            "digitoVerificador": 0,
+            "numero": 1620
+          },
+          "nome": "FRANCA",
+          "uf": {
+            "id": 35,
+            "nome": "SAO PAULO           ",
+            "sigla": "SP"
+          }
+        },
+        "nomeFantasia": "LOTERICA CACULA DE FRANCA LTDA ME",
+        "qtdApostas": 8,
+        "qtdCotaDisponivel": 38,
+        "qtdCotaTotal": 50,
+        "qtdNumeros": 10,
+        "tipoConcurso": 2,
+        "uf": {
+          "id": 35,
+          "nome": "SAO PAULO           ",
+          "sigla": "SP"
+        },
+        "vrCotaComTarifa": 136.08,
+        "vrCotaSemTarifa": 100.8,
+        "vrPremioEstimado": 50000000,
+        "vrTarifaServicoCota": 35.28,
+        "vrTarifaServicoUltimaCota": 35.28,
+        "vrUltimaCotaComTarifa": 136.08,
+        "vrUltimaCotaSemTarifa": 100.8
+      },
+      "versao": "2.99.10.43"
+    },
+    "ts": 1795359389714,
+    "url": "/silce-servico-rest/rest/v1/Ym9sb2VzL2RldGFsaGFyLWJvbGFv/?q=%60%0F%26%04Ra%1B%C3%B8$%C3%9C%C3%BCg%03%C2%B2$%1AUP%C3%A8p%C3%93%C3%A2%C2%99Hb%C3%87zx%C2%9Ai%C2%8F%0B%1E%C2%95F%C2%92%C3%BE%C2%95q%0CD(%C3%82K%C2%97%C2%B1%01%C3%8C!%23!%23!%C2%85%C3%BA%C3%88YSY%0Bl%C3%A4ta%C2%A4%C2%9Ahl%1B!%23!%23!forge.random.get"
+  },
+  {
+    "data": {
+      "dataHoraServidor": "2026-11-22T11:56:36.734",
+      "payload": {
+        "apostas": [
+          {
+            "dezenas": [
+              2,
+              5,
+              12,
+              37,
+              44,
+              47,
+              60,
+              67,
+              70
+            ],
+            "indicadorSurpresinha": true
+          },
+          {
+            "dezenas": [
+              1,
+              3,
+              16,
+              20,
+              40,
+              59,
+              60,
+              64,
+              73
+            ],
+            "indicadorSurpresinha": true
+          }
+        ],
+        "concurso": 7173,
+        "contemResiduo": false,
+        "dataSorteio": "29/11/2026",
+        "diaSorteio": "Domingo",
+        "horaSorteio": "11:00:00",
+        "loterica": 8321,
+        "lotericaFormatada": {
+          "bairro": "AEROPORTO - HIPER - EXTRA               ",
+          "codigo": "21.008321-2",
+          "dv": 2,
+          "dvMunicipio": 8,
+          "id": 8321,
+          "idMunicipio": 5030,
+          "idUF": 35,
+          "logradouro": "AV WASHINGTON LUIZ                                ",
+          "nome": "LOTCA SECULO XXI LTDA                                                                                              ",
+          "nomeFantasia": "SECULO XXI",
+          "nomeMunicipio": "SAO PAULO                          ",
+          "nomeUF": "SAO PAULO           ",
+          "numeroFormatado": "21.008321-2",
+          "polo": 21,
+          "situacao": {
+            "codigo": 1,
+            "descricao": "ATIVO                              ",
+            "valor": 1
+          }
+        },
+        "modalidade": "QUINA",
+        "municipioCota": {
+          "id": {
+            "codigoUF": 35,
+            "digitoVerificador": 8,
+            "numero": 5030
+          },
+          "nome": "SAO PAULO",
+          "uf": {
+            "id": 35,
+            "nome": "SAO PAULO           ",
+            "sigla": "SP"
+          }
+        },
+        "nomeFantasia": "SECULO XXI",
+        "qtdApostas": 2,
+        "qtdCotaDisponivel": 46,
+        "qtdCotaTotal": 50,
+        "qtdNumeros": 9,
+        "tipoConcurso": 2,
+        "uf": {
+          "id": 35,
+          "nome": "SAO PAULO           ",
+          "sigla": "SP"
+        },
+        "vrCotaComTarifa": 17.01,
+        "vrCotaSemTarifa": 12.6,
+        "vrPremioEstimado": 50000000,
+        "vrTarifaServicoCota": 4.41,
+        "vrTarifaServicoUltimaCota": 4.41,
+        "vrUltimaCotaComTarifa": 17.01,
+        "vrUltimaCotaSemTarifa": 12.6
+      },
+      "versao": "2.99.10.43"
+    },
+    "ts": 1795359392148,
+    "url": "/silce-servico-rest/rest/v1/Ym9sb2VzL2RldGFsaGFyLWJvbGFv/?q=%60%0F%26%04Ra%1B%C3%B8$%C3%9C%C3%BCg%03%C2%B2$%1A%C3%A61Q%7D%C2%8B%18%1EW%08%C3%8A%C3%8Eg%C3%8E%C3%99%C2%8C%C3%9Cn%C2%B8i%C3%95%C3%86%C2%A6%26%01%C3%AB%C2%94%C2%87%C2%A3A%C3%A1%C3%BA%C2%89!%23!%23!%C2%85%C3%BA%C3%88YSY%0Bl%C3%A4ta%C2%A4%C2%9Ahl%1B!%23!%23!forge.random.get"
+  },
+  {
+    "data": {
+      "dataHoraServidor": "2026-11-22T11:56:39.204",
+      "payload": {
+        "apostas": [
+          {
+            "dezenas": [
+              6,
+              13,
+              17,
+              19,
+              22,
+              27,
+              28,
+              54,
+              56,
+              80
+            ],
+            "indicadorSurpresinha": true
+          },
+          {
+            "dezenas": [
+              7,
+              8,
+              9,
+              24,
+              32,
+              37,
+              38,
+              59,
+              60,
+              62
+            ],
+            "indicadorSurpresinha": true
+          },
+          {
+            "dezenas": [
+              8,
+              32,
+              33,
+              46,
+              57,
+              59,
+              64,
+              65,
+              67,
+              77
+            ],
+            "indicadorSurpresinha": true
+          },
+          {
+            "dezenas": [
+              2,
+              3,
+              4,
+              16,
+              34,
+              35,
+              43,
+              70,
+              75,
+              78
+            ],
+            "indicadorSurpresinha": true
+          },
+          {
+            "dezenas": [
+              4,
+              7,
+              8,
+              11,
+              39,
+              42,
+              43,
+              53,
+              61,
+              73
+            ],
+            "indicadorSurpresinha": true
+          }
+        ],
+        "concurso": 7173,
+        "contemResiduo": true,
+        "dataSorteio": "29/11/2026",
+        "diaSorteio": "Domingo",
+        "horaSorteio": "11:00:00",
+        "loterica": 2115,
+        "lotericaFormatada": {
+          "bairro": "SAUDE                                   ",
+          "codigo": "21.002115-2",
+          "dv": 2,
+          "dvMunicipio": 8,
+          "id": 2115,
+          "idMunicipio": 5030,
+          "idUF": 35,
+          "logradouro": "AV DO CURSINO                                     ",
+          "nome": "CASA LOTERICA REGISA LTDA                                                                                          ",
+          "nomeFantasia": "CASA LOTERICA REGISA",
+          "nomeMunicipio": "SAO PAULO                          ",
+          "nomeUF": "SAO PAULO           ",
+          "numeroFormatado": "21.002115-2",
+          "polo": 21,
+          "situacao": {
+            "codigo": 1,
+            "descricao": "ATIVO                              ",
+            "valor": 1
+          }
+        },
+        "modalidade": "QUINA",
+        "municipioCota": {
+          "id": {
+            "codigoUF": 35,
+            "digitoVerificador": 8,
+            "numero": 5030
+          },
+          "nome": "SAO PAULO",
+          "uf": {
+            "id": 35,
+            "nome": "SAO PAULO           ",
+            "sigla": "SP"
+          }
+        },
+        "nomeFantasia": "CASA LOTERICA REGISA",
+        "qtdApostas": 5,
+        "qtdCotaDisponivel": 39,
+        "qtdCotaTotal": 40,
+        "qtdNumeros": 10,
+        "tipoConcurso": 2,
+        "uf": {
+          "id": 35,
+          "nome": "SAO PAULO           ",
+          "sigla": "SP"
+        },
+        "vrCotaComTarifa": 106.31,
+        "vrCotaSemTarifa": 78.75,
+        "vrPremioEstimado": 50000000,
+        "vrTarifaServicoCota": 27.56,
+        "vrTarifaServicoUltimaCota": 27.66,
+        "vrUltimaCotaComTarifa": 106.41,
+        "vrUltimaCotaSemTarifa": 78.75
+      },
+      "versao": "2.99.10.43"
+    },
+    "ts": 1795359394649,
+    "url": "/silce-servico-rest/rest/v1/Ym9sb2VzL2RldGFsaGFyLWJvbGFv/?q=%60%0F%26%04Ra%1B%C3%B8$%C3%9C%C3%BCg%03%C2%B2$%1A%C2%B2%C3%AF%1B%C2%8D%C2%84%C2%98%C2%84Ww%7BY%60%C2%A7fk%C3%BB%17%01%C3%84%C3%98%C2%86%C3%BD%C3%B8d%C3%B8l%C2%98c%C3%BB%C2%B8%1F%18!%23!%23!%C2%85%C3%BA%C3%88YSY%0Bl%C3%A4ta%C2%A4%C2%9Ahl%1B!%23!%23!forge.random.get"
+  },
+  {
+    "data": {
+      "dataHoraServidor": "2026-11-22T11:56:41.656",
+      "payload": {
+        "apostas": [
+          {
+            "dezenas": [
+              12,
+              15,
+              22,
+              36,
+              47,
+              53,
+              61,
+              65,
+              70,
+              71
+            ],
+            "indicadorSurpresinha": true
+          },
+          {
+            "dezenas": [
+              12,
+              14,
+              25,
+              27,
+              32,
+              34,
+              67,
+              68,
+              70,
+              72
+            ],
+            "indicadorSurpresinha": true
+          }
+        ],
+        "concurso": 7173,
+        "contemResiduo": false,
+        "dataSorteio": "29/11/2026",
+        "diaSorteio": "Domingo",
+        "horaSorteio": "11:00:00",
+        "loterica": 13578,
+        "lotericaFormatada": {
+          "bairro": "JARDIM DA SAUDE                         ",
+          "codigo": "21.013578-6",
+          "dv": 6,
+          "dvMunicipio": 8,
+          "id": 13578,
+          "idMunicipio": 5030,
+          "idUF": 35,
+          "logradouro": "AV. RICARDO JAFET                                 ",
+          "nome": "LOTERICA RICARDO JAFET LTDA - ME                                                                                   ",
+          "nomeFantasia": "LOTERICA RICARDO JAFET",
+          "nomeMunicipio": "SAO PAULO                          ",
+          "nomeUF": "SAO PAULO           ",
+          "numeroFormatado": "21.013578-6",
+          "polo": 21,
+          "situacao": {
+            "codigo": 1,
+            "descricao": "ATIVO                              ",
+            "valor": 1
+          }
+        },
+        "modalidade": "QUINA",
+        "municipioCota": {
+          "id": {
+            "codigoUF": 35,
+            "digitoVerificador": 8,
+            "numero": 5030
+          },
+          "nome": "SAO PAULO",
+          "uf": {
+            "id": 35,
+            "nome": "SAO PAULO           ",
+            "sigla": "SP"
+          }
+        },
+        "nomeFantasia": "LOTERICA RICARDO JAFET",
+        "qtdApostas": 2,
+        "qtdCotaDisponivel": 3,
+        "qtdCotaTotal": 10,
+        "qtdNumeros": 10,
+        "tipoConcurso": 2,
+        "uf": {
+          "id": 35,
+          "nome": "SAO PAULO           ",
+          "sigla": "SP"
+        },
+        "vrCotaComTarifa": 170.1,
+        "vrCotaSemTarifa": 126,
+        "vrPremioEstimado": 50000000,
+        "vrTarifaServicoCota": 44.1,
+        "vrTarifaServicoUltimaCota": 44.1,
+        "vrUltimaCotaComTarifa": 170.1,
+        "vrUltimaCotaSemTarifa": 126
+      },
+      "versao": "2.99.10.43"
+    },
+    "ts": 1795359397074,
+    "url": "/silce-servico-rest/rest/v1/Ym9sb2VzL2RldGFsaGFyLWJvbGFv/?q=%60%0F%26%04Ra%1B%C3%B8$%C3%9C%C3%BCg%03%C2%B2$%1A%3D%C2%82%C2%8Ex%C2%9Ci%C2%A3%C3%96%C2%A8%C2%86%1EO%C3%9E%C2%8F%C2%97%C2%85%C2%B5%C2%8Bo%C3%8Ag%2F%22%C3%B3%C2%B8x%C3%8E%C3%BF%07%C3%8E%C2%A8%C3%9D!%23!%23!%C2%85%C3%BA%C3%88YSY%0Bl%C3%A4ta%C2%A4%C2%9Ahl%1B!%23!%23!forge.random.get"
+  }
+]

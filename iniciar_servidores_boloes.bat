@@ -71,7 +71,6 @@ if /I "%~1"=="check" (
   exit /b 0
 )
 
-<<<<<<< HEAD
 :: LAPDSO fica sem janela. O unico console e este, do extrator.
 title EXTRATOR
 echo Verificando LAPDSO na porta 5151...
@@ -83,13 +82,6 @@ if errorlevel 1 (
   echo [OK] LAPDSO ja esta em http://127.0.0.1:5151
   echo      Nenhuma janela extra.
 )
-=======
-:: Painel 1 = servidor (liga direto) | Painel 2 = extrator + login (inicia direto)
-"%LOCALAPPDATA%\Microsoft\WindowsApps\wt.exe" ^
-  -d "%RAIZ%" cmd /k "title SERVIDOR & echo ======================================== & echo  SERVIDOR PRINCIPAL ^(%SERVIDOR_PY%^) & echo ======================================== & echo Pasta: %RAIZ% & echo. & echo Ligando servidor... & \"%PYTHON_EXE%\" \"%RAIZ%\%SERVIDOR_PY%\"" ^
-  ; split-pane -H -d "%PASTA_BOLOES%" cmd /k "title EXTRATOR & set LOGIN_CAIXA_AUTO=1 & echo ======================================== & echo  EXTRATOR DE BOLOES - Caixa ^(API^) & echo  VERSAO: CICLO-COMPLETO-v4.4.17 & echo ======================================== & echo LOGIN AUTOMATICO: ligado ^(mesmo Edge^) & echo   1^) Digite o codigo do e-mail no Edge & echo   2^) Clique MANUAL em Enviar & echo   3^) App clica ENTRAR sozinho apos a senha & echo   4^) No menu digite C ^(CICLO COMPLETO^) & echo   5^) SIM nos cards → Compre seu bolao → outro SIM na lista & echo Credenciais: config.local.json ^(gitignore^) & echo. & echo Iniciando extrator... & \"%PYTHON_EXE%\" -u \"%PASTA_BOLOES%\script\baixar_boloes-API.py\""
-  ; split-pane -H -d "%PASTA_BOLOES%" cmd /k "title EXTRATOR & set LOGIN_CAIXA_AUTO=1 & echo ======================================== & echo  EXTRATOR DE BOLOES - Caixa ^(API^) & echo  VERSAO: CICLO-COMPLETO-v4.4.17 & echo ======================================== & echo LOGIN AUTOMATICO: ligado ^(mesmo Edge^) & echo   1^) Digite o codigo do e-mail no Edge & echo   2^) Clique MANUAL em Enviar & echo   3^) App clica ENTRAR sozinho apos a senha & echo   4^) No menu digite C ^(CICLO COMPLETO^) & echo   5^) SIM nos cards → Compre seu bolao → outro SIM na lista & echo Credenciais: config.local.json ^(gitignore^) & echo. & echo Iniciando extrator... & \"%PYTHON_EXE%\" -u \"%PASTA_BOLOES%\script\baixar_boloes-API.py\""
->>>>>>> 9b31c3cfb91ce8f2a5d6b33bcd31f23daf18a257
 
 echo.
 echo ========================================

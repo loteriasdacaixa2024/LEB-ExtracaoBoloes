@@ -191,42 +191,21 @@ def ultima_pagina_completa_sequencial(boloes: List[dict]) -> int:
 
     Se o JSON tem 1–8 e um leftover 13, retorna 8 (retomada na 9),
     não 13 (isso mandava o site para 14 e caía na página 1).
-<<<<<<< HEAD
     """
     vistos = set()
-=======
-
-    A última página presente com poucos bolões (ex.: 4 de 30, salto
-    falso para 182) NÃO conta como completa.
-    """
-    cont: Dict[int, int] = {}
->>>>>>> 9b31c3cfb91ce8f2a5d6b33bcd31f23daf18a257
     for b in boloes or []:
         try:
             p = int(b.get('pagina') or 0)
         except (TypeError, ValueError):
             p = 0
         if p > 0:
-<<<<<<< HEAD
             vistos.add(p)
     n = 1
     while n in vistos:
-=======
-            cont[p] = cont.get(p, 0) + 1
-    n = 1
-    while n in cont:
-        eh_ultima = (n + 1) not in cont
-        if eh_ultima and n > 1:
-            prev = cont.get(n - 1) or 30
-            minimo = min(15, max(8, prev // 2))
-            if cont[n] < minimo:
-                break
->>>>>>> 9b31c3cfb91ce8f2a5d6b33bcd31f23daf18a257
         n += 1
     return n - 1
 
 
-<<<<<<< HEAD
 def boloes_do_concurso(boloes: List[dict], concurso: str) -> List[dict]:
     """Só os registros deste concurso. Outro concurso não define a página de retomada."""
     conc = re.sub(r'\D', '', str(concurso or ''))
@@ -238,8 +217,6 @@ def boloes_do_concurso(boloes: List[dict], concurso: str) -> List[dict]:
     ]
 
 
-=======
->>>>>>> 9b31c3cfb91ce8f2a5d6b33bcd31f23daf18a257
 def resolver_pagina_retomada(
     pasta_json: str,
     arquivo_base: str,
@@ -252,11 +229,6 @@ def resolver_pagina_retomada(
     Fonte da verdade: páginas 1..N sem buraco no JSON da modalidade.
     Checkpoint só entra se for da MESMA arquivo e não pular o buraco
     (ex.: ck=13 com JSON só até 8 → usa 8).
-<<<<<<< HEAD
-=======
-    Se uf for informada, ignora a página do checkpoint de outra UF
-    (evita retomar AC na pág. 272 só porque SP parou lá).
->>>>>>> 9b31c3cfb91ce8f2a5d6b33bcd31f23daf18a257
     """
     ck = carregar_checkpoint(pasta_json)
     seq = ultima_pagina_completa_sequencial(boloes_existentes)
@@ -270,7 +242,6 @@ def resolver_pagina_retomada(
         ab_ck = str(ck.get('arquivo_base') or '').removesuffix('.json')
         ab = arquivo_base.removesuffix('.json')
         if ab_ck and ab and ab_ck != ab:
-<<<<<<< HEAD
             # Outro concurso da MESMA modalidade: o checkpoint ainda vale.
             # Sem isso o reinício caía na página 2 e baixava tudo de novo.
             slug_ck = '_'.join(ab_ck.split('_')[2:])
@@ -293,25 +264,6 @@ def resolver_pagina_retomada(
 
     if ck and checkpoint_incompleto(ck) and pagina_ck > 0:
         return max(pagina_ck, seq), ck
-=======
-            return seq, None
-
-    tem_arquivo = _arquivo_sessao_existe(pasta_json, arquivo_base)
-
-    if pagina_ck > seq + 1:
-        if seq > 0:
-            # Checkpoint à frente de um buraco (13 vs 8) — ignora o ck
-            pagina_ck = seq
-        elif not tem_arquivo:
-            # Checkpoint órfão (sem JSON na pasta)
-            pagina_ck = 0
-        # else: JSON na pasta mas não leu itens (Drive/parse) — CONFIA no checkpoint
-
-    if ck and checkpoint_incompleto(ck) and pagina_ck > 0:
-        if seq <= 0 and tem_arquivo:
-            return pagina_ck, ck
-        return max(pagina_ck, seq) if pagina_ck <= seq + 1 else seq, ck
->>>>>>> 9b31c3cfb91ce8f2a5d6b33bcd31f23daf18a257
 
     ultima = max(pagina_ck, seq)
     if ultima <= 0:

@@ -7,12 +7,20 @@ Usado pelo extrator API e popup para menu, faixa de dezenas e parser.
 
 from __future__ import annotations
 
+import json
+import os
 import re
 import unicodedata
+from datetime import datetime
 from dataclasses import dataclass, field
-from typing import Any, List, Optional
+from typing import Any, Callable, List, Optional
 
 from boloes_extrair_popup import MODALIDADES, ConfigModalidade
+
+# Raiz do projeto (pai de script/) — catálogo persistente de surpresas do site
+_DIR_PROJETO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ARQUIVO_CATALOGO_SITE = os.path.join(_DIR_PROJETO, 'catalogo_modalidades_site.json')
+LogFn = Callable[[str], None]
 
 
 @dataclass
@@ -106,7 +114,326 @@ CODIGOS_API_CAIXA: dict[str, str] = {
     '+MILIONARIA': 'mais-milionaria',
 }
 
-TODAS_MODALIDADES: List[ModalidadeMenu] = MODALIDADES_MENU + CONCURSOS_ESPECIAIS
+# Surpresas / especiais vistos no inicio-bolao (persistidos em JSON)
+MODALIDADES_SITE: List[ModalidadeMenu] = []
+
+# Lista viva (bases + especiais oficiais + site) — mutável in-place
+TODAS_MODALIDADES: List[ModalidadeMenu] = []
+
+
+def _agora_str() -> str:
+    return datetime.now().strftime('%Y-%m-%d %H:%M:%S')
+
+
+def _atualizar_todas_modalidades() -> None:
+    """Recompõe TODAS_MODALIDADES mantendo a mesma lista (referências externas)."""
+    TODAS_MODALIDADES[:] = (
+        list(MODALIDADES_MENU) + list(CONCURSOS_ESPECIAIS) + list(MODALIDADES_SITE)
+    )
+
+
+def _slugs_fixos() -> set[str]:
+    return {m.slug for m in MODALIDADES_MENU} | {m.slug for m in CONCURSOS_ESPECIAIS}
+
+
+def _modalidade_de_dict_catalogo(item: dict, numero: int) -> Optional[ModalidadeMenu]:
+    if not isinstance(item, dict):
+        return None
+    slug = (item.get('slug') or '').strip().lower()
+    parser = (item.get('parser_slug') or '').strip().lower()
+    label = (item.get('label') or slug or '').strip()
+    if not slug or not label:
+        return None
+    if parser not in MODALIDADES:
+        base = _inferir_base_do_titulo(label) or modalidade_por_slug_fixo(parser)
+        parser = base.parser_slug if base else 'mega-sena'
+    base_ref = next((m for m in MODALIDADES_MENU if m.parser_slug == parser), None)
+    extracao = (
+        item.get('extracao')
+        or (base_ref.extracao if base_ref else 'dezenas (API do site)')
+    )
+    kws = item.get('keywords') or []
+    if isinstance(kws, str):
+        kws = [kws]
+    kws = [str(k).strip() for k in kws if str(k).strip()]
+    if not kws:
+        kws = [_norm_busca(label)]
+    return ModalidadeMenu(
+        numero=int(item.get('numero') or numero),
+        slug=slug,
+        parser_slug=parser,
+        label=label,
+        extracao=str(extracao),
+        keywords=kws,
+        especial=True,
+        base_label=str(item.get('base_label') or (base_ref.label if base_ref else '')),
+        epoca=str(item.get('epoca') or 'Site (auto)'),
+        tecla=str(item.get('tecla') or ''),
+    )
+
+
+def modalidade_por_slug_fixo(slug: str) -> Optional[ModalidadeMenu]:
+    """Só bases 1–9 + especiais oficiais (sem catálogo site)."""
+    s = (slug or '').strip().lower()
+    if not s:
+        return None
+    for mod in list(MODALIDADES_MENU) + list(CONCURSOS_ESPECIAIS):
+        if mod.slug == s or mod.parser_slug == s:
+            return mod
+    return None
+
+
+def carregar_catalogo_site(path: Optional[str] = None) -> int:
+    """Carrega surpresas do JSON para MODALIDADES_SITE. Retorna qtd carregada."""
+    global MODALIDADES_SITE
+    caminho = path or ARQUIVO_CATALOGO_SITE
+    MODALIDADES_SITE = []
+    if not os.path.isfile(caminho):
+        _atualizar_todas_modalidades()
+        return 0
+    try:
+        with open(caminho, encoding='utf-8') as f:
+            data = json.load(f)
+    except Exception:
+        _atualizar_todas_modalidades()
+        return 0
+    itens = data.get('modalidades') if isinstance(data, dict) else data
+    if not isinstance(itens, list):
+        _atualizar_todas_modalidades()
+        return 0
+    fixos = _slugs_fixos()
+    vistos: set[str] = set()
+    carregadas: List[ModalidadeMenu] = []
+    for i, raw in enumerate(itens):
+        mod = _modalidade_de_dict_catalogo(raw if isinstance(raw, dict) else {}, 200 + i)
+        if not mod or mod.slug in fixos or mod.slug in vistos:
+            continue
+        vistos.add(mod.slug)
+        carregadas.append(mod)
+    MODALIDADES_SITE = carregadas
+    _atualizar_todas_modalidades()
+    return len(MODALIDADES_SITE)
+
+
+def _dict_de_modalidade_site(
+    mod: ModalidadeMenu,
+    concurso: str = '',
+    premio: float = 0.0,
+    origem: str = 'inicio-bolao',
+    visto_em: str = '',
+) -> dict:
+    return {
+        'slug': mod.slug,
+        'parser_slug': mod.parser_slug,
+        'label': mod.label,
+        'base_label': mod.base_label or '',
+        'keywords': list(mod.keywords or [_norm_busca(mod.label)]),
+        'especial': True,
+        'epoca': mod.epoca or 'Site (auto)',
+        'tecla': mod.tecla or '',
+        'extracao': mod.extracao,
+        'numero': mod.numero,
+        'origem': origem,
+        'visto_em': visto_em or _agora_str(),
+        'ultimo_concurso': str(concurso or ''),
+        'ultimo_premio': float(premio or 0.0),
+    }
+
+
+def salvar_catalogo_site(path: Optional[str] = None) -> str:
+    """Persiste MODALIDADES_SITE no JSON."""
+    caminho = path or ARQUIVO_CATALOGO_SITE
+    # Preserva metadados (visto_em/concurso) se o arquivo já existir
+    antigos: dict[str, dict] = {}
+    if os.path.isfile(caminho):
+        try:
+            with open(caminho, encoding='utf-8') as f:
+                data = json.load(f)
+            for raw in (data.get('modalidades') if isinstance(data, dict) else []) or []:
+                if isinstance(raw, dict) and raw.get('slug'):
+                    antigos[str(raw['slug']).lower()] = raw
+        except Exception:
+            pass
+    modalidades = []
+    for mod in MODALIDADES_SITE:
+        prev = antigos.get(mod.slug, {})
+        modalidades.append({
+            **_dict_de_modalidade_site(mod),
+            'visto_em': prev.get('visto_em') or _agora_str(),
+            'ultimo_concurso': prev.get('ultimo_concurso') or '',
+            'ultimo_premio': prev.get('ultimo_premio') or 0.0,
+            'origem': prev.get('origem') or 'inicio-bolao',
+        })
+    payload = {
+        'atualizado_em': _agora_str(),
+        'descricao': (
+            'Modalidades especiais/surpresa vistas no inicio-bolao. '
+            'Atualizado automaticamente pelo extrator.'
+        ),
+        'modalidades': modalidades,
+    }
+    os.makedirs(os.path.dirname(caminho) or '.', exist_ok=True)
+    with open(caminho, 'w', encoding='utf-8') as f:
+        json.dump(payload, f, ensure_ascii=False, indent=2)
+    return caminho
+
+
+def registrar_modalidade_no_catalogo(
+    mod: ModalidadeMenu,
+    concurso: str = '',
+    premio: float = 0.0,
+    origem: str = 'inicio-bolao',
+    log_fn: Optional[LogFn] = None,
+) -> bool:
+    """
+    Inclui modalidade especial/surpresa no catálogo persistente.
+    Bases 1–9 e especiais oficiais (QSJ/LTI/…) não entram (já estão no código).
+    Retorna True se adicionou ou atualizou.
+    """
+    if mod is None:
+        return False
+    slug = (mod.slug or '').strip().lower()
+    if not slug or slug in _slugs_fixos():
+        return False
+    # Só faz sentido se for especial/surpresa (ou variante da base)
+    if not mod.especial and slug in {m.slug for m in MODALIDADES_MENU}:
+        return False
+
+    log = log_fn or (lambda _m: None)
+    agora = _agora_str()
+    existente = next((m for m in MODALIDADES_SITE if m.slug == slug), None)
+    novo = ModalidadeMenu(
+        numero=existente.numero if existente else (200 + len(MODALIDADES_SITE)),
+        slug=slug,
+        parser_slug=mod.parser_slug or 'mega-sena',
+        label=mod.label or slug,
+        extracao=mod.extracao or 'dezenas (API do site)',
+        keywords=list(mod.keywords or [_norm_busca(mod.label or slug)]),
+        especial=True,
+        base_label=mod.base_label or '',
+        epoca=mod.epoca or 'Site (auto)',
+        tecla=mod.tecla or '',
+    )
+    if existente:
+        # Atualiza label/parser se mudou
+        idx = MODALIDADES_SITE.index(existente)
+        MODALIDADES_SITE[idx] = novo
+        _atualizar_todas_modalidades()
+        # Atualiza JSON (metadados de vista)
+        caminho = ARQUIVO_CATALOGO_SITE
+        data = {'modalidades': []}
+        if os.path.isfile(caminho):
+            try:
+                with open(caminho, encoding='utf-8') as f:
+                    data = json.load(f) or {}
+            except Exception:
+                data = {'modalidades': []}
+        itens = list(data.get('modalidades') or [])
+        achou = False
+        for i, raw in enumerate(itens):
+            if isinstance(raw, dict) and str(raw.get('slug') or '').lower() == slug:
+                itens[i] = {
+                    **_dict_de_modalidade_site(novo, concurso, premio, origem, agora),
+                    'visto_em': agora,
+                    'ultimo_concurso': str(concurso or raw.get('ultimo_concurso') or ''),
+                    'ultimo_premio': float(premio or raw.get('ultimo_premio') or 0),
+                }
+                achou = True
+                break
+        if not achou:
+            itens.append(_dict_de_modalidade_site(novo, concurso, premio, origem, agora))
+        data['modalidades'] = itens
+        data['atualizado_em'] = agora
+        data.setdefault(
+            'descricao',
+            'Modalidades especiais/surpresa vistas no inicio-bolao. '
+            'Atualizado automaticamente pelo extrator.',
+        )
+        with open(caminho, 'w', encoding='utf-8') as f:
+            json.dump(data, f, ensure_ascii=False, indent=2)
+        return True
+
+    MODALIDADES_SITE.append(novo)
+    _atualizar_todas_modalidades()
+    # Append no arquivo
+    caminho = ARQUIVO_CATALOGO_SITE
+    data: dict = {
+        'atualizado_em': agora,
+        'descricao': (
+            'Modalidades especiais/surpresa vistas no inicio-bolao. '
+            'Atualizado automaticamente pelo extrator.'
+        ),
+        'modalidades': [],
+    }
+    if os.path.isfile(caminho):
+        try:
+            with open(caminho, encoding='utf-8') as f:
+                loaded = json.load(f)
+            if isinstance(loaded, dict):
+                data = loaded
+                data.setdefault('modalidades', [])
+        except Exception:
+            pass
+    itens = [x for x in (data.get('modalidades') or []) if isinstance(x, dict)]
+    itens = [x for x in itens if str(x.get('slug') or '').lower() != slug]
+    itens.append(_dict_de_modalidade_site(novo, concurso, premio, origem, agora))
+    data['modalidades'] = itens
+    data['atualizado_em'] = agora
+    os.makedirs(os.path.dirname(caminho) or '.', exist_ok=True)
+    with open(caminho, 'w', encoding='utf-8') as f:
+        json.dump(data, f, ensure_ascii=False, indent=2)
+    log(
+        f'  [CATÁLOGO] Nova modalidade do site: {novo.label} '
+        f'(slug={novo.slug}, parser={novo.parser_slug}) → {os.path.basename(caminho)}'
+    )
+    return True
+
+
+def registrar_modalidades_dos_cards(
+    cards: List[dict],
+    log_fn: Optional[LogFn] = None,
+) -> int:
+    """
+    Ao listar cards do inicio-bolao: grava especiais/surpresas no catálogo.
+    Retorna quantas foram adicionadas ou atualizadas.
+    """
+    log = log_fn or (lambda _m: None)
+    if not cards:
+        return 0
+    n = 0
+    for c in cards:
+        if not isinstance(c, dict):
+            continue
+        mod = c.get('mod')
+        if mod is None:
+            slug = c.get('slug') or ''
+            mod = modalidade_por_slug(str(slug)) if slug else None
+            if mod is None and slug:
+                # Monta a partir do card
+                base = None
+                ps = c.get('parser_slug')
+                if ps:
+                    base = next((m for m in MODALIDADES_MENU if m.parser_slug == ps), None)
+                mod = modalidade_dinamica_do_site(str(c.get('label') or slug), base=base)
+        if mod is None:
+            continue
+        # Bases oficiais do menu não precisam persistir
+        if mod.slug in {m.slug for m in MODALIDADES_MENU}:
+            continue
+        # Especiais oficiais (MSV, QSJ…) já no código — só surpresas novas
+        if mod.slug in {m.slug for m in CONCURSOS_ESPECIAIS}:
+            continue
+        if registrar_modalidade_no_catalogo(
+            mod,
+            concurso=str(c.get('concurso') or ''),
+            premio=float(c.get('premio_valor') or 0),
+            origem='inicio-bolao',
+            log_fn=log,
+        ):
+            n += 1
+    if n:
+        log(f'  [CATÁLOGO] {n} modalidade(s) especial/surpresa sincronizada(s) com o catálogo.')
+    return n
 
 
 def imprimir_menu_modalidades() -> None:
@@ -122,6 +449,10 @@ def imprimir_menu_modalidades() -> None:
     print('  ' + '-' * 58)
     for mod in CONCURSOS_ESPECIAIS:
         print(f'  {mod.tecla:<5} {mod.label:<24} {mod.base_label:<14} {mod.epoca}')
+    if MODALIDADES_SITE:
+        print('\n  Surpresas do site (catálogo automático):')
+        for mod in MODALIDADES_SITE:
+            print(f'  • {mod.label:<26} parser={mod.parser_slug:<14} {mod.epoca}')
     print('\n  Ex.: 2 | QSJ | quina | Dupla de Pascoa')
 
 
@@ -208,7 +539,10 @@ def modalidade_por_slug(slug: str) -> Optional[ModalidadeMenu]:
     s = (slug or '').strip().lower()
     if not s:
         return None
-    # 1) slug exato (lotofacil-independencia antes da base lotofacil)
+    # Garante catálogo site carregado (import parcial / reload)
+    if not TODAS_MODALIDADES:
+        carregar_catalogo_site()
+    # 1) slug exato (lotofacil-independencia / quina-friday do catálogo)
     for mod in TODAS_MODALIDADES:
         if mod.slug == s:
             return mod
@@ -219,6 +553,12 @@ def modalidade_por_slug(slug: str) -> Optional[ModalidadeMenu]:
     for mod in TODAS_MODALIDADES:
         if mod.parser_slug == s:
             return mod
+    # 3) card dinâmico ainda não persistido (ex.: quina-friday → parser quina)
+    if '-' in s:
+        titulo = s.replace('-', ' ')
+        base = _inferir_base_do_titulo(titulo)
+        if base and s != base.slug and s.startswith(base.slug):
+            return modalidade_dinamica_do_site(titulo, base)
     return None
 
 
@@ -226,6 +566,65 @@ def concurso_para_arquivo(concurso: Any) -> str:
     """Normaliza concurso para nome de arquivo — ex.: 364, 4482."""
     digits = re.sub(r'\D', '', str(concurso or ''))
     return digits or 'sem-concurso'
+
+
+def slugify_titulo_site(titulo: str) -> str:
+    """Slug estável a partir do nome do card no site (ex.: Quina Friday → quina-friday)."""
+    n = _norm_busca(titulo or '')
+    n = re.sub(r'[^a-z0-9]+', '-', n).strip('-')
+    return n or 'modalidade-site'
+
+
+def modalidade_dinamica_do_site(
+    titulo: str,
+    base: Optional[ModalidadeMenu] = None,
+) -> ModalidadeMenu:
+    """
+    Modalidade surpresa detectada no inicio-bolao (não precisa estar no catálogo).
+    Usa o parser da base (ex.: Quina Friday → parser quina).
+    """
+    titulo_limpo = re.sub(r'\s+', ' ', (titulo or '').strip())
+    # Capitaliza se o site mandar tudo minúsculo ("quina friday" → "Quina Friday")
+    if titulo_limpo and titulo_limpo == titulo_limpo.lower():
+        titulo_limpo = ' '.join(p.capitalize() for p in titulo_limpo.split())
+    slug = slugify_titulo_site(titulo_limpo)
+    if base is None:
+        base = _inferir_base_do_titulo(titulo_limpo)
+    parser = base.parser_slug if base else 'mega-sena'
+    extracao = base.extracao if base else 'dezenas (API do site)'
+    base_label = base.label if base else ''
+    return ModalidadeMenu(
+        numero=900,
+        slug=slug,
+        parser_slug=parser,
+        label=titulo_limpo or slug,
+        extracao=extracao,
+        keywords=[_norm_busca(titulo_limpo)],
+        especial=True,
+        base_label=base_label,
+        epoca='Site (auto)',
+        tecla='',
+    )
+
+
+def _inferir_base_do_titulo(titulo: str) -> Optional[ModalidadeMenu]:
+    """Acha a modalidade base (1–9) contida no título do card do site."""
+    norm = _norm_busca(titulo)
+    if not norm:
+        return None
+    melhores: List[tuple] = []
+    for mod in MODALIDADES_MENU:
+        for alvo in (mod.label, mod.slug.replace('-', ' ')) + tuple(mod.keywords):
+            na = _norm_busca(str(alvo or ''))
+            if not na or len(na) < 4:
+                continue
+            if na == norm or na in norm or norm in na:
+                melhores.append((len(na), mod))
+                break
+    if not melhores:
+        return None
+    melhores.sort(key=lambda x: x[0], reverse=True)
+    return melhores[0][1]
 
 
 def slug_modalidade_arquivo(mod) -> str:
@@ -333,3 +732,7 @@ def legacy_para_menu(legacy) -> Optional[ModalidadeMenu]:
     if legacy is None:
         return None
     return resolver_modalidade_menu(getattr(legacy, 'slug', '') or str(getattr(legacy, 'numero', '')))
+
+
+# Catálogo persistente (surpresas do site) — carrega ao importar o módulo
+carregar_catalogo_site()

@@ -913,7 +913,9 @@ def sessao_caixa_ativa(driver) -> bool:
             for el in driver.find_elements(By.CSS_SELECTOR, sel):
                 if el.is_displayed():
                     return False
-        return False
+        # Portal aberto e sem formulário Keycloak: a sessão segue.
+        # Lista em branco ou barra ilegível não é logout — não peça código de e-mail.
+        return True
     except Exception:
         return False
 
@@ -1509,7 +1511,6 @@ def _ler_pagina_barra_somente(driver) -> Optional[int]:
             }
             function soNumero(node) {
                 if (!node) return null;
-<<<<<<< HEAD
                 if (node.nodeType === 3) {
                     var mt = String(node.textContent || '').trim().match(/^\\d+$/);
                     return mt ? parseInt(mt[0], 10) : null;
@@ -1518,16 +1519,6 @@ def _ler_pagina_barra_somente(driver) -> Optional[int]:
                 var tag = (node.tagName || '').toLowerCase();
                 if (tag === 'button' || tag === 'a') return null;
                 var t = String(node.textContent || '').replace(/\\s+/g, ' ').trim();
-=======
-                var t = '';
-                if (node.nodeType === 3) {
-                    t = String(node.textContent || '').trim();
-                } else if (node.nodeType === 1) {
-                    t = String(node.textContent || '').replace(/\\s+/g, ' ').trim();
-                } else {
-                    return null;
-                }
->>>>>>> 9b31c3cfb91ce8f2a5d6b33bcd31f23daf18a257
                 var m = t.match(/^\\d+$/);
                 return m ? parseInt(m[0], 10) : null;
             }
@@ -1554,7 +1545,6 @@ def _ler_pagina_barra_somente(driver) -> Optional[int]:
                     ant = el;
                 }
             }
-<<<<<<< HEAD
             if (prox) {
                 var a = vizinhoNumerico(prox, true);
                 if (a) return a;
@@ -1572,46 +1562,6 @@ def _ler_pagina_barra_somente(driver) -> Optional[int]:
                     var v = soNumero(c);
                     if (v) return v;
                 }
-=======
-            // O que o usuário vê: "< Anterior  151  Seguinte >"
-            var raizBarra = null;
-            if (ant && prox && ant.parentElement === prox.parentElement) raizBarra = ant.parentElement;
-            else if (prox) raizBarra = prox.parentElement;
-            else if (ant) raizBarra = ant.parentElement;
-            if (raizBarra) {
-                var tx = String(raizBarra.textContent || '').replace(/\\s+/g, ' ').trim();
-                var mx = tx.match(/anterior\\s+(\\d+)\\s+seguinte/i);
-                if (mx) return parseInt(mx[1], 10);
-                var campos = raizBarra.querySelectorAll('input, span, strong, em, b, label');
-                for (var k = 0; k < campos.length; k++) {
-                    var rawv = (campos[k].value != null && String(campos[k].value).trim() !== '')
-                        ? String(campos[k].value)
-                        : String(campos[k].textContent || '');
-                    rawv = rawv.replace(/\\s+/g, '').trim();
-                    if (/^\\d+$/.test(rawv)) {
-                        var nn = parseInt(rawv, 10);
-                        if (nn > 0 && nn < 5000) return nn;
-                    }
-                }
-            }
-            if (prox) {
-                var a = vizinhoNumerico(prox, true);
-                if (a) return a;
-            }
-            if (ant) {
-                var b = vizinhoNumerico(ant, false);
-                if (b) return b;
-            }
-            var root = null;
-            if (ant && prox && ant.parentElement === prox.parentElement) root = ant.parentElement;
-            else if (prox) root = prox.parentElement;
-            else if (ant) root = ant.parentElement;
-            if (root) {
-                for (var c = root.firstChild; c; c = c.nextSibling) {
-                    var v = soNumero(c);
-                    if (v) return v;
-                }
->>>>>>> 9b31c3cfb91ce8f2a5d6b33bcd31f23daf18a257
             }
             return null;
         """)
@@ -2361,7 +2311,6 @@ def ir_direto_para_pagina_lista(driver, destino: int, log_fn: LogFn = None) -> b
     return False
 
 
-<<<<<<< HEAD
 def _contar_detalhes_rapido(driver) -> int:
     """Contagem leve de botões Detalhes (sem scroll completo)."""
     try:
@@ -2383,8 +2332,6 @@ def _contar_detalhes_rapido(driver) -> int:
         return 0
 
 
-=======
->>>>>>> 9b31c3cfb91ce8f2a5d6b33bcd31f23daf18a257
 def _pagina_avancou(
     driver,
     assinatura_antes: str,
@@ -2397,10 +2344,7 @@ def _pagina_avancou(
     aceitar_lista_nova=True: wrap 8→1 com lista nova conta como avanço.
     [1] e [C] usam False: o número precisa SUBIR (ex. SP pág.10 → MG pág.11).
     Recuo 9→2 nunca é avanço. Volta real à pág. 1 é detectada no loop.
-<<<<<<< HEAD
     Lista vazia (0 Detalhes) NUNCA conta como avanço — evita encerrar só em SP.
-=======
->>>>>>> 9b31c3cfb91ce8f2a5d6b33bcd31f23daf18a257
     """
     n_det = _contar_detalhes_rapido(driver)
     if n_det < 1:
@@ -2512,7 +2456,6 @@ def _wrap_confirmado(
     return True
 
 
-<<<<<<< HEAD
 def _api_ainda_tem_paginas(driver) -> Tuple[int, int, bool]:
     """True quando a API da lista ainda não está na última página."""
     try:
@@ -2525,8 +2468,6 @@ def _api_ainda_tem_paginas(driver) -> Tuple[int, int, bool]:
         return 0, 0, False
 
 
-=======
->>>>>>> 9b31c3cfb91ce8f2a5d6b33bcd31f23daf18a257
 def _ir_proxima_pagina_lista(
     driver, log_fn: LogFn = None, encerrar_no_wrap: bool = True,
 ) -> bool:
@@ -2535,7 +2476,6 @@ def _ir_proxima_pagina_lista(
 
     Se Seguinte estiver DESABILITADO e a lista não mudar após 1 tentativa,
     é FIM REAL da lista (não fica em loop de retentativas/Angular).
-<<<<<<< HEAD
     """
     aceitar_lista = not encerrar_no_wrap
 
@@ -2556,63 +2496,11 @@ def _ir_proxima_pagina_lista(
             log_fn,
         )
 
-=======
-    Queda de DNS/rede NÃO é fim — recupera e realinha na página seguinte.
-    """
-    aceitar_lista = not encerrar_no_wrap
-    _marcar_falha_rede(False)
-    url_ok = _url_lista_ou_padrao(driver)
-
-    if _pagina_erro_rede(driver):
-        if not _recuperar_apos_erro_rede(driver, log_fn, url_ok):
-            return False
-        _marcar_falha_rede(True)
-        _log(
-            '  [REDE] Lista recarregou (provável pág. 1). '
-            'Sinaliza realinhamento — NÃO é fim da modalidade.',
-            log_fn,
-        )
-        return False
-
-    _scroll_para_paginacao(driver)
-    _dismiss_overlays(driver)
-
-    assinatura_antes = _assinatura_lista_visivel(driver)
-    pagina_antes = _ler_pagina_barra_somente(driver) or _ler_pagina_atual_ui(driver)
-
-    btn_ok = _localizar_botao_seguinte(driver, apenas_habilitado=True)
-    btn_qualquer = None if btn_ok else _localizar_botao_seguinte(driver, apenas_habilitado=False)
-    forcou_disabled = bool(btn_qualquer and not btn_ok)
-    btn = btn_ok or btn_qualquer
-
-    if not btn and _pagina_erro_rede(driver):
-        if not _recuperar_apos_erro_rede(driver, log_fn, url_ok):
-            return False
-        destino = (pagina_antes or 1) + 1
-        _log(f'  [REDE] Realinhando até a página {destino}...', log_fn)
-        return ir_direto_para_pagina_lista(driver, destino, log_fn)
-
-    if forcou_disabled:
-        _log(
-            '  [PAGINA] Seguinte DESABILITADO — 1 tentativa; se a lista não mudar = FIM.',
-            log_fn,
-        )
-
->>>>>>> 9b31c3cfb91ce8f2a5d6b33bcd31f23daf18a257
     if btn:
         try:
             _clicar_seguinte_caixa(driver, btn, log_fn)
             time.sleep(2.0)
             _aguardar_lista_apos_aplicar(driver, timeout=12)
-<<<<<<< HEAD
-=======
-            if _pagina_erro_rede(driver):
-                if not _recuperar_apos_erro_rede(driver, log_fn, url_ok):
-                    return False
-                destino = (pagina_antes or 1) + 1
-                _log(f'  [REDE] Realinhando até a página {destino}...', log_fn)
-                return ir_direto_para_pagina_lista(driver, destino, log_fn)
->>>>>>> 9b31c3cfb91ce8f2a5d6b33bcd31f23daf18a257
             pagina_depois = _aguardar_pagina_estabilizar(
                 driver, pagina_antes, assinatura_antes,
             )
@@ -2652,7 +2540,6 @@ def _ir_proxima_pagina_lista(
                         log_fn,
                     )
                 else:
-<<<<<<< HEAD
                     n_ok = _contar_detalhes_rapido(driver)
                     if n_ok < 1:
                         time.sleep(2.0)
@@ -2771,103 +2658,6 @@ def _ir_proxima_pagina_lista(
         f'(barra={barra_fim or "?"}, Seguinte={seg_fim}'
         + (f', API {pa}/{up}' if up else '')
         + ').',
-=======
-                    _log(
-                        f'  [PAGINA] OK — {pagina_antes or "?"} → '
-                        f'{pagina_depois or "nova lista"}.',
-                        log_fn,
-                    )
-                    return True
-
-            _log('  [PAGINA] Seguinte clicado mas a lista não mudou.', log_fn)
-        except Exception as exc:
-            if _excecao_indica_rede(exc) or _pagina_erro_rede(driver):
-                if not _recuperar_apos_erro_rede(driver, log_fn, url_ok):
-                    return False
-                destino = (pagina_antes or 1) + 1
-                _log(f'  [REDE] Realinhando até a página {destino}...', log_fn)
-                return ir_direto_para_pagina_lista(driver, destino, log_fn)
-            _log(f'  [PAGINA] Erro ao clicar Seguinte: {exc}', log_fn)
-    else:
-        if _pagina_erro_rede(driver):
-            if not _recuperar_apos_erro_rede(driver, log_fn, url_ok):
-                return False
-            destino = (pagina_antes or 1) + 1
-            _log(f'  [REDE] Realinhando até a página {destino}...', log_fn)
-            return ir_direto_para_pagina_lista(driver, destino, log_fn)
-        _log('  [PAGINA] Botão Seguinte não encontrado.', log_fn)
-
-    if _pagina_erro_rede(driver):
-        if not _recuperar_apos_erro_rede(driver, log_fn, url_ok):
-            return False
-        destino = (pagina_antes or 1) + 1
-        _log(f'  [REDE] Realinhando até a página {destino}...', log_fn)
-        return ir_direto_para_pagina_lista(driver, destino, log_fn)
-
-    # Seguinte disabled / sem mudança → FIM. Sem retentativa 4x e sem Angular mentiroso.
-    if forcou_disabled or not btn_ok:
-        barra = _ler_pagina_barra_somente(driver) or _ler_pagina_atual_ui(driver)
-        assinatura_agora = _assinatura_lista_visivel(driver)
-        mesma_lista = (
-            not assinatura_antes
-            or not assinatura_agora
-            or assinatura_agora == assinatura_antes
-        )
-        mesma_barra = (
-            pagina_antes is None
-            or barra is None
-            or int(barra) == int(pagina_antes)
-        )
-        if mesma_lista and mesma_barra:
-            _log(
-                f'  [PAGINA] FIM REAL — Seguinte desabilitado e lista parada '
-                f'(barra={barra or "?"}). Encerrando esta modalidade.',
-                log_fn,
-            )
-            return False
-
-    # Só tenta Angular/número se Seguinte ainda parecia HABILITADO mas o clique falhou
-    if not btn_ok:
-        barra = _ler_pagina_barra_somente(driver) or _ler_pagina_atual_ui(driver)
-        _log(
-            f'  [PAGINA] FIM REAL — sem Seguinte habilitado (barra={barra or "?"}).',
-            log_fn,
-        )
-        return False
-
-    # Fallbacks leves (Seguinte estava habilitado mas clique falhou)
-    pagina_antes = _ler_pagina_barra_somente(driver) or _ler_pagina_atual_ui(driver)
-    assinatura_antes = _assinatura_lista_visivel(driver)
-    destino = (pagina_antes or 0) + 1
-    if destino < 2:
-        destino = 2
-
-    def _confirmou_avanco(destino_alvo: int) -> bool:
-        time.sleep(0.8)
-        barra = _ler_pagina_barra_somente(driver)
-        assinatura = _assinatura_lista_visivel(driver)
-        if barra is not None and pagina_antes is not None and int(barra) > int(pagina_antes):
-            return True
-        if barra is not None and int(barra) == int(destino_alvo):
-            if assinatura and assinatura_antes and assinatura != assinatura_antes:
-                return True
-            if assinatura and not assinatura_antes:
-                return True
-            return False
-        return False
-
-    if _clicar_pagina_numero(driver, destino, log_fn):
-        time.sleep(2.0)
-        _aguardar_lista_apos_aplicar(driver, timeout=10)
-        if _confirmou_avanco(destino):
-            return True
-
-    barra_fim = _ler_pagina_barra_somente(driver) or _ler_pagina_atual_ui(driver)
-    seg_fim = _estado_botao_seguinte(driver)
-    _log(
-        f'  [PAGINA] FIM REAL — não avançou (barra={barra_fim or "?"}, '
-        f'Seguinte={seg_fim}).',
->>>>>>> 9b31c3cfb91ce8f2a5d6b33bcd31f23daf18a257
         log_fn,
     )
     return False
@@ -3766,6 +3556,35 @@ def ultima_pagina_detectada(driver) -> bool:
     return eh_ultima_pagina(driver)
 
 
+def _salto_de_pagina_permitido(driver, destino: int, atual: int, log_fn: LogFn = None) -> bool:
+    """
+    O paginador do site só tem as páginas da API (ex.: 1..61).
+    O contador interno da extração pode passar disso depois de um wrap visual.
+    Salto para um número que o site não mostra (71) esvazia a lista e parece logout.
+    """
+    gap = int(destino) - int(atual or 1)
+    if gap <= 2:
+        return True
+    _, up, _ = _api_ainda_tem_paginas(driver)
+    if not up:
+        time.sleep(0.8)
+        _, up, _ = _api_ainda_tem_paginas(driver)
+    if up and int(destino) > int(up):
+        _log(
+            f'  [PAGINA] Página {destino} não existe no site (API vai até {up}). Sem salto.',
+            log_fn,
+        )
+        return False
+    if not up and gap > 8:
+        _log(
+            f'  [PAGINA] Sem meta da API e o salto {atual or 1} → {destino} é grande. '
+            f'Sem salto — use o botão Seguinte.',
+            log_fn,
+        )
+        return False
+    return True
+
+
 def ir_para_pagina_lista(driver, destino: int, log_fn: LogFn = None) -> bool:
     """Vai para a página destino (Angular direto; Seguinte só para 1 ou 2 páginas)."""
     if destino <= 1:
@@ -3774,6 +3593,8 @@ def ir_para_pagina_lista(driver, destino: int, log_fn: LogFn = None) -> bool:
     if atual == destino:
         return True
     gap = destino - int(atual or 1)
+    if not _salto_de_pagina_permitido(driver, destino, int(atual or 1), log_fn):
+        return False
     if gap > 2:
         _log(
             f'  [PAGINA] Distância {atual or 1} → {destino}. Salto Angular, sem clicar Seguinte uma a uma.',
@@ -3799,7 +3620,6 @@ def ir_para_pagina_lista(driver, destino: int, log_fn: LogFn = None) -> bool:
     return _clicar_pagina_numero(driver, destino, log_fn)
 
 
-<<<<<<< HEAD
 def ir_direto_para_pagina_lista(driver, destino: int, log_fn: LogFn = None) -> bool:
     """
     Salto DIRETO para a página destino (retomada/checkpoint).
@@ -3813,6 +3633,9 @@ def ir_direto_para_pagina_lista(driver, destino: int, log_fn: LogFn = None) -> b
     if atual == destino:
         _log(f'  [PAGINA] Já na página {destino}.', log_fn)
         return True
+
+    if not _salto_de_pagina_permitido(driver, destino, int(atual), log_fn):
+        return False
 
     _log(f'  [PAGINA] Salto direto {atual} → {destino}...', log_fn)
 
@@ -3852,8 +3675,6 @@ def ir_direto_para_pagina_lista(driver, destino: int, log_fn: LogFn = None) -> b
     return False
 
 
-=======
->>>>>>> 9b31c3cfb91ce8f2a5d6b33bcd31f23daf18a257
 def ir_proxima_pagina_lista(
     driver, log_fn: LogFn = None, encerrar_no_wrap: bool = True,
 ) -> bool:

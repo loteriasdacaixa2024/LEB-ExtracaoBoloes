@@ -77,10 +77,6 @@ from boloes_checkpoint import (
     perguntar_retomada,
     reset_pause_flags,
     resolver_pagina_retomada,
-<<<<<<< HEAD
-=======
-    decidir_pagina_inicial,
->>>>>>> 9b31c3cfb91ce8f2a5d6b33bcd31f23daf18a257
     salvar_checkpoint,
 )
 from boloes_estados import estados_varredura, imprimir_fila_estados
@@ -119,11 +115,7 @@ MSG_ULTIMA_PAGINA = (
     'Segue para a próxima modalidade.'
 )
 
-<<<<<<< HEAD
-VERSAO_EXTRATOR = 'CICLO-COMPLETO-v4.4.22 (pagina até todos os estados)'
-=======
-VERSAO_EXTRATOR = 'CICLO-COMPLETO-v4.6.1 (salto direto; fallback Seguinte)'
->>>>>>> 9b31c3cfb91ce8f2a5d6b33bcd31f23daf18a257
+VERSAO_EXTRATOR = 'CICLO-COMPLETO-v4.4.23 (cards do site + escolha)'
 
 
 for _pasta in (CONFERENCIAS_BOLOES_DIR, PASTA_JSON, PASTA_CAPTURAS):
@@ -183,7 +175,6 @@ def _erro_indica_janela_morta(exc: BaseException) -> bool:
     )
 
 
-<<<<<<< HEAD
 def _aguardar_sessao_sem_enter(log, segundos: int = 60) -> bool:
     """Espera a sessão voltar no Edge, sem input() no terminal."""
     from boloes_filtro_loterica import sessao_caixa_ativa
@@ -199,15 +190,56 @@ def _aguardar_sessao_sem_enter(log, segundos: int = 60) -> bool:
     return False
 
 
-=======
->>>>>>> 9b31c3cfb91ce8f2a5d6b33bcd31f23daf18a257
+_codigo_email_ja_pedido = False
+
+
+def _pedido_de_codigo_email(exc) -> bool:
+    msg = str(exc or '').lower()
+    return 'codigo' in msg or 'código' in msg or 'timeout' in msg
+
+
+def _marcar_codigo_email_pedido(exc) -> None:
+    global _codigo_email_ja_pedido
+    if _pedido_de_codigo_email(exc):
+        _codigo_email_ja_pedido = True
+
+
+def _url_e_login_caixa() -> bool:
+    if driver is None or not _janela_edge_viva():
+        return False
+    try:
+        url = (driver.current_url or '').lower()
+    except Exception:
+        return False
+    return any(x in url for x in ('login.caixa.gov.br', 'openid-connect', '/auth/realms/'))
+
+
+def _proxima_pagina_do_site(painel, live_meta=None):
+    """Próxima página que o site mostra (API). O contador interno da extração não entra aqui."""
+    meta = dict(live_meta or {})
+    if not int(meta.get('ultima_pagina') or 0):
+        meta = dict((painel or {}).get('paginacao_api') or {})
+    pa = int(meta.get('pagina_atual') or 0)
+    up = int(meta.get('ultima_pagina') or 0)
+    if up and pa and pa < up:
+        return pa + 1, up
+    return 0, up
+
+
 def _relugar_caixa_no_edge(out_fn=None) -> bool:
     """Reexecuta login (auto se ligado) e volta ao hub de bolões."""
+    global _codigo_email_ja_pedido
     log = out_fn or _out
     if not _janela_edge_viva():
         return False
 
-    if _login_auto_habilitado():
+    if _codigo_email_ja_pedido:
+        log(
+            '  [SESSÃO] Código de e-mail já foi pedido nesta execução. '
+            'Termine no Edge; não há novo Receber código.'
+        )
+        _aguardar_sessao_sem_enter(log, segundos=120)
+    elif _login_auto_habilitado():
         log('  [SESSÃO] Login automático de novo (código do e-mail no Edge se pedir)...')
         try:
             from login_caixa.fluxo import (
@@ -217,37 +249,24 @@ def _relugar_caixa_no_edge(out_fn=None) -> bool:
             executar_login_automatizado(driver=driver, manter_navegador_aberto=True)
             log('  [SESSÃO] Login automático concluído.')
         except LoginAutomatizadoError as exc:
+            _marcar_codigo_email_pedido(exc)
             log(f'  [SESSÃO] Login auto pausou: {exc}')
-<<<<<<< HEAD
-            log('  [SESSÃO] Complete o código no Edge se pedir. O ciclo não para no ENTER.')
+            if _codigo_email_ja_pedido:
+                log(
+                    '  [SESSÃO] Código de e-mail já solicitado. '
+                    'Termine no Edge; a extração espera a lista, sem novo Receber código.'
+                )
+            else:
+                log('  [SESSÃO] Complete o código no Edge se pedir. O ciclo não para no ENTER.')
             _aguardar_sessao_sem_enter(log, segundos=90)
         except Exception as exc:
+            _marcar_codigo_email_pedido(exc)
             log(f'  [SESSÃO] Falha no login auto: {exc}')
             log('  [SESSÃO] Nova tentativa em seguida — sem parar no ENTER.')
             _aguardar_sessao_sem_enter(log, segundos=20)
     else:
         log('  [SESSÃO] Sessão expirou — tentando de novo sem parar no ENTER.')
         _aguardar_sessao_sem_enter(log, segundos=30)
-=======
-            log('  >>> Complete o login no Edge (código → Enviar → senha se preciso).')
-            try:
-                input('\n>>> ENTER após login no Edge... ')
-            except EOFError:
-                pass
-        except Exception as exc:
-            log(f'  [SESSÃO] Falha no login auto: {exc}')
-            log('  >>> Faça login MANUALMENTE no Edge.')
-            try:
-                input('\n>>> ENTER após login no Edge... ')
-            except EOFError:
-                pass
-    else:
-        log('  [SESSÃO] Sessão expirou — faça login no Edge e pressione ENTER.')
-        try:
-            input('\n>>> ENTER após login no Edge... ')
-        except EOFError:
-            pass
->>>>>>> 9b31c3cfb91ce8f2a5d6b33bcd31f23daf18a257
 
     try:
         driver.get(URL_BOLOES)
@@ -332,19 +351,88 @@ def garantir_sessao_ciclo(out_fn=None) -> bool:
             return garantir_sessao_ciclo(log)
         log(f'  [SESSÃO] Aviso ao checar sessão: {exc}')
 
+    try:
+        url = (driver.current_url or '').lower()
+    except Exception:
+        url = ''
+    if (
+        ('loteriasonline.caixa.gov.br' in url or 'silce-web' in url)
+        and not _url_e_login_caixa()
+    ):
+        log('  [SESSÃO] Portal aberto. Lista pode ter travado — sem novo login.')
+        try:
+            from boloes_filtro_loterica import manter_sessao_ativa
+            manter_sessao_ativa(driver)
+        except Exception:
+            pass
+        return True
     log('  [SESSÃO] Sessão duvidosa / expirada — renovando login...')
     return _relugar_caixa_no_edge(log)
 
 
-<<<<<<< HEAD
+def _reabrir_lista_mesma_sessao(mod, pagina_site: int = 0, concurso: str = '') -> bool:
+    """Reabre o card da modalidade sem pedir código de e-mail."""
+    global driver
+    if not _janela_edge_viva() or _url_e_login_caixa():
+        return False
+    rotulo = getattr(mod, 'label', '') or 'a lista'
+    _out(f'  [SESSÃO] Portal aberto. Reabre {rotulo} na mesma sessão — sem novo login.')
+    if mod is None or driver is None:
+        return False
+    try:
+        from boloes_cards_inicio import abrir_lista_do_card
+        ok_lista = abrir_lista_do_card(
+            driver,
+            label=getattr(mod, 'label', '') or '',
+            concurso=str(concurso or ''),
+            slug=getattr(mod, 'slug', '') or '',
+            log_fn=_out,
+            timeout_detalhes=35.0,
+        )
+    except Exception as exc:
+        _out(f'  [SESSÃO] Não reabriu a lista: {exc}')
+        return False
+    if not ok_lista:
+        return False
+    n_det = aguardar_detalhes_visiveis(driver, minimo=1, timeout=15, log_fn=_out)
+    if n_det < 1:
+        _out(f'  [SESSÃO] Lista de {rotulo} reaberta sem Detalhes.')
+        return False
+    destino = int(pagina_site or 0)
+    if destino <= 1:
+        return True
+    from boloes_filtro_loterica import (
+        _api_ainda_tem_paginas,
+        _ler_pagina_atual_ui,
+        ir_direto_para_pagina_lista,
+        ir_proxima_pagina_lista,
+    )
+    _, up, _ = _api_ainda_tem_paginas(driver)
+    if not up or destino > int(up):
+        _out(
+            f'  [PÁGINA] Sem salto para a pág. {destino} '
+            f'(API vai até {up or "?"}). Segue pelo botão Seguinte.'
+        )
+        return True
+    ui = _ler_pagina_atual_ui(driver) or 1
+    if int(ui) + 1 == destino:
+        ir_proxima_pagina_lista(driver, _out, encerrar_no_wrap=False)
+    else:
+        ir_direto_para_pagina_lista(driver, destino, _out)
+    n_apos = aguardar_detalhes_visiveis(driver, minimo=1, timeout=12, log_fn=_out)
+    return n_apos >= 1
+
+
 def _retomar_lista_na_pagina(mod, pagina: int, concurso: str = '') -> bool:
-    """Reloga, reabre a lista da modalidade e salta para a página do checkpoint."""
+    """Reabre a lista na mesma sessão. Login só se o Keycloak estiver na tela."""
     global driver
     rotulo = getattr(mod, 'label', '') or 'a lista'
     _out(
-        f'  [SESSÃO] Relogin automático — retoma {rotulo} '
-        f'na página {pagina} (checkpoint). Sem procurar estado no site.'
+        f'  [SESSÃO] Retoma {rotulo} na mesma sessão, página {pagina} do site. '
+        f'Sem novo código de e-mail se o portal já estiver aberto.'
     )
+    if _janela_edge_viva() and not _url_e_login_caixa():
+        return _reabrir_lista_mesma_sessao(mod, int(pagina or 0), concurso)
     if not garantir_sessao_ciclo(_out):
         return False
     if mod is not None and driver is not None:
@@ -372,7 +460,18 @@ def _retomar_lista_na_pagina(mod, pagina: int, concurso: str = '') -> bool:
         return False
     if int(pagina or 1) <= 1:
         return True
-    from boloes_filtro_loterica import _ler_pagina_atual_ui, ir_direto_para_pagina_lista
+    from boloes_filtro_loterica import (
+        _api_ainda_tem_paginas,
+        _ler_pagina_atual_ui,
+        ir_direto_para_pagina_lista,
+    )
+    _, up_site, _ = _api_ainda_tem_paginas(driver)
+    if up_site and int(pagina) > int(up_site):
+        _out(
+            f'  [PÁGINA] Contador {pagina} passa da última página do site ({up_site}). '
+            f'Sem salto. Segue pelo botão Seguinte.'
+        )
+        return True
     ir_direto_para_pagina_lista(driver, int(pagina), _out)
     ui = _ler_pagina_atual_ui(driver)
     n_apos = aguardar_detalhes_visiveis(driver, minimo=1, timeout=12, log_fn=_out)
@@ -385,13 +484,13 @@ def _retomar_lista_na_pagina(mod, pagina: int, concurso: str = '') -> bool:
     if (ui or 0) == int(pagina):
         _out(f'  [CHECKPOINT] De volta à página {pagina}. Segue a paginação.')
         return True
-    _out(f'  [CHECKPOINT] Após relogin a UI está em {ui or "?"} (alvo {pagina}).')
-    # Ainda tem Detalhes: deixa o loop continuar a paginação a partir daqui.
+    _out(
+        f'  [CHECKPOINT] UI em {ui or "?"} (alvo {pagina}). '
+        f'Extrai a tela atual e segue pelo Seguinte.'
+    )
     return True
 
 
-=======
->>>>>>> 9b31c3cfb91ce8f2a5d6b33bcd31f23daf18a257
 def _aviso_sonoro_extracao_completa() -> None:
     """Beep quando a lista do site foi paginada até o fim."""
     try:
@@ -732,7 +831,16 @@ def iniciar_navegador() -> bool:
         # Login automatizado opcional (ativado pelo .bat via LOGIN_CAIXA_AUTO=1
         # ou por "login_automatico": true em config.local.json).
         # Não altera o restante do extrator — só antecipa a autenticação.
-        if _login_auto_habilitado():
+        if _codigo_email_ja_pedido:
+            _out(
+                '\n  [LOGIN AUTO] Código de e-mail já pedido nesta execução. '
+                'Abre o portal sem novo Receber código.'
+            )
+            try:
+                driver.get(URL_BOLOES)
+            except Exception as exc:
+                _out(f'  [AVISO] Não abriu bolões: {exc}')
+        elif _login_auto_habilitado():
             _out('\n  [LOGIN AUTO] Fluxo de autenticação Caixa (módulo isolado)...')
             try:
                 from login_caixa.fluxo import (
@@ -743,11 +851,13 @@ def iniciar_navegador() -> bool:
                 executar_login_automatizado(driver=driver, manter_navegador_aberto=True)
                 _out('  [LOGIN AUTO] Login concluído.')
             except LoginAutomatizadoError as exc:
+                _marcar_codigo_email_pedido(exc)
                 _out(f'  [LOGIN AUTO] Interrompido: {exc}')
-                _out('  >>> Continue o login MANUALMENTE no Edge.')
+                _out('  >>> Continue o login MANUALMENTE no Edge. Sem novo código de e-mail.')
             except Exception as exc:
+                _marcar_codigo_email_pedido(exc)
                 _out(f'  [LOGIN AUTO] Falha inesperada: {exc}')
-                _out('  >>> Continue o login MANUALMENTE no Edge.')
+                _out('  >>> Continue o login MANUALMENTE no Edge. Sem novo código de e-mail.')
 
             # Após login: só garante estar no portal logado.
             # Modalidade/filtros = MANUAL no Edge. Extração só depois do SIM.
@@ -778,13 +888,8 @@ def iniciar_navegador() -> bool:
         _out('')
         _out('  ' + '=' * 56)
         _out('  LOGIN AUTO FINALIZADO (Entrar já clicado pelo app)')
-<<<<<<< HEAD
-        _out('    [C] UM SIM → Detalhes + próxima página (o site troca o estado)')
+        _out('    [C] UM SIM → Detalhes e o botão Seguinte, página por página')
         _out('    [1] abra a lista da modalidade e digite SIM')
-=======
-        _out('    [C] cards → Compre seu bolão → extração automática (sem SIM)')
-        _out('    [1] uma modalidade (ainda pede SIM neste modo)')
->>>>>>> 9b31c3cfb91ce8f2a5d6b33bcd31f23daf18a257
         _out('  ' + '=' * 56)
         return True
     except Exception as exc:
@@ -1040,14 +1145,9 @@ def aguardar_site_pronto(modo_ciclo: bool = False) -> bool:
     if modo_ciclo:
         print('\n  1. Cards já detectados no Edge (inicio-bolao)')
         print('  2. Pode clicar no site normalmente enquanto o terminal espera')
-<<<<<<< HEAD
         print('  3. Digite SIM uma vez — esta é a única confirmação')
         print('  4. Detalhes de todos os bolões da página, grava, próxima página')
         print('     O site percorre os estados. No fim da lista, próxima modalidade')
-=======
-        print('  3. Digite SIM — o app clica Compre seu bolão')
-        print('  4. Depois ESPERA de novo — outro SIM para começar a extração')
->>>>>>> 9b31c3cfb91ce8f2a5d6b33bcd31f23daf18a257
     else:
         print('\n  1. Confirme que está LOGADO no Edge (login automático)')
         print('  2. Deixe a lista de bolões aberta (sem filtrar estado)')
@@ -1198,7 +1298,7 @@ def _modalidade_do_bolao_item(bolao: dict):
 
 
 def _slugs_modalidade_compativeis(slug_a: str, slug_b: str) -> bool:
-    """True se é a mesma modalidade ou especial da mesma base (LTI ↔ lotofacil)."""
+    """True se é a mesma modalidade ou especial da mesma base (LTI ↔ lotofacil, Quina ↔ quina-friday)."""
     a = (slug_a or '').strip().lower()
     b = (slug_b or '').strip().lower()
     if not a or not b:
@@ -1208,7 +1308,8 @@ def _slugs_modalidade_compativeis(slug_a: str, slug_b: str) -> bool:
     from boloes_modalidades import modalidade_por_slug
     ma, mb = modalidade_por_slug(a), modalidade_por_slug(b)
     if not ma or not mb:
-        return False
+        # Fallback: slug dinamico comeca com a base (quina-friday / quina)
+        return a.startswith(b + '-') or b.startswith(a + '-')
     if ma.slug == mb.slug:
         return True
     pa = getattr(ma, 'parser_slug', ma.slug)
@@ -1762,8 +1863,23 @@ def _capturar_pagina_atual(
         limpar_capturas_api(driver)
         if painel.pop('pular_navegacao_proxima', False):
             from boloes_filtro_loterica import _ler_pagina_barra_somente, ir_direto_para_pagina_lista
+            extrair_aqui = bool(painel.pop('extrair_tela_atual', False))
             barra = _ler_pagina_barra_somente(driver)
-            ja_no_alvo = barra is not None and int(barra) >= int(pagina)
+            meta_barra = painel.get('paginacao_api') or {}
+            meta_up = int(meta_barra.get('ultima_pagina') or 0)
+            if (
+                not extrair_aqui
+                and (
+                    (meta_up and int(pagina) > meta_up)
+                    or (barra is not None and int(pagina) > int(barra) + 8)
+                )
+            ):
+                extrair_aqui = True
+                print(
+                    f'  [PÁGINA] Contador {pagina} não é a página da barra ({barra or "?"}). '
+                    f'Extrai a tela atual e segue pelo Seguinte.'
+                )
+            ja_no_alvo = extrair_aqui or (barra is not None and int(barra) >= int(pagina))
             if not ja_no_alvo:
                 print(
                     f'  [PÁGINA] Barra do site={barra or "?"} | extração pede {pagina} — '
@@ -1771,31 +1887,25 @@ def _capturar_pagina_atual(
                 )
                 if not ir_direto_para_pagina_lista(driver, pagina, print):
                     print(
-                        f'  [CHECKPOINT] ABORTA: site não foi à pág. {pagina}. '
-                        f'Não extrai a lista visível no lugar da página certa.'
+                        f'  [PÁGINA] Sem salto para a pág. {pagina}. '
+                        f'Extrai a lista visível e segue pelo Seguinte.'
                     )
-                    return -1
-            # Alvo batido: extração começa AQUI, sem novo Seguinte e sem depender da barra.
-            print(f'  [CHECKPOINT] Site na página {pagina} — extraindo sem avançar.')
-            print(f'  [TELA] Alvo {pagina} atingido — iniciando extração (Detalhes).')
+                    extrair_aqui = True
+            if not extrair_aqui:
+                print(f'  [CHECKPOINT] Site na página {pagina} — extraindo sem avançar.')
+                print(f'  [TELA] Alvo {pagina} atingido — iniciando extração (Detalhes).')
+            else:
+                print('  [TELA] Extraindo a lista que está na tela. Próximo passo: Seguinte.')
             time.sleep(0.8)
             n_det = aguardar_detalhes_visiveis(driver, minimo=1, timeout=12)
             if n_det:
                 print(f'  [TELA] Página {pagina}: {n_det} botão(ões) Detalhes visíveis.')
-<<<<<<< HEAD
             elif pagina > 1:
                 print(
-                    f'  [PÁGINA] Checkpoint na pág. {pagina} sem Detalhes — '
-                    f'retoma lista (não encerra modalidade).'
+                    f'  [PÁGINA] Tela sem Detalhes (contador {pagina}). '
+                    f'Reabre a lista — sem tratar como fim.'
                 )
-                return -1
-=======
-            else:
-                print(
-                    f'  [TELA] Página {pagina}: nenhum Detalhes ainda — '
-                    f'seguindo extração mesmo assim.'
-                )
->>>>>>> 9b31c3cfb91ce8f2a5d6b33bcd31f23daf18a257
+                return -3
         elif not manual:
             if painel.get('sem_popup'):
                 time.sleep(1.2)
@@ -1814,7 +1924,6 @@ def _capturar_pagina_atual(
                     _estado_botao_seguinte,
                     _ler_pagina_barra_somente,
                     _localizar_botao_seguinte,
-<<<<<<< HEAD
                     _wrap_confirmado,
                 )
                 ui_depois_fail = _ler_pagina_barra_somente(driver) or _ler_pagina_atual_ui(driver)
@@ -1863,62 +1972,20 @@ def _capturar_pagina_atual(
                 elif cfg.termo:
                     if not preparar_pagina_loterica(driver, cfg, pagina, print):
                         print('  [FILTRO] Falha ao preparar página.')
-=======
-                    _pagina_erro_rede,
-                    _recuperar_apos_erro_rede,
-                    _url_lista_ou_padrao,
-                    _wrap_confirmado,
-                    falha_rede_paginacao,
-                    ir_direto_para_pagina_lista,
-                )
-                if falha_rede_paginacao() or _pagina_erro_rede(driver):
-                    print(
-                        '  [REDE] Queda de DNS/conexão — NÃO é fim da lista. '
-                        'JSON intacto. Realinhando a página...'
-                    )
-                    if _pagina_erro_rede(driver):
-                        if not _recuperar_apos_erro_rede(
-                            driver, print, _url_lista_ou_padrao(driver),
-                        ):
-                            painel['abortar_retomada'] = True
-                            return -1
-                    if not ir_direto_para_pagina_lista(driver, pagina, print):
-                        painel['abortar_retomada'] = True
-                        print(
-                            f'  [REDE] Não chegou na pág. {pagina}. '
-                            f'Pausa nesta modalidade (rode [C] de novo).'
-                        )
->>>>>>> 9b31c3cfb91ce8f2a5d6b33bcd31f23daf18a257
                         return -1
                     print(f'  [REDE] Site na página {pagina} — seguindo a extração.')
                 else:
-<<<<<<< HEAD
                     wrap_real = _wrap_confirmado(
                         driver, ui_antes, ui_depois_fail,
                         _assinatura_lista_visivel(driver), print,
                     )
                     if wrap_real and not painel.get('ignorar_wrap_como_fim'):
-=======
-                    ui_depois_fail = _ler_pagina_barra_somente(driver) or _ler_pagina_atual_ui(driver)
-                    seg_agora = _estado_botao_seguinte(driver)
-                    btn_hab = _localizar_botao_seguinte(driver, apenas_habilitado=True)
-                    avancou_ui = (
-                        ui_antes is not None
-                        and ui_depois_fail is not None
-                        and int(ui_depois_fail) > int(ui_antes)
-                    )
-
-                    # Sem Seguinte clicável e lista não subiu = FIM.
-                    # NÃO força Angular (isso inventava pág. 8..16 com 0 bolões).
-                    if not avancou_ui and (btn_hab is None or seg_agora != 'habilitado'):
->>>>>>> 9b31c3cfb91ce8f2a5d6b33bcd31f23daf18a257
                         print(
                             f'  [PÁGINA] FIM REAL — Seguinte ausente/desabilitado '
                             f'(barra={ui_depois_fail or "?"}, estado={seg_agora}). '
                             f'Encerrando modalidade → próxima.'
                         )
                         return -2
-<<<<<<< HEAD
                     # Só salto/Angular se Seguinte AINDA está habilitado na UI
                     if btn_hab is None or seg_agora != 'habilitado':
                         print(
@@ -1931,6 +1998,14 @@ def _capturar_pagina_atual(
                         f'{f", UI={ui_depois_fail}" if ui_depois_fail else ""}). '
                         f'Tentando salto direto (fim real só se a lista não mudar)...'
                     )
+                    from boloes_filtro_loterica import _salto_de_pagina_permitido
+                    ui_salto = _ler_pagina_atual_ui(driver) or 1
+                    if not _salto_de_pagina_permitido(driver, pagina, int(ui_salto), print):
+                        print(
+                            '  [PÁGINA] Contador interno não é página do site. '
+                            'Segue pelo Seguinte, sem salto.'
+                        )
+                        return -3
                     if ir_para_pagina_lista(driver, pagina, print):
                         print(f'  [PÁGINA] Navegou para página {pagina} (fallback direto).')
                     else:
@@ -1969,83 +2044,6 @@ def _capturar_pagina_atual(
                                     f'(lista nacional encerrada; não é só fim de um estado).'
                                 )
                                 return -2
-=======
-
-                    # Falso wrap (ex.: pág. 10 lida como 1 no reload do Angular)
-                    if ui_depois_fail is not None and (
-                        int(ui_depois_fail) == pagina
-                        or (ui_antes is not None and int(ui_depois_fail) > int(ui_antes))
-                    ):
-                        print(
-                            f'  [PÁGINA] Wrap aparente descartado — UI em '
-                            f'{ui_depois_fail} (alvo {pagina}).'
-                        )
-                    elif cfg.termo:
-                        if not preparar_pagina_loterica(driver, cfg, pagina, print):
-                            print('  [FILTRO] Falha ao preparar página.')
-                            return -1
-                    else:
-                        wrap_real = _wrap_confirmado(
-                            driver, ui_antes, ui_depois_fail,
-                            _assinatura_lista_visivel(driver), print,
-                        )
-                        if wrap_real and not painel.get('ignorar_wrap_como_fim'):
-                            print(
-                                f'  [PÁGINA] FIM — paginação voltou '
-                                f'({ui_antes} → {ui_depois_fail}). Extração desta lista concluída.'
-                            )
-                            return -2
-                        # Só salto/Angular se Seguinte AINDA está habilitado na UI
-                        if btn_hab is None or seg_agora != 'habilitado':
-                            print(
-                                f'  [PÁGINA] FIM REAL — avanço falhou e sem Seguinte '
-                                f'habilitado (barra={ui_depois_fail or "?"}).'
-                            )
-                            return -2
-                        print(
-                            f'  [PÁGINA] Avanço padrão falhou (pág. {pagina}'
-                            f'{f", UI={ui_depois_fail}" if ui_depois_fail else ""}). '
-                            f'Tentando salto direto (fim real só se a lista não mudar)...'
-                        )
-                        if ir_para_pagina_lista(driver, pagina, print):
-                            print(f'  [PÁGINA] Navegou para página {pagina} (fallback direto).')
-                        else:
-                            meta_nav = ler_metadados_paginacao_api(driver)
-                            ultima = (meta_nav or {}).get('ultima_pagina') or 0
-                            pa_nav = (meta_nav or {}).get('pagina_atual') or ui_depois_fail or 0
-                            if _angular_ir_para_pagina(driver, pagina, print):
-                                time.sleep(2.0)
-                                ui_ok = _ler_pagina_barra_somente(driver) or _ler_pagina_atual_ui(driver)
-                                if ui_ok == pagina or (
-                                    ui_antes is not None and ui_ok and int(ui_ok) > int(ui_antes)
-                                ):
-                                    print(f'  [PÁGINA] Navegou para página {pagina} (Angular forçado).')
-                                elif _estado_botao_seguinte(driver) == 'habilitado':
-                                    print(
-                                        f'  [PÁGINA] Angular incerto (UI={ui_ok}) mas '
-                                        f'Seguinte ainda habilitado — não encerra.'
-                                    )
-                                else:
-                                    print(
-                                        f'  [PÁGINA] FIM REAL — não avançou além de '
-                                        f'{pa_nav or ui_antes}'
-                                        + (f' (API ultima={ultima})' if ultima else '')
-                                        + f' | barra={ui_ok or "?"}.'
-                                    )
-                                    return -2
-                            else:
-                                if _estado_botao_seguinte(driver) == 'habilitado':
-                                    print(
-                                        '  [PÁGINA] Salto falhou, mas Seguinte ainda '
-                                        'habilitado — não trata como fim da modalidade.'
-                                    )
-                                else:
-                                    print(
-                                        f'  [PÁGINA] FIM REAL — impossível ir para página {pagina} '
-                                        f'(lista nacional encerrada; não é só fim de um estado).'
-                                    )
-                                    return -2
->>>>>>> 9b31c3cfb91ce8f2a5d6b33bcd31f23daf18a257
             else:
                 from boloes_filtro_loterica import _assinatura_lista_visivel, _wrap_confirmado
                 ui_depois = _ler_pagina_atual_ui(driver)
@@ -2061,6 +2059,13 @@ def _capturar_pagina_atual(
                         f'  [PÁGINA] Recuo {ui_antes} → {ui_depois} (alvo {pagina}). '
                         f'Não extrai esta tela — corrige com salto direto.'
                     )
+                    from boloes_filtro_loterica import _salto_de_pagina_permitido
+                    if not _salto_de_pagina_permitido(driver, pagina, int(ui_depois or 1), print):
+                        print(
+                            '  [PÁGINA] Recuo não vira salto para o contador interno. '
+                            'Segue pelo Seguinte.'
+                        )
+                        return -3
                     if ir_para_pagina_lista(driver, pagina, print):
                         print(f'  [PÁGINA] Navegou para página {pagina} (corrigiu recuo).')
                     else:
@@ -2243,15 +2248,9 @@ def _loop_extracao_paginas(
     painel['arquivo_base'] = arquivo_base
     painel['concurso_alvo'] = concurso_alvo or _concurso_de_arquivo_base(arquivo_base)
     painel['sem_popup'] = bool(sem_popup)
-<<<<<<< HEAD
     # sem_popup só esconde o popup.
     # Volta à página 1 com lista nova = próximo estado do site, não o fim.
     painel['ignorar_wrap_como_fim'] = True
-=======
-    # [C] pagina até o fim da UF atual; a troca SP→AC→… é do ciclo.
-    # sem_popup só esconde o popup. NÃO amarrar wrap em sem_popup.
-    painel['ignorar_wrap_como_fim'] = False
->>>>>>> 9b31c3cfb91ce8f2a5d6b33bcd31f23daf18a257
     if uf_varredura:
         painel['uf_varredura'] = uf_varredura
     if painel_extra:
@@ -2259,18 +2258,11 @@ def _loop_extracao_paginas(
         # painel_extra não deve apagar a flag do modo rápido
         if sem_popup:
             painel['sem_popup'] = True
-<<<<<<< HEAD
         painel['ignorar_wrap_como_fim'] = True
     if painel.get('sem_popup'):
         _out('  [RÁPIDO] Modo SEM POPUP ativo nesta extração.')
         _out('  [CICLO] Detalhes de todos os bolões da página, grava, próxima página.')
         _out('  [CICLO] Sem filtro de estado — a paginação do site troca a UF.')
-=======
-        painel['ignorar_wrap_como_fim'] = False
-    if painel.get('sem_popup'):
-        _out('  [RÁPIDO] Modo SEM POPUP ativo nesta extração.')
-        _out('  [CICLO] Paginação desta UF até o fim real; o ciclo segue até o último estado.')
->>>>>>> 9b31c3cfb91ce8f2a5d6b33bcd31f23daf18a257
 
     # Continuar: modalidade do site = JSON dessa modalidade (nunca arquivo de outra)
     mod_esperada, concurso_alvo, arquivo_base = _amarrar_sessao_ao_site(
@@ -2330,7 +2322,6 @@ def _loop_extracao_paginas(
                 salvar_json_boloes(path_existente, alt)
                 _out(f'  [CHECKPOINT] Sessão restaurada → {os.path.basename(path_existente)}')
 
-<<<<<<< HEAD
     from boloes_checkpoint import boloes_do_concurso
     conc_filtro = str(painel.get('concurso_alvo') or '')
     base_paginas = boloes_do_concurso(existentes_disco, conc_filtro)
@@ -2362,31 +2353,6 @@ def _loop_extracao_paginas(
                 f'-> retoma na {pagina_arq} (nao na 1).'
             )
         forcar_pagina_inicial = pagina_arq
-=======
-    existentes_retoma = existentes_disco
-    if uf_varredura:
-        existentes_retoma = [
-            b for b in existentes_disco
-            if str(b.get('uf') or '').upper() == str(uf_varredura).upper()
-        ]
-        if existentes_disco:
-            _out(
-                f'  [UF] Retomada de {uf_varredura}: {len(existentes_retoma)} bolões desta UF '
-                f'(JSON tem {len(existentes_disco)} no total).'
-            )
-    ultima_arq, n_retoma = decidir_pagina_inicial(
-        PASTA_JSON, arquivo_base, existentes_retoma, uf=uf_varredura or '',
-    )
-    if ultima_arq > 1:
-        if forcar_pagina_inicial is None or int(forcar_pagina_inicial) != ultima_arq:
-            kb_ex = os.path.getsize(path_existente) / 1024 if os.path.isfile(path_existente) else 0
-            _out(
-                f'  [CHECKPOINT] Reconhecido {arquivo_base}.json: '
-                f'{len(existentes_disco) or n_retoma} bolões | {kb_ex:.1f} KB | '
-                f'última pág. completa={ultima_arq - 1} → retoma na {ultima_arq} (não na 1).'
-            )
-        forcar_pagina_inicial = ultima_arq
->>>>>>> 9b31c3cfb91ce8f2a5d6b33bcd31f23daf18a257
 
     if forcar_pagina_inicial is not None:
         pagina = max(1, int(forcar_pagina_inicial))
@@ -2412,7 +2378,6 @@ def _loop_extracao_paginas(
     instruir_pause(PASTA_JSON, _out)
 
     if retomou and pagina > 1 and not manual_paginas:
-<<<<<<< HEAD
         _out(f'  [CHECKPOINT] Indo DIRETO para a pagina {pagina} (sem parar no terminal)...')
         from boloes_filtro_loterica import _ler_pagina_atual_ui
         chegou = False
@@ -2440,74 +2405,6 @@ def _loop_extracao_paginas(
                 f'O loop segue tentando — não para e não volta para a página 1.'
             )
             painel['forcar_salto_checkpoint'] = pagina
-=======
-        # Um único alinhamento: dentro de _capturar_pagina_atual, depois EXTRAÇÃO.
-        # Não clica Seguinte aqui — senão anda 1→alvo, lê barra="?" e anda de novo.
-        _out(
-            f'  [CHECKPOINT] Retomada na página {pagina}: '
-            f'tenta SALTO DIRETO; se a barra não confirmar, clica SEGUINTE até {pagina}.'
-        )
-        from boloes_filtro_loterica import _ler_pagina_atual_ui, _ler_pagina_barra_somente
-        barra = _ler_pagina_barra_somente(driver)
-        atual_ui = barra or _ler_pagina_atual_ui(driver)
-        if sem_popup:
-            _out(
-                f'  [CHECKPOINT] Site agora na barra {barra or atual_ui or "?"} — '
-                f'alinha até {pagina} e inicia extração (sem segundo passe).'
-            )
-        else:
-            tentativas_manual = 0
-            while (atual_ui or 0) != pagina:
-                tentativas_manual += 1
-                _out('')
-                _out('!' * 60)
-                _out(f'  ATENCAO: Edge esta na pagina {atual_ui or "?"} — precisamos da {pagina}.')
-                _out(f'  1) No Edge, use a paginacao e va ate a pagina {pagina}')
-                _out('  2) Volte neste terminal')
-                _out('  3) Digite OK e Enter (ou so Enter para tentar de novo)')
-                _out('  Digite FORCAR + Enter para extrair a página visível mesmo assim (não recomendado)')
-                _out('  [C] / Continuar NÃO extrai página errada — só OK se a página já for a certa.')
-                _out('!' * 60)
-                try:
-                    resp_pag = input('>>> OK / FORCAR / Enter: ').strip().upper()
-                except EOFError:
-                    resp_pag = ''
-                if resp_pag in ('FORCAR', 'F', 'FORCE'):
-                    _out(f'  [CHECKPOINT] FORCAR — extraindo a pagina visivel como se fosse {pagina}.')
-                    break
-                ir_direto_para_pagina_lista(driver, pagina, print)
-                atual_ui = _ler_pagina_atual_ui(driver)
-                if (atual_ui or 0) == pagina:
-                    break
-                if resp_pag in ('OK', 'SIM') and (atual_ui or 0) == pagina:
-                    _out('  [CHECKPOINT] OK aceito — página confere.')
-                    break
-                if resp_pag in ('C', 'CONTINUAR'):
-                    _out(
-                        '  [AMARRA] Continuar só segue se a página do site for a do JSON. '
-                        'Ajuste a paginação no Edge ou digite FORCAR.'
-                    )
-                if tentativas_manual >= 5:
-                    atual_ui = _ler_pagina_atual_ui(driver) or 0
-                    if int(atual_ui or 0) < 2 and pagina > 2:
-                        _out(
-                            f'  [CHECKPOINT] ABORTA: site na pág. {atual_ui or 1}, '
-                            f'JSON pede pág. {pagina}. Não extrai do início (não mistura SP de novo).'
-                        )
-                        painel['abortar_retomada'] = True
-                        break
-                    _out('  [CHECKPOINT] Muitas tentativas — use FORCAR ou ajuste o Edge.')
-        if painel.get('abortar_retomada'):
-            _out('  Extração NÃO começou — o site não está na página do JSON.')
-            _out('  [CICLO] Modalidade fica PENDENTE (não passa para a próxima).')
-            painel['chegou_ao_fim'] = False
-            painel['uf_concluida'] = False
-            painel['pausado_retomada'] = True
-            painel['paginas_processadas'] = max(0, pagina - 1)
-            return [], hashes, painel, arquivo_base
-        painel['pular_navegacao_proxima'] = True
-        _out(f'  [CHECKPOINT] Iniciando extracao a partir da pagina {pagina}.')
->>>>>>> 9b31c3cfb91ce8f2a5d6b33bcd31f23daf18a257
         salvar_checkpoint(
             PASTA_JSON,
             modalidade=(mod_esperada.slug if mod_esperada else mod_slug) or '',
@@ -2582,55 +2479,81 @@ def _loop_extracao_paginas(
             painel['_falhas_pagina1'] = falhas_p1
             print(
                 f'\n  [SESSÃO] Página 1 sem bolões ({falhas_p1}). '
-                f'Relogin e tenta de novo — não encerra o ciclo.'
+                f'Reabre a lista na mesma sessão — sem novo código de e-mail.'
             )
-            if _retomar_lista_na_pagina(
-                mod_esperada, 1, painel.get('concurso_alvo') or '',
-            ):
-                painel['pular_navegacao_proxima'] = True
-                continue
-            time.sleep(min(5 * falhas_p1, 30))
+            if falhas_p1 >= 4:
+                print('  [SESSÃO] Página 1 vazia depois de várias tentativas. O JSON já gravado fica.')
+                chegou_ao_fim = True
+                painel['fim_lista_confirmado'] = True
+                break
+            if _url_e_login_caixa():
+                _retomar_lista_na_pagina(
+                    mod_esperada, 1, painel.get('concurso_alvo') or '',
+                )
+            else:
+                _reabrir_lista_mesma_sessao(
+                    mod_esperada, 0, painel.get('concurso_alvo') or '',
+                )
+            time.sleep(min(3 * falhas_p1, 12))
             continue
         if n_novos == -3:
             tent = int(painel.get('_retry_avanco') or 0) + 1
             painel['_retry_avanco'] = tent
             meta_r = ler_metadados_paginacao_api(driver) or {}
-            pa_r = int(meta_r.get('pagina_atual') or 0)
-            up_r = int(meta_r.get('ultima_pagina') or 0)
+            destino, up_site = _proxima_pagina_do_site(painel, meta_r)
             print(
-                f'  [PÁGINA] Avanço incompleto ({tent}) — API {pa_r or "?"}/{up_r or "?"}. '
-                f'Continua a paginação.'
+                f'  [PÁGINA] Avanço incompleto ({tent}) — '
+                f'próxima do site {destino or "?"}/{up_site or "?"}. '
+                f'Continua pelo Seguinte.'
             )
-            from boloes_filtro_loterica import ir_para_pagina_lista
-            destino = max(pagina, (pa_r + 1) if up_r and pa_r < up_r else pagina)
-            if ir_para_pagina_lista(driver, destino, print):
+            from boloes_filtro_loterica import (
+                _ler_pagina_atual_ui,
+                ir_para_pagina_lista,
+                ir_proxima_pagina_lista,
+            )
+            ok_nav = False
+            if destino and (not up_site or destino <= up_site):
+                ui_s = _ler_pagina_atual_ui(driver) or 0
+                if ui_s and int(ui_s) + 1 == int(destino):
+                    ok_nav = ir_proxima_pagina_lista(driver, print, encerrar_no_wrap=False)
+                if not ok_nav:
+                    ok_nav = ir_para_pagina_lista(driver, destino, print)
+            if ok_nav:
                 painel['pular_navegacao_proxima'] = True
+                painel['extrair_tela_atual'] = True
                 painel['_retry_avanco'] = 0
-                pagina = destino
                 continue
-            if tent <= 6:
+            if tent <= 3:
                 time.sleep(1.5)
                 continue
-            print('  [PÁGINA] Várias tentativas sem avançar. Relogin e checkpoint.')
-            if _retomar_lista_na_pagina(
-                mod_esperada, pagina, painel.get('concurso_alvo') or '',
+            print('  [PÁGINA] Várias tentativas sem avançar. Reabre a lista na mesma sessão.')
+            if _reabrir_lista_mesma_sessao(
+                mod_esperada, destino or 0, painel.get('concurso_alvo') or '',
             ):
                 painel['pular_navegacao_proxima'] = True
+                painel['extrair_tela_atual'] = True
                 painel['_retry_avanco'] = 0
                 continue
-            if up_r and pa_r >= up_r:
+            if up_site and not destino:
                 print(f'\n  {MSG_ULTIMA_PAGINA}')
                 chegou_ao_fim = True
+                painel['fim_lista_confirmado'] = True
                 break
-            time.sleep(3)
-            painel['_retry_avanco'] = 0
+            if tent >= 6:
+                print(
+                    '  [PÁGINA] Lista não voltou depois de várias tentativas. '
+                    'O JSON já gravado fica. Próxima modalidade.'
+                )
+                chegou_ao_fim = True
+                painel['fim_lista_confirmado'] = True
+                break
+            time.sleep(2)
             continue
         if n_novos == -2:
             from boloes_filtro_loterica import (
                 _estado_botao_seguinte,
                 _ler_pagina_barra_somente,
                 _ler_pagina_atual_ui,
-<<<<<<< HEAD
                 ir_para_pagina_lista,
             )
             ui_now = _ler_pagina_barra_somente(driver) or _ler_pagina_atual_ui(driver)
@@ -2643,16 +2566,30 @@ def _loop_extracao_paginas(
             up_api = int(meta_fim.get('ultima_pagina') or 0)
             # API ainda tem página → não é fim. A paginação segue (sem procurar UF).
             if up_api and pa_api < up_api:
+                destino = pa_api + 1
                 print(
                     f'  [PÁGINA] API {pa_api}/{up_api} — não encerra. '
-                    f'Continua a paginação (todas as UFs).'
+                    f'Próxima página do site: {destino}. Segue pelo Seguinte.'
                 )
-                destino = max(pagina, pa_api + 1)
-                if _retomar_lista_na_pagina(
-                    mod_esperada, destino, painel.get('concurso_alvo') or '',
-                ) or ir_para_pagina_lista(driver, destino, print):
+                ok_nav = False
+                if not _url_e_login_caixa():
+                    ui_s = _ler_pagina_atual_ui(driver) or 0
+                    if ui_s and int(ui_s) + 1 == int(destino):
+                        from boloes_filtro_loterica import ir_proxima_pagina_lista
+                        ok_nav = ir_proxima_pagina_lista(driver, print, encerrar_no_wrap=False)
+                    if not ok_nav:
+                        ok_nav = ir_para_pagina_lista(driver, destino, print)
+                    if not ok_nav:
+                        ok_nav = _reabrir_lista_mesma_sessao(
+                            mod_esperada, destino, painel.get('concurso_alvo') or '',
+                        )
+                else:
+                    ok_nav = _retomar_lista_na_pagina(
+                        mod_esperada, destino, painel.get('concurso_alvo') or '',
+                    )
+                if ok_nav:
                     painel['pular_navegacao_proxima'] = True
-                    pagina = destino
+                    painel['extrair_tela_atual'] = True
                 continue
             # Seguinte ainda clicável: não é fim.
             if seg_now == 'habilitado':
@@ -2666,25 +2603,31 @@ def _loop_extracao_paginas(
                     )
                     if ui_now is not None and int(ui_now) >= pagina:
                         painel['pular_navegacao_proxima'] = True
+                        painel['extrair_tela_atual'] = True
                     else:
-                        ir_para_pagina_lista(driver, pagina, print)
                         painel['pular_navegacao_proxima'] = True
+                        painel['extrair_tela_atual'] = True
                     continue
             # Botão ausente: reloga e tenta a mesma página (até 4× — site troca UF na paginação).
             recusas_fim = int(painel.get('_fim_recusado') or 0)
-            if recusas_fim < 4:
+            if recusas_fim < 2:
                 painel['_fim_recusado'] = recusas_fim + 1
+                destino_site, _ = _proxima_pagina_do_site(painel, meta_fim)
                 print(
                     f'  [PÁGINA] Seguinte={seg_now} (barra={ui_now or "?"}) — '
-                    f'não encerra ({recusas_fim + 1}/4). Relogin e segue a paginação.'
+                    f'não encerra ({recusas_fim + 1}/2). Reabre a lista e segue pelo Seguinte.'
                 )
-                # Retoma na última página boa (não na vazia que sumiu a barra).
-                alvo_retoma = max(1, (pa_api or pagina) if pa_api else max(1, pagina - 1))
-                if _retomar_lista_na_pagina(
-                    mod_esperada, alvo_retoma, painel.get('concurso_alvo') or '',
-                ):
+                if _url_e_login_caixa():
+                    ok = _retomar_lista_na_pagina(
+                        mod_esperada, destino_site or 1, painel.get('concurso_alvo') or '',
+                    )
+                else:
+                    ok = _reabrir_lista_mesma_sessao(
+                        mod_esperada, destino_site or 0, painel.get('concurso_alvo') or '',
+                    )
+                if ok:
                     painel['pular_navegacao_proxima'] = True
-                    pagina = alvo_retoma
+                    painel['extrair_tela_atual'] = True
                 continue
             if up_api and pa_api >= up_api and seg_now != 'habilitado':
                 print(
@@ -2699,17 +2642,22 @@ def _loop_extracao_paginas(
                 # Sem meta API: só encerra se já houve várias retomadas sem sucesso.
                 giros = int(painel.get('_giros_fim') or 0) + 1
                 painel['_giros_fim'] = giros
-                if giros < 6:
+                if giros < 3:
                     print(
                         f'  [PÁGINA] Seguinte={seg_now} sem meta API '
-                        f'(giro {giros}/6) — reabre lista e continua (todas as UFs).'
+                        f'(giro {giros}/3) — reabre a lista e segue pelo Seguinte.'
                     )
-                    alvo_retoma = max(1, pagina - 1)
-                    if _retomar_lista_na_pagina(
-                        mod_esperada, alvo_retoma, painel.get('concurso_alvo') or '',
-                    ):
+                    if _url_e_login_caixa():
+                        ok = _retomar_lista_na_pagina(
+                            mod_esperada, 1, painel.get('concurso_alvo') or '',
+                        )
+                    else:
+                        ok = _reabrir_lista_mesma_sessao(
+                            mod_esperada, 0, painel.get('concurso_alvo') or '',
+                        )
+                    if ok:
                         painel['pular_navegacao_proxima'] = True
-                        pagina = alvo_retoma
+                        painel['extrair_tela_atual'] = True
                     painel['_fim_recusado'] = 0
                     continue
                 print(
@@ -2738,72 +2686,37 @@ def _loop_extracao_paginas(
             painel['_recusas_fim_falso'] = 0
             painel['_fim_recusado'] = 0
             continue
-=======
-                _pagina_erro_rede,
-                falha_rede_paginacao,
-                ir_para_pagina_lista,
-            )
-            if falha_rede_paginacao() or _pagina_erro_rede(driver):
-                print(
-                    '\n  [REDE] Queda de DNS/conexão — NÃO encerra a modalidade. '
-                    'Pausa para retomar no [C] (JSON intacto).'
-                )
-                painel['abortar_retomada'] = True
-                break
-            ui_now = _ler_pagina_barra_somente(driver) or _ler_pagina_atual_ui(driver)
-            seg_now = _estado_botao_seguinte(driver)
-            # Seguinte cinza = fim de verdade. NÃO recusar por UI>=contador (51 vs 38).
-            if seg_now != 'habilitado':
-                print(
-                    f'\n  [PÁGINA] Lista esgotada (Seguinte={seg_now}, '
-                    f'barra={ui_now or "?"}). Próxima modalidade.'
-                )
-                print(f'  {MSG_ULTIMA_PAGINA}')
-                chegou_ao_fim = True
-                break
-            recusas = int(painel.get('_recusas_fim_falso') or 0)
-            if recusas < 3:
-                painel['_recusas_fim_falso'] = recusas + 1
-                print(
-                    f'  [PÁGINA] Fim aparente recusado ({recusas + 1}/3) — '
-                    f'UI={ui_now or "?"} Seguinte={seg_now}. '
-                    f'Continua na página {pagina}...'
-                )
-                if ui_now is not None and int(ui_now) >= pagina:
-                    painel['pular_navegacao_proxima'] = True
-                else:
-                    ir_para_pagina_lista(driver, pagina, print)
-                    painel['pular_navegacao_proxima'] = True
-                continue
-            print(f'\n  {MSG_ULTIMA_PAGINA}')
-            chegou_ao_fim = True
-            break
->>>>>>> 9b31c3cfb91ce8f2a5d6b33bcd31f23daf18a257
         if n_novos < 0:
             falhas = int(painel.get('_falhas_sessao') or 0) + 1
             painel['_falhas_sessao'] = falhas
-            # Página N sem Detalhes após avanço: retoma N-1 (última boa), não a vazia.
-            meta_ck = painel.get('paginacao_api') or {}
-            pa_ck = int(meta_ck.get('pagina_atual') or 0)
-            alvo = max(1, pa_ck or (pagina - 1 if pagina > 1 else 1))
+            destino_site, _ = _proxima_pagina_do_site(painel)
             print(
                 f'\n  [SESSÃO] Página {pagina} interrompida ({falhas}). '
-                f'Relogin na pág. {alvo} — a modalidade não encerra '
-                f'(continua até todos os estados).'
+                f'Reabre a lista e segue pelo Seguinte'
+                + (f' (página {destino_site} do site).' if destino_site else '.')
             )
-            if _retomar_lista_na_pagina(
-                mod_esperada, alvo, painel.get('concurso_alvo') or '',
-            ):
-                painel['pular_navegacao_proxima'] = True
-                painel['_falhas_sessao'] = 0
-                pagina = alvo
-                continue
-            if falhas >= 8:
-                print('  [SESSÃO] Várias falhas. Espera 60s e tenta de novo.')
-                time.sleep(60)
-                painel['_falhas_sessao'] = 0
+            if _url_e_login_caixa():
+                ok = _retomar_lista_na_pagina(
+                    mod_esperada, destino_site or 1, painel.get('concurso_alvo') or '',
+                )
             else:
-                time.sleep(min(4 * falhas, 20))
+                ok = _reabrir_lista_mesma_sessao(
+                    mod_esperada, destino_site or 0, painel.get('concurso_alvo') or '',
+                )
+            if ok:
+                painel['pular_navegacao_proxima'] = True
+                painel['extrair_tela_atual'] = True
+                painel['_falhas_sessao'] = 0
+                continue
+            if falhas >= 4:
+                print(
+                    '  [SESSÃO] A lista não voltou. O JSON já gravado fica. '
+                    'Próxima modalidade.'
+                )
+                chegou_ao_fim = True
+                painel['fim_lista_confirmado'] = True
+                break
+            time.sleep(min(4 * falhas, 12))
             continue
 
         painel['_recusas_fim_falso'] = 0
@@ -2827,7 +2740,6 @@ def _loop_extracao_paginas(
             and painel.get('hashes_pagina_1')
             and h_pag == painel['hashes_pagina_1']
         ):
-<<<<<<< HEAD
             meta_volta = ler_metadados_paginacao_api(driver) or {}
             pa_v = int(meta_volta.get('pagina_atual') or 0)
             up_v = int(meta_volta.get('ultima_pagina') or 0)
@@ -2843,14 +2755,6 @@ def _loop_extracao_paginas(
                 )
                 chegou_ao_fim = True
                 break
-=======
-            print(
-                '  [PÁGINA] Conteúdo igual ao da página 1 — lista deu a volta. '
-                'Fim real (não é só wrap falso).'
-            )
-            chegou_ao_fim = True
-            break
->>>>>>> 9b31c3cfb91ce8f2a5d6b33bcd31f23daf18a257
         hashes_pagina_anterior = h_pag
 
         # Anti-loop: barra do site parada + 0 bolões novos → fim da modalidade
@@ -2874,7 +2778,6 @@ def _loop_extracao_paginas(
             mesma_barra = (
                 ui_barra is not None and ui_prev is not None and int(ui_barra) == int(ui_prev)
             )
-<<<<<<< HEAD
             if travada >= 4 and (mesma_barra or seg_agora != 'habilitado'):
                 meta_loop = ler_metadados_paginacao_api(driver) or {}
                 pa_l = int(meta_loop.get('pagina_atual') or 0)
@@ -2892,15 +2795,6 @@ def _loop_extracao_paginas(
                     )
                     chegou_ao_fim = True
                     break
-=======
-            if travada >= 2 and (mesma_barra or seg_agora != 'habilitado'):
-                print(
-                    f'  [PÁGINA] LOOP DETECTADO — {travada} páginas sem bolão novo '
-                    f'(barra={ui_barra or "?"}). Encerrando modalidade → próxima.'
-                )
-                chegou_ao_fim = True
-                break
->>>>>>> 9b31c3cfb91ce8f2a5d6b33bcd31f23daf18a257
         else:
             painel['_paginas_sem_novo'] = 0
             painel['_ui_barra_prev'] = ui_barra
@@ -3151,24 +3045,16 @@ def _extrair_como_opcao_1(
     """
     Núcleo do [1]/[C]: Detalhes → páginas até o fim da UF atual.
 
-<<<<<<< HEAD
     [C] chama uma vez por UF (aplicar_filtro_uf=True), sem filtrar quantidade
     de dezenas, e grava tudo no mesmo JSON da modalidade.
-=======
-    [C] aplica filtro de estado (SP → último) sem filtrar dezenas —
-    todos os bolões daquela UF entram no mesmo JSON da modalidade.
->>>>>>> 9b31c3cfb91ce8f2a5d6b33bcd31f23daf18a257
     """
     cfg = cfg_qualquer_loterica(None)
 
-<<<<<<< HEAD
     if estado is not None and not sem_filtro_dezenas:
         cfg = cfg_varredura_automatica(mod)
     else:
         cfg = cfg_qualquer_loterica(None)
 
-=======
->>>>>>> 9b31c3cfb91ce8f2a5d6b33bcd31f23daf18a257
     concurso_final = concurso_pre or ''
     arquivo_base = gerar_arquivo_base(cfg, mod, concurso_final)
     mod, concurso_final, arquivo_base = _amarrar_sessao_ao_site(
@@ -3486,11 +3372,7 @@ def menu_principal() -> None:
             _imprimir_tabela_modalidades_resumida()
             print(f'\n  JSON: {PASTA_JSON}')
             print('\n[C] INICIAR EXTRAÇÃO — CICLO COMPLETO  ★')
-<<<<<<< HEAD
             print('    = AUTO: cards → SIM → Compre seu bolão → SIM (lista) → JSON')
-=======
-            print('    = AUTO: cards → Compre seu bolão → JSON (sem SIM/ENTER)')
->>>>>>> 9b31c3cfb91ce8f2a5d6b33bcd31f23daf18a257
             print('[1] EXTRAIR AUTOMATICO (uma modalidade)')
             print('    = lista já aberta | clique Detalhes COM popup')
             print('[2] EXTRAIR MANUAL (ENTER a cada pagina / varios filtros)')

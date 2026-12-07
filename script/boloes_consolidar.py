@@ -95,15 +95,6 @@ def salvar_json_boloes(path: str, boloes: List[dict]) -> bool:
         existentes = carregar_json_boloes(path)
         if existentes:
             return False
-<<<<<<< HEAD
-=======
-    # Arquivo grande + lista pequena: parse provavelmente falhou — não apaga o JSON
-    old_size = _tamanho_arquivo(path)
-    if old_size > 100_000 and len(boloes or []) < 80:
-        ja = carregar_json_boloes(path)
-        if not ja or len(boloes) < len(ja):
-            return False
->>>>>>> 9b31c3cfb91ce8f2a5d6b33bcd31f23daf18a257
     os.makedirs(os.path.dirname(path) or '.', exist_ok=True)
     tmp = f'{path}.tmp'
     with open(tmp, 'w', encoding='utf-8') as f:

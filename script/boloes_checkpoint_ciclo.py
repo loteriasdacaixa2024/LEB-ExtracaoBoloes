@@ -148,98 +148,20 @@ def salvar_ciclo(pasta_json: str, ciclo: Dict[str, Any]) -> str:
     return path
 
 
-<<<<<<< HEAD
-=======
-def _slot_uf_vazio() -> Dict[str, Any]:
-    return {
-        'status': STATUS_AGUARDANDO,
-        'pagina_atual': 0,
-        'total_paginas': 0,
-        'boloes': 0,
-        'tentativas': 0,
-        'erro': '',
-        'atualizado_em': '',
-    }
-
-
-def normalizar_ufs_do_ciclo(ciclo: Dict[str, Any]) -> bool:
-    """
-    Garante as 27 UFs (SP primeiro). Migra o slot legado LISTA → SP
-    sem apagar progresso. Modalidade já CONCLUÍDA não reabre UFs.
-    """
-    from boloes_estados import siglas_varredura
-
-    mudou = False
-    ordem = siglas_varredura('SP')
-    for mod in (ciclo.get('modalidades') or {}).values():
-        if not isinstance(mod, dict):
-            continue
-        ufs = mod.setdefault('ufs', {})
-        if not isinstance(ufs, dict):
-            continue
-        if 'LISTA' in ufs:
-            legado = ufs.pop('LISTA') or {}
-            dest = ufs.get('SP')
-            n_leg = int(legado.get('boloes') or 0)
-            n_sp = int((dest or {}).get('boloes') or 0)
-            if dest is None or n_leg >= n_sp:
-                ufs['SP'] = legado
-            mudou = True
-        novo: Dict[str, Any] = {}
-        for sigla in ordem:
-            novo[sigla] = ufs.get(sigla) or _slot_uf_vazio()
-        for k, v in ufs.items():
-            if k not in novo:
-                novo[k] = v
-        if list(ufs.keys()) != list(novo.keys()):
-            mudou = True
-        mod['ufs'] = novo
-
-        st_mod = str(mod.get('status') or '')
-        if st_mod == STATUS_CONCLUIDO:
-            encontradas = {
-                u.strip().upper()
-                for u in str(mod.get('ufs_encontradas') or '').split(',')
-                if u.strip()
-            }
-            for sigla, slot in novo.items():
-                st = str(slot.get('status') or '')
-                if st in (STATUS_CONCLUIDO, STATUS_VAZIO, STATUS_ERRO):
-                    continue
-                if sigla in encontradas or int(slot.get('boloes') or 0) > 0:
-                    slot['status'] = STATUS_CONCLUIDO
-                else:
-                    slot['status'] = STATUS_VAZIO
-                mudou = True
-    return mudou
-
-
->>>>>>> 9b31c3cfb91ce8f2a5d6b33bcd31f23daf18a257
 def hidratar_ciclo_com_jsons(pasta_json: str, ciclo: Dict[str, Any], out_fn=print) -> bool:
     """
     Se o ciclo diz página 0 mas o JSON da modalidade já tem bolões,
     preenche pagina_atual / arquivo_base a partir do arquivo gravado.
-<<<<<<< HEAD
     """
     from boloes_checkpoint import boloes_do_concurso, ultima_pagina_completa_sequencial
     from boloes_consolidar import carregar_json_boloes
     from boloes_modalidades import modalidade_por_slug, nome_arquivo_sessao
 
     mudou = False
-=======
-    Conta bolões por UF para não tratar SP como se fosse o país inteiro.
-    """
-    from boloes_checkpoint import ultima_pagina_completa_sequencial
-    from boloes_consolidar import carregar_json_boloes
-    from boloes_modalidades import modalidade_por_slug, nome_arquivo_sessao
-
-    mudou = normalizar_ufs_do_ciclo(ciclo)
->>>>>>> 9b31c3cfb91ce8f2a5d6b33bcd31f23daf18a257
     mods = ciclo.setdefault('modalidades', {})
     for slug, mod in list(mods.items()):
         if not isinstance(mod, dict):
             continue
-<<<<<<< HEAD
         conc = re.sub(r'\D', '', str(mod.get('concurso') or ''))
         ab = str(mod.get('arquivo_base') or '').removesuffix('.json')
         mobj = modalidade_por_slug(slug)
@@ -253,24 +175,11 @@ def hidratar_ciclo_com_jsons(pasta_json: str, ciclo: Dict[str, Any], out_fn=prin
             candidato = os.path.join(pasta_json, f'{ab}.json')
             if os.path.isfile(candidato):
                 path = candidato
-=======
-        conc = str(mod.get('concurso') or '')
-        ab = str(mod.get('arquivo_base') or '').removesuffix('.json')
-        candidatos: List[str] = []
-        if ab:
-            candidatos.append(os.path.join(pasta_json, f'{ab}.json'))
-        mobj = modalidade_por_slug(slug)
-        if conc and mobj:
-            candidatos.append(os.path.join(pasta_json, f'{nome_arquivo_sessao(conc, mobj)}.json'))
-        candidatos.extend(sorted(glob.glob(os.path.join(pasta_json, f'boloes_*_{slug}.json'))))
-        path = next((p for p in candidatos if p and os.path.isfile(p)), '')
->>>>>>> 9b31c3cfb91ce8f2a5d6b33bcd31f23daf18a257
         if not path:
             continue
         boloes = carregar_json_boloes(path)
         if not boloes:
             continue
-<<<<<<< HEAD
         base = boloes_do_concurso(boloes, conc) if conc else boloes
         ufs = mod.setdefault('ufs', {})
         ufs.pop('LISTA', None)
@@ -319,61 +228,6 @@ def hidratar_ciclo_com_jsons(pasta_json: str, ciclo: Dict[str, Any], out_fn=prin
                 f'  [CHECKPOINT] {mod.get("label") or slug}: JSON {os.path.basename(path)} '
                 f'por UF — ' + ', '.join(partes) + '. Retoma o que faltar.'
             )
-=======
-        n = len(boloes)
-        ufs = mod.setdefault('ufs', {})
-        por_uf: Dict[str, List[dict]] = {}
-        for b in boloes:
-            uf = str(b.get('uf') or '').upper().strip()
-            if not uf:
-                continue
-            por_uf.setdefault(uf, []).append(b)
-        if por_uf:
-            mod['ufs_encontradas'] = ', '.join(sorted(por_uf.keys()))
-        for sigla, itens in por_uf.items():
-            slot = ufs.setdefault(sigla, _slot_uf_vazio())
-            slot['boloes'] = max(int(slot.get('boloes') or 0), len(itens))
-            seq_uf = ultima_pagina_completa_sequencial(itens)
-            pag_ck = int(slot.get('pagina_atual') or 0)
-            if seq_uf > pag_ck:
-                slot['pagina_atual'] = seq_uf
-            st = str(slot.get('status') or '')
-            st_mod = str(mod.get('status') or '')
-            if st_mod != STATUS_CONCLUIDO and st in ('', STATUS_AGUARDANDO):
-                slot['status'] = STATUS_PENDENTE
-        normalizar_ufs_do_ciclo(ciclo)
-        ufs = mod.setdefault('ufs', {})
-        st_mod = str(mod.get('status') or '')
-        if st_mod != STATUS_CONCLUIDO:
-            em_curso = next(
-                (
-                    s for s, slot in ufs.items()
-                    if str(slot.get('status') or '') not in (
-                        STATUS_CONCLUIDO, STATUS_VAZIO, STATUS_ERRO,
-                    ) and int(slot.get('boloes') or 0) > 0
-                ),
-                '',
-            )
-            if em_curso:
-                seq = ultima_pagina_completa_sequencial(por_uf.get(em_curso) or boloes)
-                if st_mod in ('', STATUS_AGUARDANDO):
-                    mod['status'] = STATUS_PENDENTE
-                mudou = True
-                out_fn(
-                    f'  [CHECKPOINT] {mod.get("label") or slug}: JSON {os.path.basename(path)} '
-                    f'tem {n} bolao(oes) | UF {em_curso} pág. completa={seq} '
-                    f'-> retoma na {seq + 1} (demais UFs na fila).'
-                )
-            elif n > 0:
-                mudou = True
-                out_fn(
-                    f'  [CHECKPOINT] {mod.get("label") or slug}: JSON {os.path.basename(path)} '
-                    f'tem {n} bolao(oes) — UFs ainda na fila após SP.'
-                )
-        if n > 0:
-            mod['arquivo_base'] = os.path.splitext(os.path.basename(path))[0]
-            mudou = True
->>>>>>> 9b31c3cfb91ce8f2a5d6b33bcd31f23daf18a257
     if mudou:
         ciclo['resumo'] = calcular_resumo(ciclo)
     return mudou
