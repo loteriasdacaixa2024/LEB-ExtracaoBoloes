@@ -180,6 +180,19 @@ def _eh_url_detalhar(url: str) -> bool:
     return 'detalhar-bolao' in u or '/detalhar' in u
 
 
+def _esperar_detalhe_novo(driver, n_antes: int, timeout: float = 2.6) -> bool:
+    """Espera a resposta detalhar-bolao deste clique antes de fechar o popup."""
+    fim = time.time() + max(0.4, float(timeout))
+    while time.time() < fim:
+        caps = ler_capturas_api(driver)
+        if len(caps) > n_antes:
+            for cap in caps[n_antes:]:
+                if _eh_url_detalhar(str(cap.get('url') or '')):
+                    return True
+        time.sleep(0.12)
+    return False
+
+
 def _eh_url_lista_boloes(url: str) -> bool:
     u = _path_api_decodificado(url)
     return (
@@ -1488,18 +1501,22 @@ def disparar_detalhes(
         try:
             driver.execute_script('arguments[0].scrollIntoView({block:"center"});', btn)
             time.sleep(0.4)
+            n_antes = len(ler_capturas_api(driver))
             try:
                 btn.click()
             except Exception:
                 driver.execute_script('arguments[0].click();', btn)
             cliques += 1
-            time.sleep(1.15)
+            # Fecha só depois do JSON do detalhe. Fechar antes cancela a resposta
+            # e a página fica com clique sem bolão (Super Sete gravava 0).
+            if not _esperar_detalhe_novo(driver, n_antes, 2.6 if sem_popup else 3.2):
+                time.sleep(0.45)
             if sem_popup:
                 _modo_silencioso(driver, True)
                 _fechar_popup_rapido(driver, forcar_escape=True)
             else:
                 _fechar_popup_rapido(driver)
-            time.sleep(0.4)
+            time.sleep(0.2)
         except Exception as exc:
             if log_fn:
                 log_fn(f'  [TELA] Falha no clique Detalhes #{num}: {exc}')

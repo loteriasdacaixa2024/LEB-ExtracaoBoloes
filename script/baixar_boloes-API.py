@@ -1748,9 +1748,18 @@ def _persistir_json_pagina(
 # Captura de página
 # ─────────────────────────────────────────────────────────────────────────────
 
-def _capturas_da_rodada(rodada: int) -> list[str]:
+def _capturas_da_rodada(rodada: int, desde_ts: float = 0) -> list[str]:
     pat = os.path.join(PASTA_CAPTURAS, f'api_r{rodada}_p*.json')
-    return sorted(glob.glob(pat))
+    arquivos = sorted(glob.glob(pat))
+    if desde_ts <= 0:
+        return arquivos
+    limite = int(desde_ts) - 5
+    desta_sessao: list[str] = []
+    for path in arquivos:
+        m = re.search(r'_(\d{10,})\.json$', os.path.basename(path))
+        if m and int(m.group(1)) >= limite:
+            desta_sessao.append(path)
+    return desta_sessao
 
 
 def _recuperar_boloes_das_capturas(
@@ -1762,12 +1771,13 @@ def _recuperar_boloes_das_capturas(
     mod_esperada=None,
     concurso_alvo: str = '',
     aplicar_filtro_loterica: bool = False,
+    desde_ts: float = 0,
 ):
     """Recupera bolões das capturas em disco → JSON de sessão (modalidade+concurso)."""
     from boloes_consolidar import boloes_de_capturas_api
 
-    arquivos = _capturas_da_rodada(rodada)
-    if not arquivos:
+    arquivos = _capturas_da_rodada(rodada, desde_ts=desde_ts)
+    if not arquivos and desde_ts <= 0:
         arquivos = sorted(glob.glob(os.path.join(PASTA_CAPTURAS, 'api_r*_p*.json')))
     if not arquivos:
         return []
@@ -2711,10 +2721,12 @@ def _loop_extracao_paginas(
             if falhas >= 4:
                 print(
                     '  [SESSÃO] A lista não voltou. O JSON já gravado fica. '
-                    'Próxima modalidade.'
+                    'Modalidade segue PENDENTE — não é fim de paginação.'
                 )
-                chegou_ao_fim = True
-                painel['fim_lista_confirmado'] = True
+                chegou_ao_fim = False
+                painel['fim_lista_confirmado'] = False
+                painel['uf_concluida'] = False
+                painel['sessao_perdida'] = True
                 break
             time.sleep(min(4 * falhas, 12))
             continue
@@ -2780,12 +2792,28 @@ def _loop_extracao_paginas(
             )
             if travada >= 4 and (mesma_barra or seg_agora != 'habilitado'):
                 meta_loop = ler_metadados_paginacao_api(driver) or {}
+                if not int(meta_loop.get('ultima_pagina') or 0):
+                    meta_loop = painel.get('paginacao_api') or meta_loop
                 pa_l = int(meta_loop.get('pagina_atual') or 0)
                 up_l = int(meta_loop.get('ultima_pagina') or 0)
                 if up_l and pa_l < up_l:
+                    prev_pa = painel.get('_api_pa_prev')
+                    if prev_pa is not None and int(prev_pa) == pa_l:
+                        painel['_api_parada'] = int(painel.get('_api_parada') or 0) + 1
+                    else:
+                        painel['_api_parada'] = 0
+                    painel['_api_pa_prev'] = pa_l
+                    if int(painel.get('_api_parada') or 0) >= 3:
+                        print(
+                            f'  [PÁGINA] API parada em {pa_l}/{up_l} sem bolão novo. '
+                            f'Não é o fim da lista — modalidade fica PENDENTE para retomar.'
+                        )
+                        painel['lista_interrompida'] = True
+                        chegou_ao_fim = False
+                        break
                     print(
                         f'  [PÁGINA] {travada} páginas sem bolão novo, mas API {pa_l}/{up_l}. '
-                        f'Continua a paginação.'
+                        f'Continua a paginação (ainda há estados na lista).'
                     )
                     painel['_paginas_sem_novo'] = 0
                 else:
@@ -2797,6 +2825,7 @@ def _loop_extracao_paginas(
                     break
         else:
             painel['_paginas_sem_novo'] = 0
+            painel['_api_parada'] = 0
             painel['_ui_barra_prev'] = ui_barra
 
         _imprimir_painel_pagina(pagina, len(page_boloes), boloes, hashes, painel)
@@ -2921,7 +2950,7 @@ def _loop_extracao_paginas(
     conc = painel.get('concurso_alvo') or _concurso_de_arquivo_base(arquivo_base)
     recuperados = _recuperar_boloes_das_capturas(
         cfg, parser_slug, mod_slug, arquivo_base, rodada_filtro,
-        mod_esperada=mod_esperada, concurso_alvo=conc,
+        mod_esperada=mod_esperada, concurso_alvo=conc, desde_ts=inicio,
     )
     path_json = os.path.join(PASTA_JSON, f'{arquivo_base}.json')
     subset_final = carregar_json_boloes(path_json)

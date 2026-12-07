@@ -340,9 +340,14 @@ def executar_ciclo_completo(
     # Pergunta C/N — não retoma sozinho (usuário escolhe modalidades no ciclo novo)
     continuar, ciclo_existente = perguntar_retomada_ciclo(pasta, out_fn=out_fn)
 
+    # Continuar: a escolha TODAS/uma/algumas já está no checkpoint. Não pergunta de novo.
+    slugs_escolhidos_ciclo: set = set()
     if continuar and ciclo_existente:
         ciclo = ciclo_existente
         ciclo['status'] = STATUS_CICLO_EXEC
+        slugs_escolhidos_ciclo = {
+            str(s) for s in (ciclo.get('modalidades') or {}).keys() if str(s).strip()
+        }
     else:
         out_fn('')
         out_fn('  CICLO AUTOMÁTICO:')
@@ -442,10 +447,20 @@ def executar_ciclo_completo(
 
     # 3) PAUSA — só confirma login/lista; NADA baixa ainda
     api.SESSAO_AUTORIZADA = False
-    out_fn('\n  ⏸⏸⏸  PAUSA — cards do site já detectados.')
-    out_fn('  Digite SIM para continuar.')
-    out_fn('  Depois do SIM você escolhe: TODAS / uma / algumas modalidades.')
-    out_fn('  Nada será baixado antes da sua escolha.')
+    if continuar and slugs_escolhidos_ciclo:
+        nomes_ciclo = ', '.join(
+            str((ciclo.get('modalidades') or {}).get(s, {}).get('label') or s)
+            for s in slugs_escolhidos_ciclo
+        )
+        out_fn('\n  ⏸⏸⏸  PAUSA — ciclo em andamento.')
+        out_fn('  Digite SIM para continuar de onde parou.')
+        out_fn(f'  Modalidades deste ciclo (sem nova escolha): {nomes_ciclo}')
+        out_fn('  Nada será baixado antes do SIM.')
+    else:
+        out_fn('\n  ⏸⏸⏸  PAUSA — cards do site já detectados.')
+        out_fn('  Digite SIM para continuar.')
+        out_fn('  Depois do SIM você escolhe: TODAS / uma / algumas modalidades.')
+        out_fn('  Nada será baixado antes da sua escolha.')
     if not api.aguardar_site_pronto(modo_ciclo=True):
         ciclo['status'] = STATUS_CICLO_PAUSA
         set_operacao(ciclo, operacao='Sessão/login indisponível no início do ciclo')
@@ -458,7 +473,8 @@ def executar_ciclo_completo(
     if lista_aberta and lista_aberta.get('slug') and continuar:
         out_fn(
             f'  [CICLO] Lista já aberta no site: {lista_aberta["label"]} '
-            f'conc {lista_aberta.get("concurso") or "?"} — hub será relido para você escolher.'
+            f'conc {lista_aberta.get("concurso") or "?"} — '
+            f'segue com as modalidades já escolhidas neste ciclo.'
         )
         if lista_aberta.get('concurso'):
             atualizar_modalidade(
@@ -481,10 +497,31 @@ def executar_ciclo_completo(
             if c.get('slug') in wanted or c.get('parser_slug') in wanted
         ]
 
-    # ★ DEPOIS do SIM: usuário escolhe TODAS / uma / algumas
+    # ★ DEPOIS do SIM: ciclo novo escolhe TODAS / uma / algumas.
+    # Continuar reusa o que já está no checkpoint — não pergunta de novo.
     if not wanted:
-        out_fn('\n  ✔ SIM OK — agora escolha o que baixar.')
-        cards = _perguntar_modalidades_ciclo(cards, out_fn=out_fn)
+        if continuar and slugs_escolhidos_ciclo:
+            cards = [
+                c for c in cards
+                if c.get('slug') in slugs_escolhidos_ciclo
+                or c.get('parser_slug') in slugs_escolhidos_ciclo
+            ]
+            if not cards:
+                for slug in slugs_escolhidos_ciclo:
+                    m = (ciclo.get('modalidades') or {}).get(slug) or {}
+                    cards.append({
+                        'slug': slug,
+                        'label': m.get('label') or slug,
+                        'concurso': str(m.get('concurso') or ''),
+                    })
+            nomes = ', '.join(str(c.get('label') or c.get('slug')) for c in cards)
+            out_fn(
+                f'\n  ✔ SIM OK — Continuar sem nova escolha. '
+                f'Modalidades do ciclo: {nomes}'
+            )
+        else:
+            out_fn('\n  ✔ SIM OK — agora escolha o que baixar.')
+            cards = _perguntar_modalidades_ciclo(cards, out_fn=out_fn)
         if not cards:
             out_fn('  [CICLO] Nenhuma modalidade selecionada — nada será baixado.')
             ciclo['status'] = STATUS_CICLO_PAUSA
@@ -503,8 +540,18 @@ def executar_ciclo_completo(
         _garantir_unidade_lista(ciclo, slug, label)
         if card.get('concurso'):
             atualizar_modalidade(ciclo, slug, concurso=str(card['concurso']))
-    # Remove do painel o que o usuário NÃO escolheu (não apaga JSONs)
-    extras = [s for s in list((ciclo.get('modalidades') or {}).keys()) if s not in set(ordem_slugs)]
+    # Remove do painel o que o usuário NÃO escolheu (não apaga JSONs).
+    # No Continuar, a escolha original permanece — card ausente no hub não apaga o ciclo.
+    if continuar and slugs_escolhidos_ciclo:
+        extras = [
+            s for s in list((ciclo.get('modalidades') or {}).keys())
+            if s not in slugs_escolhidos_ciclo
+        ]
+    else:
+        extras = [
+            s for s in list((ciclo.get('modalidades') or {}).keys())
+            if s not in set(ordem_slugs)
+        ]
     for s in extras:
         ciclo['modalidades'].pop(s, None)
 
@@ -638,8 +685,32 @@ def executar_ciclo_completo(
                     out_fn(f'  [SESSÃO] Retry falhou: {exc_retry}')
                     ok_lista = False
 
+        if ok_lista:
+            ciclo['_falhas_hub_seguidas'] = 0
+
         if not ok_lista:
+            falhas_hub = int(ciclo.get('_falhas_hub_seguidas') or 0) + 1
+            ciclo['_falhas_hub_seguidas'] = falhas_hub
             # PENDENTE (não ERRO): [C] Continuar reabre estas modalidades.
+            # Código de e-mail já pedido e lista vazia = sessão morta. Parar
+            # evita repetir as outras modalidades com 0 Detalhes.
+            if getattr(api, '_codigo_email_ja_pedido', False):
+                atualizar_modalidade(ciclo, slug, status=STATUS_PENDENTE)
+                ciclo['status'] = STATUS_CICLO_PAUSA
+                set_operacao(
+                    ciclo,
+                    operacao=f'Pausa — login pendente ao abrir {mod.label}',
+                )
+                salvar_ciclo(pasta, ciclo)
+                out_fn(
+                    f'  [CICLO] {mod.label} não abriu (0 Detalhes) e o código de '
+                    f'e-mail já foi pedido nesta execução.'
+                )
+                out_fn(
+                    '  [CICLO] PAUSADO. Termine o login no Edge e rode [C] → Continuar.'
+                )
+                pausado = True
+                break
             janela_ok = api._janela_edge_viva()
             atualizar_modalidade(ciclo, slug, status=STATUS_PENDENTE)
             salvar_ciclo(pasta, ciclo)
@@ -652,6 +723,20 @@ def executar_ciclo_completo(
                 )
                 api.garantir_sessao_ciclo(out_fn)
                 continue
+            if falhas_hub >= 2:
+                ciclo['status'] = STATUS_CICLO_PAUSA
+                set_operacao(ciclo, operacao='Pausa — hub sem cards (listas não abrem)')
+                salvar_ciclo(pasta, ciclo)
+                out_fn(
+                    '  [CICLO] Duas modalidades seguidas não abriram a lista. '
+                    'O hub está sem os cards.'
+                )
+                out_fn(
+                    '  [CICLO] PAUSADO. Não repete as 9 modalidades vazias. '
+                    'Faça login no Edge e rode [C] → Continuar.'
+                )
+                pausado = True
+                break
             out_fn(f'  [CICLO] Não abriu lista de {mod.label} — fica PENDENTE; próxima.')
             continue
 
@@ -740,6 +825,23 @@ def executar_ciclo_completo(
             pausado = True
             break
 
+        if painel.get('sessao_perdida'):
+            atualizar_modalidade(ciclo, slug, status=STATUS_PENDENTE)
+            ciclo['status'] = STATUS_CICLO_PAUSA
+            set_operacao(ciclo, operacao=f'Pausa — lista não voltou em {mod.label}')
+            salvar_ciclo(pasta, ciclo)
+            out_fn(
+                f'\n  [CICLO] {mod.label} NÃO concluída — a lista não voltou (sessão). '
+                f'JSON já gravado fica.'
+            )
+            out_fn(
+                '  [CICLO] PAUSADO. Faça o login no Edge (código do e-mail) '
+                'e rode [C] → Continuar.'
+            )
+            api.SESSAO_AUTORIZADA = False
+            pausado = True
+            break
+
         meta_pag = painel.get('paginacao_api') or {}
         pa_api = int(meta_pag.get('pagina_atual') or 0)
         up_api = int(meta_pag.get('ultima_pagina') or 0)
@@ -786,13 +888,25 @@ def executar_ciclo_completo(
                 pass
         else:
             atualizar_modalidade(ciclo, slug, status=STATUS_PENDENTE)
-            set_operacao(ciclo, operacao=f'Checkpoint — {mod.label} pág. {paginas}')
+            if painel.get('lista_interrompida'):
+                set_operacao(
+                    ciclo,
+                    operacao=f'Checkpoint — {mod.label} lista interrompida (API ainda tem páginas)',
+                )
+            else:
+                set_operacao(ciclo, operacao=f'Checkpoint — {mod.label} pág. {paginas}')
             salvar_ciclo(pasta, ciclo)
-            out_fn(
-                f'\n  [CICLO] {mod.label} parou na pág. {paginas} '
-                f'({n_boloes} bolões). Checkpoint guardado. '
-                f'Segue para a próxima modalidade e volta nesta depois.'
-            )
+            if painel.get('lista_interrompida'):
+                out_fn(
+                    f'\n  [CICLO] {mod.label} interrompida com a API ainda no meio da lista '
+                    f'({n_boloes} bolões). Fica PENDENTE — Continuar retoma a paginação.'
+                )
+            else:
+                out_fn(
+                    f'\n  [CICLO] {mod.label} parou na pág. {paginas} '
+                    f'({n_boloes} bolões). Checkpoint guardado. '
+                    f'Segue para a próxima modalidade e volta nesta depois.'
+                )
             api.SESSAO_AUTORIZADA = False
             continue
 
@@ -836,14 +950,16 @@ def executar_ciclo_completo(
         todas_ok = True
         for slug in ordem_slugs:
             st = str(ciclo['modalidades'].get(slug, {}).get('status') or '')
-        if st != STATUS_CONCLUIDO:
-            todas_ok = False
+            if st != STATUS_CONCLUIDO:
+                todas_ok = False
+                break
         from boloes_checkpoint_ciclo import agora_iso
+        from boloes_relatorio_execucao import gerar_entregaveis_finais
         ciclo['fim'] = agora_iso()
         ciclo['status'] = STATUS_CICLO_OK if todas_ok else STATUS_CICLO_OCORRENCIAS
         set_operacao(ciclo, modalidade='', uf='', operacao='Finalizado')
         salvar_ciclo(pasta, ciclo)
-        _gerar_entregaveis(ciclo, pasta, ordem_slugs, out_fn, pausado=False)
+        gerar_entregaveis_finais(pasta, ciclo, ordem_slugs, out_fn=out_fn, pausado=False)
         try:
             from boloes_avisos import avisar_ciclo_finalizado
             avisar_ciclo_finalizado(ciclo.get('status') or '', out_fn=out_fn)

@@ -101,15 +101,29 @@ def _parse_apostas_api(raw_apostas: Any, parser_slug: str = '') -> List[Dict[str
         trevos = _fmt_trevos(ap.get('trevos') or ap.get('listaTrevos'))
         if trevos:
             item['trevos'] = trevos
-        colunas = ap.get('colunas') or ap.get('dezenasPorColuna')
+        colunas = (
+            ap.get('colunas') or ap.get('dezenasPorColuna') or ap.get('listaColunas')
+        )
         if isinstance(colunas, dict):
             item['colunas'] = {
                 str(k): _fmt_dezenas(v, 'super-sete') for k, v in colunas.items()
             }
         elif isinstance(colunas, list):
-            item['colunas'] = {
-                str(j + 1): _fmt_dezenas(col, 'super-sete') for j, col in enumerate(colunas)
-            }
+            parsed_cols: Dict[str, List[str]] = {}
+            for j, col in enumerate(colunas):
+                if isinstance(col, dict):
+                    nums = (
+                        col.get('dezenas') or col.get('numeros')
+                        or col.get('listaDezenas') or []
+                    )
+                    chave = str(
+                        col.get('coluna') or col.get('numero')
+                        or col.get('indice') or (j + 1)
+                    )
+                    parsed_cols[chave] = _fmt_dezenas(nums, 'super-sete')
+                else:
+                    parsed_cols[str(j + 1)] = _fmt_dezenas(col, 'super-sete')
+            item['colunas'] = parsed_cols
         apostas.append(item)
     apostas.sort(key=lambda a: a['numero'])
     return apostas
@@ -341,7 +355,7 @@ def extrair_todos_boloes_json(
     vistos: Set[str] = set()
 
     def registrar(obj: dict) -> None:
-        b = parse_bolao_api(obj, parser_slug_hint=parser_slug_hint, log_fn=print)
+        b = parse_bolao_api(obj, parser_slug_hint=parser_slug_hint, log_fn=None)
         if not b:
             return
         if somente_com_dezenas and not b.get('apostas'):
