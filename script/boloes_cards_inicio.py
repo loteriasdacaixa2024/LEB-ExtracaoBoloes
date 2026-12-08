@@ -12,10 +12,10 @@ from typing import Any, Callable, Dict, List, Optional
 from boloes_modalidades import (
     MODALIDADES_MENU,
     TODAS_MODALIDADES,
+    filtrar_cards_so_quina,
     _inferir_base_do_titulo,
     _norm_busca,
     modalidade_dinamica_do_site,
-    registrar_modalidades_dos_cards,
     resolver_modalidade_menu,
     slugify_titulo_site,
 )
@@ -562,14 +562,17 @@ def listar_cards_modalidades(driver, log_fn: LogFn = print) -> List[Dict[str, An
         elif (card.get('premio_valor') or 0) > (prev.get('premio_valor') or 0):
             por_slug[slug] = card
 
-    cards = ordenar_cards_por_prioridade(list(por_slug.values()))
-    # Persiste especiais/surpresas no catálogo (evita BLOQUEIO em rodadas futuras)
-    registrar_modalidades_dos_cards(cards, log_fn=log_fn)
-    log_fn(f'  [CARDS] {len(cards)} modalidade(s) no site (inicio-bolao) — realidade do momento.')
-    log_fn('  [CARDS] Ordem: 1º Dia de Sorte → depois maior premiação.')
+    quina, fora = filtrar_cards_so_quina(list(por_slug.values()))
+    if fora:
+        nomes = ', '.join(str(c.get('label') or c.get('slug') or '?') for c in fora if isinstance(c, dict))
+        log_fn(
+            f'  [CARDS] Foco somente Quina — {len(fora)} card(s) ignorado(s): {nomes}'
+        )
+    cards = ordenar_cards_por_prioridade(quina)
+    log_fn(f'  [CARDS] {len(cards)} card(s) da Quina no site (as outras modalidades ficam de fora).')
     slugs_fixos = {m.slug for m in MODALIDADES_MENU}
     for i, c in enumerate(cards, start=1):
-        pri = '★1' if c['slug'] == 'dia-de-sorte' else f'  {i}'
+        pri = '★1' if c['slug'] == 'quina' else f'  {i}'
         tag = ''
         if c.get('especial') and c.get('slug') not in slugs_fixos:
             if c.get('slug') not in {m.slug for m in TODAS_MODALIDADES}:

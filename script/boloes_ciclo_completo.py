@@ -48,7 +48,13 @@ from boloes_checkpoint_ciclo import (
     STATUS_CICLO_OCORRENCIAS,
 )
 from boloes_estados import estados_varredura
-from boloes_modalidades import MODALIDADES_MENU, modalidade_por_slug
+from boloes_modalidades import (
+    FOCO_CICLO_SLUG,
+    MODALIDADES_MENU,
+    eh_quina_do_ciclo,
+    filtrar_cards_so_quina,
+    modalidade_por_slug,
+)
 
 UNIDADE_LISTA = 'LISTA'
 _STATUS_UF_FECHADA = (STATUS_CONCLUIDO, STATUS_VAZIO)
@@ -123,9 +129,9 @@ def imprimir_painel_ciclo(ciclo: Dict[str, Any], out_fn: LogFn = print, ordem_sl
 
     out_fn('')
     out_fn('=' * 64)
-    out_fn('  CICLO COMPLETO — AUTOMÁTICO (cards inicio-bolao)')
-    out_fn('  Ordem: 1º Dia de Sorte → 2º maior premiação nos cards')
-    out_fn('  1 JSON por modalidade | Detalhes + próxima página | SEM POPUP')
+    out_fn('  CICLO — SOMENTE QUINA (cards inicio-bolao)')
+    out_fn('  As outras modalidades do site são ignoradas')
+    out_fn('  1 JSON da Quina | Detalhes + próxima página até o fim da lista (todos os estados)')
     out_fn('=' * 64)
     out_fn(f'  Status     : {ciclo.get("status")}')
     out_fn(f'  Modalidade : {ciclo.get("modalidade_atual") or "—"}')
@@ -330,36 +336,53 @@ def executar_ciclo_completo(
     out_fn: LogFn = print,
 ) -> Dict[str, Any]:
     """
-    Login 1× → lê cards → UM SIM → cada modalidade percorre as 27 UFs.
+    Login 1× → lê o card da Quina → UM SIM → a paginação percorre os estados.
     """
     pasta = api.PASTA_JSON
-    wanted = None
+    # Foco fixo: outras modalidades pedidas por parâmetro são descartadas.
     if modalidades_slugs:
-        wanted = {s.strip().lower() for s in modalidades_slugs if s and str(s).strip()}
+        outras = [
+            s.strip().lower() for s in modalidades_slugs
+            if s and str(s).strip() and str(s).strip().lower() != FOCO_CICLO_SLUG
+        ]
+        if outras:
+            out_fn(
+                '  [CICLO] Pedido ignorado (fora da Quina): '
+                + ', '.join(outras)
+            )
 
-    # Pergunta C/N — não retoma sozinho (usuário escolhe modalidades no ciclo novo)
+    # Pergunta C/N — retomada só da Quina, mesmo que o checkpoint tenha outras.
     continuar, ciclo_existente = perguntar_retomada_ciclo(pasta, out_fn=out_fn)
 
-    # Continuar: a escolha TODAS/uma/algumas já está no checkpoint. Não pergunta de novo.
-    slugs_escolhidos_ciclo: set = set()
+    slugs_escolhidos_ciclo: set = {FOCO_CICLO_SLUG}
     if continuar and ciclo_existente:
         ciclo = ciclo_existente
         ciclo['status'] = STATUS_CICLO_EXEC
-        slugs_escolhidos_ciclo = {
-            str(s) for s in (ciclo.get('modalidades') or {}).keys() if str(s).strip()
-        }
+        removidas = [
+            s for s in list((ciclo.get('modalidades') or {}).keys())
+            if not eh_quina_do_ciclo(
+                slug=s,
+                label=str((ciclo.get('modalidades') or {}).get(s, {}).get('label') or ''),
+            )
+        ]
+        for s in removidas:
+            ciclo['modalidades'].pop(s, None)
+        if removidas:
+            out_fn(
+                '  [CICLO] Checkpoint tinha outras modalidades — ficam de fora: '
+                + ', '.join(removidas)
+            )
+        _garantir_unidade_lista(ciclo, FOCO_CICLO_SLUG, 'Quina')
     else:
         out_fn('')
-        out_fn('  CICLO AUTOMÁTICO:')
-        out_fn('  — App abre inicio-bolao e lê os cards (modalidade + concurso)')
-        out_fn('  — UM SIM: confirma a sessão')
-        out_fn('  — Depois do SIM: escolhe TODAS / uma / algumas')
-        out_fn('  — Dia de Sorte fica 1º se estiver na seleção')
+        out_fn('  CICLO — SOMENTE QUINA:')
+        out_fn('  — App abre inicio-bolao e usa só o card da Quina')
+        out_fn('  — Mega, Lotofácil, Dia de Sorte e as demais ficam de fora')
+        out_fn('  — UM SIM: confirma a sessão e já começa a Quina')
         out_fn('  — Em cada página: Detalhes de todos, grava o JSON, próxima página')
-        out_fn('  — O site troca de estado na paginação; acabou a lista, vai a próxima modalidade')
-        out_fn('  — 1 JSON por modalidade | sem misturar')
-        # Placeholder; modalidades reais vêm dos cards após login
-        seed = list(MODALIDADES_MENU)
+        out_fn('  — O site troca de estado na paginação até esgotar a lista')
+        out_fn('  — 1 JSON: boloes_{concurso}_quina.json')
+        seed = [m for m in MODALIDADES_MENU if m.slug == FOCO_CICLO_SLUG]
         ciclo = novo_ciclo(
             [{'slug': m.slug, 'label': m.label} for m in seed],
             _siglas_brasil(),
@@ -380,8 +403,18 @@ def executar_ciclo_completo(
 
     from boloes_pasta_bds import detectar_lista_boloes_aberta
     lista_inicio = detectar_lista_boloes_aberta(api.driver)
+    if lista_inicio and not eh_quina_do_ciclo(
+        slug=str(lista_inicio.get('slug') or ''),
+        label=str(lista_inicio.get('label') or ''),
+        especial=bool(lista_inicio.get('especial')),
+    ):
+        out_fn(
+            f'  [CICLO] Lista aberta é {lista_inicio.get("label") or lista_inicio.get("slug")} '
+            f'— fora da Quina. Volta ao hub para abrir só a Quina.'
+        )
+        lista_inicio = None
 
-    # Continuar com a lista já aberta: NÃO volta ao hub (senão perde a página e mistura arquivo)
+    # Continuar com a lista da Quina já aberta: NÃO volta ao hub
     if continuar and lista_inicio and lista_inicio.get('slug'):
         out_fn(
             f'  [CICLO] Continuar: site já em {lista_inicio["label"]} '
@@ -398,8 +431,7 @@ def executar_ciclo_completo(
             pass
         cards = listar_cards_modalidades(api.driver, log_fn=out_fn)
 
-    if wanted:
-        cards = [c for c in cards if c['slug'] in wanted or c.get('parser_slug') in wanted]
+    cards, _fora_cards = filtrar_cards_so_quina(cards)
     if not cards and ciclo.get('modalidades'):
         for slug, m in (ciclo.get('modalidades') or {}).items():
             cards.append({
@@ -409,6 +441,7 @@ def executar_ciclo_completo(
             })
         if cards:
             out_fn('  [CICLO] Cards do checkpoint (lista já estava aberta ou hub vazio).')
+    cards, _fora_chk = filtrar_cards_so_quina(cards)
     # Ordem de prioridade (Dia de Sorte → maior premiação), sem mudar o fluxo
     if cards:
         cards = ordenar_cards_por_prioridade(cards)
@@ -425,8 +458,8 @@ def executar_ciclo_completo(
         if lista_inicio.get('concurso'):
             atualizar_modalidade(ciclo, slug_pri, concurso=str(lista_inicio['concurso']))
     if not cards:
-        out_fn('  [CICLO] Nenhum card reconhecido em inicio-bolao.')
-        out_fn('  Abra Bolões no Edge (inicio-bolao) ou a lista da modalidade e rode [C] de novo.')
+        out_fn('  [CICLO] Card da Quina não encontrado em inicio-bolao.')
+        out_fn('  Abra Bolões no Edge (o hub com o card da Quina) e rode [C] de novo.')
         ciclo['status'] = STATUS_CICLO_PAUSA
         set_operacao(ciclo, operacao='Sem cards')
         salvar_ciclo(pasta, ciclo)
@@ -448,19 +481,14 @@ def executar_ciclo_completo(
     # 3) PAUSA — só confirma login/lista; NADA baixa ainda
     api.SESSAO_AUTORIZADA = False
     if continuar and slugs_escolhidos_ciclo:
-        nomes_ciclo = ', '.join(
-            str((ciclo.get('modalidades') or {}).get(s, {}).get('label') or s)
-            for s in slugs_escolhidos_ciclo
-        )
-        out_fn('\n  ⏸⏸⏸  PAUSA — ciclo em andamento.')
-        out_fn('  Digite SIM para continuar de onde parou.')
-        out_fn(f'  Modalidades deste ciclo (sem nova escolha): {nomes_ciclo}')
+        out_fn('\n  ⏸⏸⏸  PAUSA — ciclo da Quina em andamento.')
+        out_fn('  Digite SIM para continuar a Quina de onde parou.')
+        out_fn('  As outras modalidades não entram neste ciclo.')
         out_fn('  Nada será baixado antes do SIM.')
     else:
-        out_fn('\n  ⏸⏸⏸  PAUSA — cards do site já detectados.')
-        out_fn('  Digite SIM para continuar.')
-        out_fn('  Depois do SIM você escolhe: TODAS / uma / algumas modalidades.')
-        out_fn('  Nada será baixado antes da sua escolha.')
+        out_fn('\n  ⏸⏸⏸  PAUSA — card da Quina detectado.')
+        out_fn('  Digite SIM para varrer a lista da Quina (todos os estados).')
+        out_fn('  Nada será baixado antes do SIM.')
     if not api.aguardar_site_pronto(modo_ciclo=True):
         ciclo['status'] = STATUS_CICLO_PAUSA
         set_operacao(ciclo, operacao='Sessão/login indisponível no início do ciclo')
@@ -470,15 +498,21 @@ def executar_ciclo_completo(
 
     from boloes_pasta_bds import detectar_lista_boloes_aberta
     lista_aberta = detectar_lista_boloes_aberta(api.driver)
-    if lista_aberta and lista_aberta.get('slug') and continuar:
+    if (
+        lista_aberta and lista_aberta.get('slug') and continuar
+        and eh_quina_do_ciclo(
+            slug=str(lista_aberta.get('slug') or ''),
+            label=str(lista_aberta.get('label') or ''),
+            especial=bool(lista_aberta.get('especial')),
+        )
+    ):
         out_fn(
-            f'  [CICLO] Lista já aberta no site: {lista_aberta["label"]} '
-            f'conc {lista_aberta.get("concurso") or "?"} — '
-            f'segue com as modalidades já escolhidas neste ciclo.'
+            f'  [CICLO] Lista da Quina já aberta '
+            f'conc {lista_aberta.get("concurso") or "?"} — segue nesta lista.'
         )
         if lista_aberta.get('concurso'):
             atualizar_modalidade(
-                ciclo, lista_aberta['slug'], concurso=str(lista_aberta['concurso']),
+                ciclo, FOCO_CICLO_SLUG, concurso=str(lista_aberta['concurso']),
             )
 
     # Volta ao hub e relê a realidade do site após o SIM
@@ -491,43 +525,29 @@ def executar_ciclo_completo(
     cards_pos = listar_cards_modalidades(api.driver, log_fn=out_fn)
     if cards_pos:
         cards = ordenar_cards_por_prioridade(cards_pos)
-    if wanted:
-        cards = [
-            c for c in cards
-            if c.get('slug') in wanted or c.get('parser_slug') in wanted
-        ]
-
-    # ★ DEPOIS do SIM: ciclo novo escolhe TODAS / uma / algumas.
-    # Continuar reusa o que já está no checkpoint — não pergunta de novo.
-    if not wanted:
-        if continuar and slugs_escolhidos_ciclo:
-            cards = [
-                c for c in cards
-                if c.get('slug') in slugs_escolhidos_ciclo
-                or c.get('parser_slug') in slugs_escolhidos_ciclo
-            ]
-            if not cards:
-                for slug in slugs_escolhidos_ciclo:
-                    m = (ciclo.get('modalidades') or {}).get(slug) or {}
-                    cards.append({
-                        'slug': slug,
-                        'label': m.get('label') or slug,
-                        'concurso': str(m.get('concurso') or ''),
-                    })
-            nomes = ', '.join(str(c.get('label') or c.get('slug')) for c in cards)
-            out_fn(
-                f'\n  ✔ SIM OK — Continuar sem nova escolha. '
-                f'Modalidades do ciclo: {nomes}'
-            )
-        else:
-            out_fn('\n  ✔ SIM OK — agora escolha o que baixar.')
-            cards = _perguntar_modalidades_ciclo(cards, out_fn=out_fn)
-        if not cards:
-            out_fn('  [CICLO] Nenhuma modalidade selecionada — nada será baixado.')
-            ciclo['status'] = STATUS_CICLO_PAUSA
-            set_operacao(ciclo, operacao='Sem modalidades selecionadas')
-            salvar_ciclo(pasta, ciclo)
-            return ciclo
+    cards, fora_pos = filtrar_cards_so_quina(cards)
+    if fora_pos:
+        out_fn(
+            '  [CICLO] Fora da Quina, não entram: '
+            + ', '.join(str(c.get('label') or c.get('slug')) for c in fora_pos if isinstance(c, dict))
+        )
+    if not cards:
+        m = (ciclo.get('modalidades') or {}).get(FOCO_CICLO_SLUG) or {}
+        if m:
+            cards = [{
+                'slug': FOCO_CICLO_SLUG,
+                'label': m.get('label') or 'Quina',
+                'concurso': str(m.get('concurso') or ''),
+                'parser_slug': FOCO_CICLO_SLUG,
+            }]
+    if not cards:
+        out_fn('  [CICLO] Card da Quina não encontrado — nada será baixado.')
+        ciclo['status'] = STATUS_CICLO_PAUSA
+        set_operacao(ciclo, operacao='Sem card da Quina')
+        salvar_ciclo(pasta, ciclo)
+        return ciclo
+    nomes = ', '.join(str(c.get('label') or c.get('slug')) for c in cards)
+    out_fn(f'\n  ✔ SIM OK — somente Quina ({nomes}). A lista segue até o último estado.')
 
     if continuar and cards:
         cards = _ordenar_continuar(cards, ciclo)

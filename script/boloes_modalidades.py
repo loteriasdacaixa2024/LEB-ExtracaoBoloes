@@ -41,6 +41,39 @@ class ModalidadeMenu:
         return MODALIDADES[self.parser_slug]
 
 
+# Ciclo automático [C]: só a Quina base (sem Friday, São João nem as outras 8).
+FOCO_CICLO_SLUG = 'quina'
+
+
+def eh_quina_do_ciclo(slug: str = '', label: str = '', especial: bool = False) -> bool:
+    """True só para a Quina comum. Variantes e as outras modalidades ficam de fora."""
+    if especial:
+        return False
+    s = (slug or '').strip().lower()
+    if s == FOCO_CICLO_SLUG:
+        return True
+    return _norm_busca(label) == 'quina' and s in ('', FOCO_CICLO_SLUG)
+
+
+def filtrar_cards_so_quina(cards: list) -> tuple:
+    """Separa cards da Quina comum dos demais (outras modalidades e especiais)."""
+    quina = []
+    fora = []
+    for card in cards or []:
+        if not isinstance(card, dict):
+            fora.append(card)
+            continue
+        if eh_quina_do_ciclo(
+            slug=str(card.get('slug') or ''),
+            label=str(card.get('label') or ''),
+            especial=bool(card.get('especial')),
+        ):
+            quina.append(card)
+        else:
+            fora.append(card)
+    return quina, fora
+
+
 # Menu principal 1–9 (Federal e Loteca fora de escopo)
 MODALIDADES_MENU: List[ModalidadeMenu] = [
     ModalidadeMenu(1, 'mega-sena', 'mega-sena', 'Mega-Sena',
